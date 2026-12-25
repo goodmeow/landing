@@ -648,17 +648,6 @@ export default function IndexPage(): ReactNode {
           <p className="gm-kicker">04 / CORRESPONDENCE</p>
           <h2>Let&apos;s catch up!</h2>
           <p className="gm-lede">This is where you can find me to work with.</p>
-          <Rule variant="light" />
-          <div className="gm-actions">
-            <EditorialLink
-              href="mailto:aarunalr@pm.me"
-              size="md"
-              variant="solid"
-            >
-              <ProtonMailIcon size={16} />
-              Email me
-            </EditorialLink>
-          </div>
         </Page>
 
         <Page side="right">
