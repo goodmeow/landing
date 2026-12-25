@@ -34,9 +34,9 @@ const GRAVATAR_PROFILE_URL =
 const GRAVATAR_AVATAR_URL =
   "https://secure.gravatar.com/avatar/3a273241dc4e42e7044c3fbc3ab24bf2?s=160";
 const PAGE_TITLE =
-  "goodmeow.my.id — IT Operations, Monitoring, and Developer Notes";
+  "goodmeow.my.id — Network Engineering, IT Infrastructure, and Developer Notes";
 const PAGE_DESCRIPTION =
-  "goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering infrastructure reliability, Docker, Linux, monitoring, automation, and lessons from day-to-day IT operations work.";
+  "goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering network engineering, IT infrastructure, Docker, Linux, monitoring, automation, and lessons from day-to-day IT operations work.";
 
 const SECTIONS: readonly MastheadSection[] = [
   { id: "top", label: "Cover" },
@@ -406,14 +406,14 @@ export default function IndexPage(): ReactNode {
     >
       <Spread spined className="gm-spread--cover" id="top">
         <Page headlineFirst side="left">
-          <p className="gm-kicker">01 / INFRASTRUCTURE NOTEBOOK</p>
+          <p className="gm-kicker">01 / NETWORK &amp; INFRASTRUCTURE NOTEBOOK</p>
           <h1 className="gm-display">
-            IT Operations, Monitoring, and Developer Notes
+            Network Engineering, IT Infrastructure, and Developer Notes
           </h1>
           <p className="gm-lede">
             goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering
-            infrastructure reliability, Docker, Linux, monitoring, automation,
-            and lessons from day-to-day IT operations work.
+            network engineering, IT infrastructure, Docker, Linux, monitoring,
+            automation, and lessons from day-to-day IT operations work.
           </p>
           <Rule variant="light" />
           <div className="gm-actions">

@@ -1,7 +1,7 @@
 {
-  "name": "goodmeow.my.id — IT Operations, Monitoring, and Developer Notes",
+  "name": "goodmeow.my.id — Network Engineering, IT Infrastructure, and Developer Notes",
   "short_name": "goodmeow.my.id",
-  "description": "goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering infrastructure reliability, Docker, Linux, monitoring, automation, and lessons from day-to-day IT operations work.",
+  "description": "goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering network engineering, IT infrastructure, Docker, Linux, monitoring, automation, and lessons from day-to-day IT operations work.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#E8E6EF",

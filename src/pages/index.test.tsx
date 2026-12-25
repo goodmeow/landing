@@ -28,7 +28,9 @@ describe("IndexPage", () => {
     expect(html).toContain("Writing");
     expect(html).toContain("About");
     expect(html).toContain("Contact");
-    expect(html).toContain("IT Operations, Monitoring, and Developer Notes");
+    expect(html).toContain(
+      "Network Engineering, IT Infrastructure, and Developer Notes",
+    );
     expect(html).toContain("Routing &amp; Switching");
   });
 
