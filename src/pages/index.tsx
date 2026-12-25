@@ -83,6 +83,12 @@ interface Credential {
 
 const CREDENTIALS: readonly Credential[] = [
   {
+    id: "cisco-networking-devices",
+    name: "Cisco Networking Devices and Initial Configuration",
+    issuer: "Cisco",
+    domain: "Networking",
+  },
+  {
     id: "fca-cybersecurity",
     name: "Fortinet Certified Associate (FCA) in Cybersecurity",
     issuer: "Fortinet",
@@ -107,10 +113,22 @@ const CREDENTIALS: readonly Credential[] = [
     domain: "Networking",
   },
   {
+    id: "aws-restart",
+    name: "AWS re/Start Graduate",
+    issuer: "Amazon Web Services",
+    domain: "Cloud",
+  },
+  {
     id: "google-bi",
     name: "Google Business Intelligence Professional Certificate",
-    issuer: "Google",
+    issuer: "Coursera",
     domain: "Analytics",
+  },
+  {
+    id: "scrum-fundamentals",
+    name: "SCRUM Fundamentals",
+    issuer: "Pijar Mahir",
+    domain: "Project Management",
   },
   {
     id: "ef-set-c1",
@@ -557,27 +575,34 @@ export default function IndexPage(): ReactNode {
           <BodyColumns>
             <div>
               <p>
-                IT Infrastructure Engineer with hands-on Data Center and
-                enterprise networking experience — currently serving as the
-                infrastructure focal point for a corporate office building,
-                driving day-to-day IT operations and enterprise network
-                implementation.
+                Network Engineer and IT Infrastructure Engineer with hands-on
+                experience in Data Center Layer-3 routing, enterprise switching,
+                firewall integration, virtualization, and infrastructure
+                monitoring — currently serving as infrastructure focal point for
+                a corporate office building supporting multiple operating
+                companies, covering Data Center networking, server room
+                operations, and enterprise ICT for 200+ users.
               </p>
               <p>
                 Designed and implemented MikroTik CRS354 as the Data Center
-                Layer-3 routing platform, integrating Hyper-V infrastructure,
-                enterprise servers, and FortiGate 401F. Planned and executed
-                VLAN segmentation, IP addressing, gateway migration, and
-                inter-VLAN routing. Collaborated on Cisco Catalyst 9300 and
-                Aruba CX switching deployment.
+                Layer-3 routing platform, connecting Hyper-V hosts, enterprise
+                servers, and FortiGate 401F DC VDOM. Planned and executed VLAN
+                segmentation, gateway migration, subnetting, and inter-VLAN
+                routing across 12+ VLANs, and collaborated with senior network
+                engineers on FortiGate 401F High Availability, Cisco Catalyst
+                9300, and Aruba CX switching.
               </p>
             </div>
             <div>
               <p>
-                Deployed Zabbix monitoring on Ubuntu Linux with SLA availability
-                reporting, built Windows DNS Split-DNS architecture, and
-                administered Microsoft 365 services including Exchange Online,
-                Purview, and eDiscovery.
+                Deployed and maintained Data Center foundation services: Windows
+                Split-DNS, enterprise NTP, and Zabbix Server on Ubuntu Linux
+                with proactive alerting and SLA availability reporting.
+                Administered Microsoft 365 across four domains, covering
+                Exchange Online, Microsoft Purview, license audits, eDiscovery,
+                and BEC investigations — backed by nearly five years of prior
+                experience in data analysis, project reporting, and vendor
+                coordination.
               </p>
               <p>
                 This site collects practical notes on MikroTik routing,

@@ -32,19 +32,24 @@ describe("IndexPage", () => {
     expect(html).toContain("Routing &amp; Switching");
   });
 
-  it("renders all 6 verified credentials inside Folio DataTable and all 5 contact channels", () => {
+  it("renders all 9 verified credentials inside Folio DataTable and all 5 contact channels", () => {
     const html = renderHome();
 
     expect(html).toContain("folio-data-table");
+    expect(html).toContain(
+      "Cisco Networking Devices and Initial Configuration",
+    );
     expect(html).toContain(
       "Fortinet Certified Associate (FCA) in Cybersecurity",
     );
     expect(html).toContain("FortiGate 7.6 Operator");
     expect(html).toContain("AWS Certified Cloud Practitioner");
     expect(html).toContain("Cisco Networking Basics");
+    expect(html).toContain("AWS re/Start Graduate");
     expect(html).toContain(
       "Google Business Intelligence Professional Certificate",
     );
+    expect(html).toContain("SCRUM Fundamentals");
     expect(html).toContain("EF SET English Certificate 62/100 (C1 Advanced)");
     expect(html).toContain("mailto:aarunalr@pm.me");
     expect(html).toContain("https://github.com/goodmeow");
