@@ -1,34 +1,70 @@
-import { useEffect } from "react";
+import type { ReactNode } from "react";
 
-import { PageHeader } from "@/components/page-header";
-import { SiteFooter } from "@/components/site-footer";
+import { useEffect } from "react";
+import { Badge, Page, Rule, Spread } from "folio-ui-framework";
+
+import { EditorialShell } from "@/components/editorial-shell";
 
 const LAST_UPDATED = "November 16, 2026";
 
-export default function PrivacyPage() {
+interface PolicySectionLink {
+  id: string;
+  index: string;
+  label: string;
+}
+
+const POLICY_SECTIONS: readonly PolicySectionLink[] = [
+  { id: "policy-1", index: "01", label: "Information we process" },
+  { id: "policy-2", index: "02", label: "How we use it" },
+  { id: "policy-3", index: "03", label: "Storage and security" },
+  { id: "policy-4", index: "04", label: "Cookies" },
+  { id: "policy-5", index: "05", label: "Retention" },
+  { id: "policy-6", index: "06", label: "Your choices and deletion" },
+  { id: "policy-7", index: "07", label: "Google API Limited Use" },
+  { id: "policy-8", index: "08", label: "Children" },
+  { id: "policy-9", index: "09", label: "Changes" },
+  { id: "policy-10", index: "10", label: "Contact" },
+];
+
+export default function PrivacyPage(): ReactNode {
   useEffect(() => {
     document.title = "Privacy Policy | goodmeow.dev";
   }, []);
 
   return (
-    <>
-      <PageHeader />
+    <EditorialShell folio="003" subpageNav="gateway" title="Privacy Policy">
+      <Spread spined className="gm-spread--compact">
+        <Page headlineFirst side="left">
+          <p className="gm-kicker">01 / LEGAL POLICY</p>
+          <h1 className="gm-display">Privacy Policy</h1>
+          <div style={{ marginBottom: "var(--s-3)" }}>
+            <Badge variant="band">Last updated: {LAST_UPDATED}</Badge>
+          </div>
+          <p className="gm-lede">
+            This policy explains how the Multi-Stream Gateway at
+            stream.goodmeow.my.id (&quot;the Service&quot;) handles information.
+            The Service is a self-hosted tool operated by Harun Al Rasyid for
+            broadcasting to platforms chosen by its operator.
+          </p>
+          <Rule variant="light" />
+          <p className="gm-kicker">SECTIONS</p>
+          <nav aria-label="Privacy policy sections">
+            <ol className="gm-toc">
+              {POLICY_SECTIONS.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>
+                    <span className="gm-clock folio-num">{section.index}</span>
+                    <span>{section.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </Page>
 
-      <main className="section">
-        <div className="container">
-          <article className="page-copy page-legal">
-            <header>
-              <h1>Privacy Policy</h1>
-              <p className="muted">Last updated: {LAST_UPDATED}</p>
-              <p>
-                This policy explains how the Multi-Stream Gateway at
-                stream.goodmeow.my.id (&quot;the Service&quot;) handles
-                information. The Service is a self-hosted tool operated by Harun
-                Al Rasyid for broadcasting to platforms chosen by its operator.
-              </p>
-            </header>
-
-            <section>
+        <Page side="right">
+          <article aria-label="Privacy policy terms" className="gm-legal">
+            <section id="policy-1">
               <h2>1. Information we process</h2>
               <ul>
                 <li>
@@ -54,7 +90,7 @@ export default function PrivacyPage() {
               </ul>
             </section>
 
-            <section>
+            <section id="policy-2">
               <h2>2. How we use it</h2>
               <p>
                 Data is used only to create, bind, start, and end live
@@ -67,7 +103,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-3">
               <h2>3. Storage and security</h2>
               <p>
                 OAuth tokens and platform credentials are stored server-side in
@@ -84,7 +120,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-4">
               <h2>4. Cookies</h2>
               <p>
                 The dashboard sets one session cookie after login. It is
@@ -94,7 +130,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-5">
               <h2>5. Retention</h2>
               <ul>
                 <li>
@@ -112,7 +148,7 @@ export default function PrivacyPage() {
               </ul>
             </section>
 
-            <section>
+            <section id="policy-6">
               <h2>6. Your choices and deletion</h2>
               <p>
                 You can disconnect YouTube or Twitch in Settings → Connections,
@@ -124,7 +160,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-7">
               <h2>7. Google API Limited Use</h2>
               <p>
                 goodmeow.my.id&apos;s use and transfer to any other app of
@@ -145,7 +181,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-8">
               <h2>8. Children</h2>
               <p>
                 The Service is not directed to children under 13, and no such
@@ -153,7 +189,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-9">
               <h2>9. Changes</h2>
               <p>
                 This policy may be updated. Material changes will appear on this
@@ -161,7 +197,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="policy-10">
               <h2>10. Contact</h2>
               <p>
                 Harun Al Rasyid —{" "}
@@ -169,10 +205,8 @@ export default function PrivacyPage() {
               </p>
             </section>
           </article>
-        </div>
-      </main>
-
-      <SiteFooter />
-    </>
+        </Page>
+      </Spread>
+    </EditorialShell>
   );
 }

@@ -1,14 +1,19 @@
 # src/hooks Agent Guide
 
 ## Package Identity
-- Reusable React hooks that encapsulate shared state or DOM integrations across pages.
+- Reusable React hooks that encapsulate shared DOM or metadata reads across pages.
 - Live under the main Vite app; import via `@/hooks/...`.
 
+## Current Hooks
+- `src/hooks/use-build-info.ts` – reads `<meta name="x-build">` stamped at build time by `vite.config.ts` and parses the GitHub commit link shown in `SiteFooter`.
+- Theme state (`useTheme`) and editorial keyboard shortcuts (`useEditorialShortcuts`) come directly from `folio-ui-framework` rather than custom local hooks.
+
 ## Patterns & Conventions
-- ✅ Prefer colocating low-level DOM/utility logic (e.g., theme preference, build metadata) here instead of duplicating in pages.
-- ✅ Keep effects resilient to SSR by guarding `window`/`document`.
-- ✅ Export typed return values so consumers know what shape to expect.
-- ❌ Don't fetch remote data inside hooks unless they are generic data utilities (prefer page-level fetches).
+- ✅ DO colocate small DOM/metadata hooks here when shared across components or pages.
+- ✅ DO guard `window` and `document` so static-render Vitest suites run cleanly in Node.
+- ✅ DO export explicit TypeScript return types for hook results.
+- ❌ DON'T duplicate `folio-ui-framework` theme or shortcut hooks locally.
+- ❌ DON'T fetch remote data inside generic hooks (keep Ghost fetching page-local in `src/pages/index.tsx`).
 
 ## Pre-PR Checks
-- `npm run lint -- src/hooks`
+- `npx eslint src/hooks --max-warnings=0 && npm run build`

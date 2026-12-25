@@ -1,37 +1,40 @@
 # src/pages Agent Guide
 
 ## Package Identity
-- Routed React screens for the landing experience; currently a single `index` route rendered through React Router.
-- Uses Framer Motion for animations, HeroUI for layout, and Ghost Content API fetches for dynamic content.
+- Routed React screens for all 4 routes of `goodmeow.dev`: `/` (`index.tsx`), `/stream` (`stream.tsx`), `/privacy` (`privacy.tsx`), and `*` (`not-found.tsx`).
+- Composed with `EditorialShell`, `EditorialLink`, and `folio-ui-framework` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
 
 ## Setup & Run
 - `npm run dev` – iterate on page UX with hot reload.
-- `npm run lint -- src/pages` – quick lint pass focused on page code.
+- `npx vitest run src/pages/index.test.tsx src/pages/routes.test.tsx` – run page route tests.
+- `npx eslint src/pages --max-warnings=0` – strict lint pass focused on page code.
 - `npm run build` – verify type safety and bundling after page edits.
 
 ## Patterns & Conventions
-- ✅ DO follow the layout and animation structure in `src/pages/index.tsx` (motion variants declared near usage).
-- ✅ DO keep theme state in sync with storage/media queries as shown with `THEME_STORAGE_KEY` logic in `src/pages/index.tsx`.
-- ✅ DO fetch external content with AbortController, guard null payloads, and normalise data like the Ghost loader section.
-- ❌ DON'T bypass shared UI (e.g., reuse `NavButton` from `@/components/nav-button` for nav CTAs instead of bespoke buttons).
-- ✅ Split helpers and types inline when they are route-specific (e.g., `formatDate`, `BlogPost` types inside `index.tsx`).
-- ✅ Keep routes minimal—route registration lives in `src/App.tsx`; page files should export default route components only.
+- ✅ DO wrap every route in `EditorialShell` with a unique `folio` code (`"001"`, `"002"`, `"003"`, `"404"`) and concise `title` (`logo={<span>goodmeow.dev</span>}` is supplied by `EditorialShell` to avoid logotype duplication).
+- ✅ DO preserve route isolation: `/` passes no `subpageNav` and never links to `/stream` or `/privacy`; `/stream` and `/privacy` pass `subpageNav="gateway"`; `404` passes `subpageNav="not-found"`.
+- ✅ DO maintain valid heading order (`h1` → `h2` → `h3` without skipped heading levels) and preserve verbatim OAuth/legal copy on `/stream` and `/privacy`.
+- ✅ DO fetch external Ghost posts on `/` with `AbortController`, `parseGhostPosts`, and accessible `role="status" aria-live="polite"` loading/error/unconfigured fallbacks.
+- ✅ DO keep route registration centralized in `src/App.tsx`; page files export a default route component only.
+- ❌ DON'T bypass `EditorialShell` or `EditorialLink` with bespoke headers, footers, or button-like navigation `<button>` elements.
 
 ## Touch Points / Key Files
-- Landing route implementation: `src/pages/index.tsx`
-- Not found / fallback route: `src/pages/not-found.tsx`
+- Homepage (4 spreads, scroll-spy, Ghost feed, credentials `DataTable`): `src/pages/index.tsx`
+- Multi-Stream Gateway OAuth disclosure route: `src/pages/stream.tsx`
+- Privacy Policy (TOC + 10 numbered legal sections): `src/pages/privacy.tsx`
+- Catch-all 404 recovery route: `src/pages/not-found.tsx`
+- Route tests: `src/pages/index.test.tsx`, `src/pages/routes.test.tsx`
 - Route registration: `src/App.tsx`
-- Shared button CTA: `src/components/nav-button.tsx`
 
 ## JIT Index Hints
-- `rg -n "motion." src/pages` – inspect animation usage.
-- `rg -n "useEffect" src/pages/index.tsx` – review side effects (theme + fetch).
-- `rg -n "BlogPost" src/pages/index.tsx` – locate content modeling.
+- `rg -n "<EditorialShell" src/pages` – inspect shell configuration per route.
+- `rg -n "useEffect" src/pages` – review document titles, scroll-spy, and Ghost fetch side effects.
+- `rg -n "gm-spread" src/pages` – inspect cover vs compact spread sizing.
 
 ## Common Gotchas
-- Guard browser-only APIs (`window`, `localStorage`) before use; SSR is not enabled now but Vite preview still runs in strict mode.
-- Keep the default Ghost key out of production builds—ensure `.env.local` overrides it locally.
-- Verify dark mode styling after edits; theme toggles rely on CSS variables defined in `src/styles/globals.css`.
+- Guard browser-only APIs (`window`, `document`, `IntersectionObserver`, `matchMedia`) so static-render Vitest suites (`renderToStaticMarkup`) run cleanly under Node.
+- Keep `VITE_GHOST_CONTENT_KEY` out of committed files—local and CI builds default to the unconfigured fallback box linking to `https://blog.goodmeow.my.id/`.
+- Use `.gm-spread--cover` only for Spread 01 (`#top`) on `/`; use `.gm-spread--compact` on all other spreads so short sections do not leave full-viewport voids.
 
 ## Pre-PR Checks
-- `npm run lint -- src/pages && npm run build`
+- `npx vitest run src/pages/index.test.tsx src/pages/routes.test.tsx && npx eslint src/pages --max-warnings=0 && npm run build`

@@ -1,123 +1,137 @@
+import type { ReactNode } from "react";
+
 import { useEffect } from "react";
-import { Button } from "@heroui/button";
-import { Card, CardBody } from "@heroui/card";
+import { Page, Rule, Spread } from "folio-ui-framework";
 import { Link } from "react-router-dom";
 
-import { PageHeader } from "@/components/page-header";
-import { SiteFooter } from "@/components/site-footer";
+import { EditorialLink } from "@/components/editorial-link";
+import { EditorialShell } from "@/components/editorial-shell";
 
-const STEPS = [
+interface PipelineStep {
+  index: string;
+  title: string;
+  body: ReactNode;
+}
+
+const STEPS: readonly PipelineStep[] = [
   {
+    index: "01",
     title: "Publish",
-    body: "Point OBS at rtmp://rtmp.goodmeow.my.id:1935/live and use the private stream key from the dashboard.",
+    body: (
+      <>
+        Point OBS at <code>rtmp://rtmp.goodmeow.my.id:1935/live</code> and use
+        the private stream key from the dashboard.
+      </>
+    ),
   },
   {
+    index: "02",
     title: "Relay",
     body: "The gateway validates the key, then starts one encoder for each enabled destination.",
   },
   {
+    index: "03",
     title: "Go live",
     body: "The YouTube broadcast is created, bound, and transitioned automatically. Twitch and TikTok receive the same feed.",
   },
 ];
 
-export default function StreamPage() {
+export default function StreamPage(): ReactNode {
   useEffect(() => {
     document.title = "Multi-Stream Gateway | goodmeow.dev";
   }, []);
 
   return (
-    <>
-      <PageHeader />
-
-      <main>
-        <section className="hero">
-          <div className="container">
-            <h1>Multi-Stream Gateway</h1>
-            <p className="lead page-hero-lead">
-              A self-hosted RTMP relay that takes one live stream from OBS and
-              publishes it to YouTube, Twitch, and TikTok at the same time.
-            </p>
-            <div className="cta">
-              <Button
-                as="a"
-                className="cta-accent"
-                href="https://stream.goodmeow.my.id"
-                radius="full"
-                size="md"
-              >
-                Open dashboard
-              </Button>
-              <Button
-                as={Link}
-                className="contact-button"
-                radius="full"
-                size="md"
-                to="/privacy"
-                variant="bordered"
-              >
-                Privacy Policy
-              </Button>
-            </div>
+    <EditorialShell
+      folio="002"
+      subpageNav="gateway"
+      title="Multi-Stream Gateway"
+    >
+      <Spread spined className="gm-spread--compact">
+        <Page headlineFirst side="left">
+          <p className="gm-kicker">01 / RTMP RELAY</p>
+          <h1 className="gm-display">Multi-Stream Gateway</h1>
+          <p className="gm-lede">
+            A self-hosted RTMP relay that takes one live stream from OBS and
+            publishes it to YouTube, Twitch, and TikTok at the same time.
+          </p>
+          <Rule variant="light" />
+          <div className="gm-actions">
+            <EditorialLink
+              external
+              href="https://stream.goodmeow.my.id"
+              size="md"
+              variant="solid"
+            >
+              Open dashboard
+            </EditorialLink>
+            <EditorialLink size="md" to="/privacy" variant="outline">
+              Privacy Policy
+            </EditorialLink>
           </div>
-        </section>
+        </Page>
 
-        <section className="page-section">
-          <div className="container">
-            <div className="page-grid">
-              {STEPS.map((step) => (
-                <Card key={step.title} radius="lg" shadow="sm">
-                  <CardBody className="page-card-body">
-                    <h2>{step.title}</h2>
-                    <p>{step.body}</p>
-                  </CardBody>
-                </Card>
-              ))}
-            </div>
+        <Page side="right">
+          <p className="gm-kicker">RELAY PIPELINE</p>
+          <h2>How it works</h2>
+          <ol className="gm-ledger">
+            {STEPS.map((step) => (
+              <li key={step.index} className="gm-ledger-row">
+                <span className="folio-num">{step.index}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Page>
+      </Spread>
+
+      <Spread spined className="gm-spread--compact">
+        <Page side="left">
+          <p className="gm-kicker">02 / OAUTH SCOPE</p>
+          <div className="gm-legal">
+            <section>
+              <h2>YouTube integration</h2>
+              <p>
+                Connecting a Google account grants the{" "}
+                <code>youtube.force-ssl</code> scope. The gateway uses it only
+                to create and manage live broadcasts on the channel that
+                authorized it: insert a broadcast and stream, bind them, set the
+                title, description, and privacy status, transition to live, and
+                end the broadcast. It does not read or modify other channels,
+                videos, or account data.
+              </p>
+              <p>
+                Tokens are stored server-side and are never sent anywhere except
+                Google&apos;s own API endpoints. See the{" "}
+                <Link to="/privacy">privacy policy</Link> for details on
+                storage, retention, and deletion.
+              </p>
+            </section>
           </div>
-        </section>
+        </Page>
 
-        <section className="page-section">
-          <div className="container">
-            <div className="page-copy">
-              <section>
-                <h2>YouTube integration</h2>
-                <p>
-                  Connecting a Google account grants the{" "}
-                  <code>youtube.force-ssl</code> scope. The gateway uses it only
-                  to create and manage live broadcasts on the channel that
-                  authorized it: insert a broadcast and stream, bind them, set
-                  the title, description, and privacy status, transition to
-                  live, and end the broadcast. It does not read or modify other
-                  channels, videos, or account data.
-                </p>
-                <p>
-                  Tokens are stored server-side and are never sent anywhere
-                  except Google&apos;s own API endpoints. See the{" "}
-                  <Link to="/privacy">privacy policy</Link> for details on
-                  storage, retention, and deletion.
-                </p>
-              </section>
-
-              <section>
-                <h2>Private by design</h2>
-                <p>
-                  The dashboard is a private control panel behind a login. This
-                  site has no analytics, advertising, or third-party trackers,
-                  and there is no public viewer-facing feature collecting
-                  personal data.
-                </p>
-                <p>
-                  Questions or deletion requests:{" "}
-                  <a href="mailto:aarunalr@pm.me">aarunalr@pm.me</a>.
-                </p>
-              </section>
-            </div>
+        <Page side="right">
+          <p className="gm-kicker">03 / ACCESS &amp; DATA</p>
+          <div className="gm-legal">
+            <section>
+              <h2>Private by design</h2>
+              <p>
+                The dashboard is a private control panel behind a login. This
+                site has no analytics, advertising, or third-party trackers, and
+                there is no public viewer-facing feature collecting personal
+                data.
+              </p>
+              <p>
+                Questions or deletion requests:{" "}
+                <a href="mailto:aarunalr@pm.me">aarunalr@pm.me</a>.
+              </p>
+            </section>
           </div>
-        </section>
-      </main>
-
-      <SiteFooter />
-    </>
+        </Page>
+      </Spread>
+    </EditorialShell>
   );
 }

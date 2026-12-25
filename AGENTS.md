@@ -1,24 +1,35 @@
 # goodmeow.dev Agent Guide
 
 ## Project Snapshot
-- Simple single-app repo: Vite + React 18 landed under `src/`, infra and scripts alongside.
-- TypeScript-first with HeroUI/Tailwind v4 styling and Ghost Content API integration.
+- Simple single-app repo: Vite 7 + React 18 + TypeScript 5.6 landed under `src/`, infra and scripts alongside.
+- Full Editorial Folio UI powered by `folio-ui-framework` (`0.1.0`), vendored at `vendor/folio-ui-framework-0.1.0.tgz`, with token-pure CSS in `src/styles/globals.css` and Ghost Content API integration.
+- Code is licensed under `GPL-3.0-only` (`LICENSE`, `THIRD_PARTY_NOTICES.md`); website editorial content remains `CC BY-SA 4.0` (`LICENSE.md`).
 - Each major directory ships its own `AGENTS.md`; closest file wins when editing.
 
 ## Root Setup Commands
-- `npm install` – install dependencies (root package only).
+- `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/folio-ui-framework-0.1.0.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
-- `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, and emits `dist/`.
-- `npm run lint` – ESLint with autofix; run before commits.
+- `npm test` – run Vitest suites (`ghost`, `folio-foundation`, `editorial-shell`, `index`, `routes`).
+- `npm run lint` – ESLint with autofix; also run `npx eslint src --max-warnings=0` before commits.
+- `npm run build` – type-checks via `tsc`, stamps `dist/index.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.
 
+## Updating Vendored `folio-ui-framework`
+- `folio-ui-framework` is consumed via `"file:vendor/folio-ui-framework-0.1.0.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
+- To refresh the tarball after upstream framework changes:
+  1. Build `/mnt/data/folio/packages/ui`.
+  2. Pack into `vendor/`: `npm pack /mnt/data/folio/packages/ui --pack-destination vendor`
+  3. Run `npm install` to refresh `package-lock.json` and verify `npm test && npm run build`.
+
 ## Universal Conventions
-- TypeScript + React functional components, 2-space indent, imports ordered packages → `@/` aliases → relatives.
-- Tailwind utilities live in `src/styles/globals.css`; extend tokens through `tailwind.config.js` + `src/hero.js` together.
-- Keep lint disables rare and justified; rely on ESLint autofix where possible.
-- Commits stay short and imperative (e.g., `feat: add hero animation`); PRs list manual QA steps and screenshots for UI shifts.
+- TypeScript + React functional components, 2-space indent, imports ordered types → builtins → externals → `@/` aliases → relatives.
+- CSS layers load in `src/main.tsx` as `folio-ui-framework/styles.css` → `folio-ui-framework/base.css` → `@/styles/globals.css`.
+- Token purity: never hardcode `#hex` colors, non-zero `border-radius`, non-`none` `box-shadow`, or `backdrop-filter` in `src/styles/globals.css` or JSX/SVG components.
+- Zero HeroUI, Tailwind CSS, PostCSS, or Framer Motion dependencies.
+- Keep lint disables rare and justified; rely on ESLint autofix and verify zero warnings.
+- Commits stay short and imperative (e.g., `feat: revamp routes with folio`); PRs list manual QA steps and screenshots for UI shifts.
 
 ## Security & Secrets
 - Never commit API keys or tokens; reference `.env.example` and keep secrets in `.env.local`.
@@ -30,6 +41,7 @@
 ### Directory Map
 - Web app source: `src/` → [see src/AGENTS.md](src/AGENTS.md)
 - Shared components: `src/components/` → [see src/components/AGENTS.md](src/components/AGENTS.md)
+- Hooks: `src/hooks/` → [see src/hooks/AGENTS.md](src/hooks/AGENTS.md)
 - Routed pages: `src/pages/` → [see src/pages/AGENTS.md](src/pages/AGENTS.md)
 - Styling system: `src/styles/` → [see src/styles/AGENTS.md](src/styles/AGENTS.md)
 - Build scripts: `scripts/` → [see scripts/AGENTS.md](scripts/AGENTS.md)
@@ -37,12 +49,12 @@
 
 ### Quick Find Commands
 - `rg -n "export function" src` – enumerate exported React functions.
+- `rg -n "EditorialLink|EditorialShell" -g'*.tsx' src` – locate shared Folio shell and link usage.
 - `rg -n "useState" src/pages` – inspect stateful page logic.
-- `rg -n "NavButton" -g'*.tsx' src` – locate component usage.
 - `rg -n "fetch(" src/pages/index.tsx` – review Ghost API access.
 - `rg -n "docker-compose" deploy` – scan compose manifests.
 
 ## Definition of Done
-- `npm run lint` and `npm run build` succeed locally; address warnings.
-- Manual QA covers theme toggle, Ghost “Latest Writing” fetch, and footer build tag.
-- Update relevant `AGENTS.md` entries when adding patterns or commands.
+- `npm test`, `npm run lint`, `npx eslint src --max-warnings=0`, and `npm run build` succeed locally with zero warnings.
+- Manual QA covers the 7-theme `ThemePanel` switcher, Ghost “Latest Writing” fetch/fallback, keyboard shortcuts (`1`–`4`, `j`/`k`, `g`, `Escape`), subpage navigation, and footer build tag.
+- Update relevant `AGENTS.md` and `DESIGN.md` entries when adding patterns or commands.
