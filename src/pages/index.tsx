@@ -406,7 +406,9 @@ export default function IndexPage(): ReactNode {
     >
       <Spread spined className="gm-spread--cover" id="top">
         <Page headlineFirst side="left">
-          <p className="gm-kicker">01 / NETWORK &amp; INFRASTRUCTURE NOTEBOOK</p>
+          <p className="gm-kicker">
+            01 / NETWORK &amp; INFRASTRUCTURE NOTEBOOK
+          </p>
           <h1 className="gm-display">
             Network Engineering, IT Infrastructure, and Developer Notes
           </h1>
