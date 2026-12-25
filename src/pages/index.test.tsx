@@ -63,4 +63,18 @@ describe("IndexPage", () => {
     expect(html).not.toContain('href="/stream"');
     expect(html).not.toContain('href="/privacy"');
   });
+
+  it("maintains sequential heading levels without skipping levels", () => {
+    const html = renderHome();
+    const levels = Array.from(html.matchAll(/<h([1-6])\b/g), (match) =>
+      Number(match[1]),
+    );
+
+    expect(levels.length).toBeGreaterThan(0);
+    expect(levels[0]).toBe(1);
+
+    for (let i = 1; i < levels.length; i += 1) {
+      expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
+    }
+  });
 });

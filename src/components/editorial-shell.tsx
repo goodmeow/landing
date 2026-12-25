@@ -34,6 +34,8 @@ export function EditorialShell({
   const [themeOpen, setThemeOpen] = useState(false);
   const [gridVisible, setGridVisible] = useState(false);
   const location = useLocation();
+  const normalizedPath =
+    location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
 
   const handleOpenThemes = useCallback(() => {
     setThemeOpen(true);
@@ -84,7 +86,7 @@ export function EditorialShell({
               <div className="gm-subbar-links">
                 <Link
                   aria-current={
-                    location.pathname === "/stream" ? "page" : undefined
+                    normalizedPath === "/stream" ? "page" : undefined
                   }
                   to="/stream"
                 >
@@ -92,7 +94,7 @@ export function EditorialShell({
                 </Link>
                 <Link
                   aria-current={
-                    location.pathname === "/privacy" ? "page" : undefined
+                    normalizedPath === "/privacy" ? "page" : undefined
                   }
                   to="/privacy"
                 >

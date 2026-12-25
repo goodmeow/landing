@@ -406,7 +406,7 @@ export default function IndexPage(): ReactNode {
         </Page>
 
         <Page side="right">
-          <p className="gm-kicker">OPERATIONAL FOCUS</p>
+          <h2 className="gm-kicker">OPERATIONAL FOCUS</h2>
           <ol className="gm-ledger">
             {OPERATIONAL_FOCUS.map((item) => (
               <li key={item.index} className="gm-ledger-row">

@@ -96,6 +96,22 @@ describe("EditorialLink & EditorialShell", () => {
       </EditorialShell>,
       "/stream",
     );
+    const trailingSlashStreamHtml = renderInApp(
+      <EditorialShell
+        folio="002"
+        subpageNav="gateway"
+        title="Multi-Stream Gateway"
+      >
+        <p>Gateway</p>
+      </EditorialShell>,
+      "/stream/",
+    );
+    const uppercasePrivacyHtml = renderInApp(
+      <EditorialShell folio="003" subpageNav="gateway" title="Privacy Policy">
+        <p>Privacy</p>
+      </EditorialShell>,
+      "/PRIVACY/",
+    );
     const privacyHtml = renderInApp(
       <EditorialShell folio="003" subpageNav="gateway" title="Privacy Policy">
         <p>Privacy</p>
@@ -113,6 +129,12 @@ describe("EditorialLink & EditorialShell", () => {
     expect(streamHtml).toContain('aria-current="page"');
     expect(streamHtml).toContain('href="/stream"');
     expect(streamHtml).toContain('href="/privacy"');
+    expect(trailingSlashStreamHtml).toMatch(
+      /<a[^>]*aria-current="page"[^>]*href="\/stream"|<a[^>]*href="\/stream"[^>]*aria-current="page"/,
+    );
+    expect(uppercasePrivacyHtml).toMatch(
+      /<a[^>]*aria-current="page"[^>]*href="\/privacy"|<a[^>]*href="\/privacy"[^>]*aria-current="page"/,
+    );
     expect(privacyHtml).toContain('aria-current="page"');
     expect(notFoundHtml).toContain('href="/"');
     expect(notFoundHtml).not.toContain('href="/stream"');

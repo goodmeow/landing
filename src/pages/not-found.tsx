@@ -15,7 +15,9 @@ export default function NotFoundPage(): ReactNode {
     <EditorialShell folio="404" subpageNav="not-found" title="Page Not Found">
       <Spread spined className="gm-spread--compact">
         <Page side="left">
-          <p className="gm-kicker">STATUS CODE</p>
+          <p aria-hidden="true" className="gm-kicker">
+            STATUS CODE
+          </p>
           <p aria-hidden="true" className="gm-404-numeral folio-num">
             404
           </p>
@@ -42,7 +44,7 @@ export default function NotFoundPage(): ReactNode {
             </EditorialLink>
           </div>
           <Rule variant="light" />
-          <div className="gm-legal">
+          <div className="gm-prose">
             <p>
               Need to report an issue? Drop a line via{" "}
               <a href="mailto:aarunalr@pm.me">email</a>.

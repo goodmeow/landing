@@ -91,7 +91,7 @@ export default function StreamPage(): ReactNode {
       <Spread spined className="gm-spread--compact">
         <Page side="left">
           <p className="gm-kicker">02 / OAUTH SCOPE</p>
-          <div className="gm-legal">
+          <div className="gm-prose">
             <section>
               <h2>YouTube integration</h2>
               <p>
@@ -115,7 +115,7 @@ export default function StreamPage(): ReactNode {
 
         <Page side="right">
           <p className="gm-kicker">03 / ACCESS &amp; DATA</p>
-          <div className="gm-legal">
+          <div className="gm-prose">
             <section>
               <h2>Private by design</h2>
               <p>
