@@ -45,12 +45,29 @@ describe("EditorialLink & EditorialShell", () => {
       </EditorialLink>,
     );
 
+    const paddedRel = renderInApp(
+      <EditorialLink
+        external
+        href="https://blog.goodmeow.my.id/"
+        rel="  external  "
+      >
+        External
+      </EditorialLink>,
+    );
+    const bareBlank = renderInApp(
+      <EditorialLink href="https://blog.goodmeow.my.id/" target="_blank">
+        Blank
+      </EditorialLink>,
+    );
+
     expect(ext).toContain("<a ");
     expect(ext).toContain(
       'class="folio-btn folio-btn--outline folio-btn--lg gm-btn-link"',
     );
     expect(ext).toContain('target="_blank"');
     expect(ext).toContain('rel="noopener noreferrer"');
+    expect(paddedRel).toContain('rel="external noopener noreferrer"');
+    expect(bareBlank).toContain('rel="noopener noreferrer"');
     expect(internal).toContain('href="/privacy"');
     expect(internal).toContain(
       'class="folio-btn folio-btn--solid folio-btn--md gm-btn-link"',
@@ -73,6 +90,12 @@ describe("EditorialLink & EditorialShell", () => {
       "/",
     );
 
+    const bandMatch = html.match(
+      /<header[^>]*class="folio-band"[^>]*>[\s\S]*?<\/header>/,
+    );
+
+    expect(bandMatch).not.toBeNull();
+    expect(bandMatch?.[0].match(/goodmeow\.my\.id/g)).toHaveLength(1);
     expect(html).toContain("Skip to content");
     expect(html).toContain('href="#main-content"');
     expect(html).toContain("goodmeow.my.id");

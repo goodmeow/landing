@@ -37,6 +37,18 @@ export function normaliseTags(tags: GhostTag[] = []) {
     .filter(Boolean);
 }
 
+export function isSafeHttpUrl(raw: string): boolean {
+  if (!raw) return false;
+
+  try {
+    const parsed = new URL(raw);
+
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export function parseGhostPosts(payload: unknown): BlogPost[] {
   const rawPosts = (payload as { posts?: unknown })?.posts;
 
@@ -55,7 +67,7 @@ export function parseGhostPosts(payload: unknown): BlogPost[] {
         ? normaliseTags(record.tags as GhostTag[])
         : [];
 
-      if (!title || !url) return null;
+      if (!title || !url || !isSafeHttpUrl(url)) return null;
 
       return {
         title,

@@ -44,12 +44,13 @@ export const EditorialLink = forwardRef<HTMLAnchorElement, EditorialLinkProps>(
       className,
     );
     const resolvedTarget = external ? (target ?? "_blank") : target;
-    const resolvedRel = external
-      ? rel
-        ? Array.from(new Set(`${rel} noopener noreferrer`.split(/\s+/))).join(
-            " ",
-          )
-        : "noopener noreferrer"
+    const needsNoopener = external || resolvedTarget === "_blank";
+    const resolvedRel = needsNoopener
+      ? Array.from(
+          new Set(
+            `${rel ?? ""} noopener noreferrer`.split(/\s+/).filter(Boolean),
+          ),
+        ).join(" ")
       : rel;
 
     if (to !== undefined) {

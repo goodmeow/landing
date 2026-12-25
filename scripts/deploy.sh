@@ -13,10 +13,11 @@ fi
 
 npm ci
 npm run test
-npm run lint
+npx eslint src vite.config.ts --max-warnings=0
 npm run build
 
 rsync -az --delete -e ssh dist/ "${DEPLOY_HOST}:${DEPLOY_TARGET}/dist/"
+rsync -az -e ssh deploy/docker-compose.yml "${DEPLOY_HOST}:${DEPLOY_TARGET}/deploy/docker-compose.yml"
 rsync -az --delete -e ssh deploy/nginx/ "${DEPLOY_HOST}:${DEPLOY_TARGET}/deploy/nginx/"
 
 ssh "$DEPLOY_HOST" "cd ${DEPLOY_TARGET} && docker compose -p landing -f deploy/docker-compose.yml up -d --force-recreate"

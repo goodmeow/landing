@@ -392,8 +392,8 @@ code {
   text-decoration: none;
 }
 
-.gm-dossier-head a:hover {
-  color: var(--violet-ink);
+.gm-dossier-head a:hover .gm-avatar {
+  border-color: var(--violet-ink);
 }
 
 .gm-avatar {
@@ -629,7 +629,6 @@ code {
 
 @media (pointer: coarse) {
   .gm-btn-link,
-  .folio-btn,
   .gm-subbar-inner a,
   .gm-channel-link,
   .gm-dispatch-link,

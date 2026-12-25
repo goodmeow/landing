@@ -13,7 +13,7 @@
 
 ## Patterns & Conventions
 - ✅ DO keep volumes relative to repo root (e.g., `../dist`) so CI/CD paths remain stable.
-- ✅ DO update `deploy/nginx/site.conf` for the static landing container; `/stream` and `/privacy` serve their own prebuilt HTML shells (`dist/stream.html`, `dist/privacy.html`). `deploy/nginx/goodmeow.old-template.conf` is a legacy reverse-proxy template, not the live prod config.
+- ✅ DO update `deploy/nginx/site.conf` for the static landing container; `/stream` and `/privacy` serve their own prebuilt HTML shells (`dist/stream.html`, `dist/privacy.html`). `deploy/nginx/goodmeow.conf` is a legacy reverse-proxy template, not the live prod config.
 - ❌ DON'T commit secrets into `.env.blog`; rely on local files ignored by git.
 - ✅ Maintain external network references (`web`)—they assume Traefik/Reverse-proxy orchestration in production.
 - ✅ Keep landing and blog under separate Compose project names via the Makefile to avoid orphan cleanup crossing stacks.
@@ -23,7 +23,7 @@
 - Primary compose file: `deploy/docker-compose.yml`
 - Local overrides: `deploy/docker-compose.local.yml`
 - Ghost stack: `deploy/docker-compose.blog.yml`
-- nginx configs: `deploy/nginx/site.conf`, legacy template `deploy/nginx/goodmeow.old-template.conf`
+- nginx configs: `deploy/nginx/site.conf`, legacy template `deploy/nginx/goodmeow.conf`
 
 ## JIT Index Hints
 - `rg -n "image:" deploy/docker-compose*.yml` – inspect container base images.

@@ -9,9 +9,9 @@
 ## Root Setup Commands
 - `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/folio-ui-framework-0.1.0.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
-- `npm test` – run Vitest suites (`ghost`, `folio-foundation`, `editorial-shell`, `index`, `routes`).
-- `npm run lint` – ESLint with autofix; also run `npx eslint src --max-warnings=0` before commits.
-- `npm run build` – type-checks via `tsc`, stamps `dist/index.html` (`x-build`), and emits `dist/`.
+- `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `use-build-info`, `editorial-shell`, `index`, `routes`).
+- `npm run lint` – ESLint with autofix; also run `npx eslint src vite.config.ts --max-warnings=0` before commits.
+- `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.

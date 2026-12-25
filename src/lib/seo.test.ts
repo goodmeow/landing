@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { applyPageMeta } from "@/lib/seo";
 
@@ -29,7 +29,11 @@ function createFakeDocument() {
 }
 
 describe("applyPageMeta", () => {
-  it("updates title, description, canonical, and social tags", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("updates title, description, robots, canonical, hreflang, and social tags", () => {
     const { document, nodes } = createFakeDocument();
 
     vi.stubGlobal("document", document);
@@ -44,16 +48,43 @@ describe("applyPageMeta", () => {
     expect(nodes.get('meta[name="description"]')?.attributes.content).toBe(
       "Privacy policy copy",
     );
+    expect(nodes.get('meta[name="robots"]')?.attributes.content).toBe(
+      "index, follow, max-image-preview:large",
+    );
     expect(nodes.get('link[rel="canonical"]')?.attributes.href).toBe(
       "https://www.goodmeow.my.id/privacy",
     );
+    expect(
+      nodes.get('link[rel="alternate"][hreflang="en"]')?.attributes.href,
+    ).toBe("https://www.goodmeow.my.id/privacy");
+    expect(
+      nodes.get('link[rel="alternate"][hreflang="x-default"]')?.attributes.href,
+    ).toBe("https://www.goodmeow.my.id/privacy");
     expect(nodes.get('meta[property="og:url"]')?.attributes.content).toBe(
       "https://www.goodmeow.my.id/privacy",
     );
     expect(nodes.get('meta[name="twitter:title"]')?.attributes.content).toBe(
       "Privacy Policy | goodmeow.my.id",
     );
+  });
 
-    vi.unstubAllGlobals();
+  it("applies custom robots directives such as noindex on 404 pages", () => {
+    const { document, nodes } = createFakeDocument();
+
+    vi.stubGlobal("document", document);
+
+    applyPageMeta({
+      title: "Page Not Found | goodmeow.my.id",
+      description: "Missing page",
+      path: "/",
+      robots: "noindex, nofollow",
+    });
+
+    expect(nodes.get('meta[name="robots"]')?.attributes.content).toBe(
+      "noindex, nofollow",
+    );
+    expect(nodes.get('link[rel="canonical"]')?.attributes.href).toBe(
+      "https://www.goodmeow.my.id/",
+    );
   });
 });

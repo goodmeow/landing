@@ -1,31 +1,32 @@
 # scripts Agent Guide
 
 ## Package Identity
-- Build metadata is injected by the Vite plugin in `vite.config.ts`; this directory is reserved for future Node.js utilities.
-- Written in ESM and targeting Node 20+.
+- Operational shell scripts (`scripts/deploy.sh`, `scripts/backup-blog.sh`) supporting production deployment and Ghost blog backups.
+- Build metadata (`x-build`) is injected by `buildVersionPlugin()` in `vite.config.ts` across all three HTML entrypoints (`dist/index.html`, `dist/stream.html`, `dist/privacy.html`).
 
 ## Setup & Run
+- `bash -n scripts/deploy.sh scripts/backup-blog.sh` – syntax-check shell scripts.
+- `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh` – run clean-tree guard, `npm ci`, tests, zero-warning ESLint, build, rsync `dist/` + `deploy/docker-compose.yml` + `deploy/nginx/`, and recreate the landing container.
 - `npm run build` – exercises the Vite build metadata injection.
 
 ## Patterns & Conventions
-- ✅ DO keep scripts ESM (`type: module`) and prefer native Node APIs.
-- ✅ DO resolve paths relative to `import.meta.url` like the existing script to work regardless of CWD.
+- ✅ DO keep shell scripts strict (`set -eu` / `set -euo pipefail`) and executable (`chmod +x`).
+- ✅ DO keep `scripts/deploy.sh` non-mutating during lint checks (`npx eslint src vite.config.ts --max-warnings=0`, not `eslint --fix`).
 - ❌ DON'T add source-mutating build stamp scripts; metadata belongs in the Vite build transform.
-- ✅ Capture and surface errors with actionable messages (`console.error` + `process.exitCode = 1`).
-- ✅ Respect repo boundaries—scripts should not write outside the repository root.
+- ✅ Respect repo boundaries—scripts should not write outside the repository root unless targeting an explicit ops path (e.g., `/home/ubuntu/backups` in `backup-blog.sh`).
 
 ## Touch Points / Key Files
+- Production landing deploy script: `scripts/deploy.sh`
+- Nightly Ghost + MySQL backup script: `scripts/backup-blog.sh`
 - Build metadata plugin: `vite.config.ts`
 
 ## JIT Index Hints
-- `rg -n "x-build|buildVersion" vite.config.ts src` – find metadata related code.
-- `rg -n "execSync" scripts` – inspect git interactions.
-- `rg -n "process.env" scripts` – audit environment variable usage.
+- `rg -n "x-build|buildVersion" vite.config.ts src scripts` – find metadata related code.
+- `rg -n "rsync|docker compose" scripts` – inspect deployment sync steps.
 
 ## Common Gotchas
-- Build metadata should not dirty source `index.html`; inject it into `dist/index.html`.
-- Missing `<meta name="x-build">` in `index.html` leaves the footer without build metadata.
-- Remember to mark executables with the proper shebang (`#!/usr/bin/env node`).
+- Build metadata should not dirty source HTML shells; inject it into `dist/{index,stream,privacy}.html`.
+- Missing `<meta name="x-build">` in `index.html`, `stream.html`, or `privacy.html` leaves the footer without build metadata.
 
 ## Pre-PR Checks
-- `npm run build`
+- `bash -n scripts/deploy.sh scripts/backup-blog.sh && npm run build`

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate, normaliseTags, parseGhostPosts } from "./ghost";
+import {
+  formatDate,
+  isSafeHttpUrl,
+  normaliseTags,
+  parseGhostPosts,
+} from "./ghost";
 
 describe("formatDate", () => {
   it("formats a published date", () => {
@@ -56,5 +61,26 @@ describe("parseGhostPosts", () => {
     expect(parseGhostPosts(null)).toEqual([]);
     expect(parseGhostPosts({ posts: "nope" })).toEqual([]);
     expect(parseGhostPosts({})).toEqual([]);
+  });
+
+  it("drops posts with unsafe or malformed URL schemes", () => {
+    expect(isSafeHttpUrl("https://blog.goodmeow.my.id/post")).toBe(true);
+    expect(isSafeHttpUrl("http://localhost:2368/post")).toBe(true);
+    expect(isSafeHttpUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeHttpUrl("data:text/html,<script>alert(1)</script>")).toBe(
+      false,
+    );
+    expect(isSafeHttpUrl("/relative/path")).toBe(false);
+
+    const posts = parseGhostPosts({
+      posts: [
+        { title: "XSS", url: "javascript:alert(1)" },
+        { title: "Data URI", url: "data:text/html,hi" },
+        { title: "Relative", url: "/posts/1" },
+        { title: "Valid", url: "https://blog.goodmeow.my.id/valid" },
+      ],
+    });
+
+    expect(posts.map((post) => post.title)).toEqual(["Valid"]);
   });
 });

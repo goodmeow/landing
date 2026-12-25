@@ -1,12 +1,19 @@
 const SITE_URL = "https://www.goodmeow.my.id";
+const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
 
 export interface PageMeta {
   title: string;
   description: string;
   path: string;
+  robots?: string;
 }
 
-export function applyPageMeta({ description, path, title }: PageMeta): void {
+export function applyPageMeta({
+  description,
+  path,
+  robots = DEFAULT_ROBOTS,
+  title,
+}: PageMeta): void {
   if (typeof document === "undefined") {
     return;
   }
@@ -17,7 +24,10 @@ export function applyPageMeta({ description, path, title }: PageMeta): void {
 
   const values: Array<[string, "content" | "href", string]> = [
     ['meta[name="description"]', "content", description],
+    ['meta[name="robots"]', "content", robots],
     ['link[rel="canonical"]', "href", url],
+    ['link[rel="alternate"][hreflang="en"]', "href", url],
+    ['link[rel="alternate"][hreflang="x-default"]', "href", url],
     ['meta[property="og:title"]', "content", title],
     ['meta[property="og:description"]', "content", description],
     ['meta[property="og:url"]', "content", url],

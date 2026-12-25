@@ -39,7 +39,9 @@ describe("Subpage routes", () => {
     expect(html).toContain("youtube.force-ssl");
     expect(html).toContain("https://stream.goodmeow.my.id");
     expect(html).toContain("mailto:aarunalr@pm.me");
-    expect(html).toContain('aria-current="page"');
+    expect(html).toMatch(
+      /<a[^>]*aria-current="page"[^>]*href="\/stream"|<a[^>]*href="\/stream"[^>]*aria-current="page"/,
+    );
     expect(html).toContain('href="/"');
     expect(html).toContain('href="/privacy"');
     assertNoSkippedHeadings(html);
@@ -57,8 +59,18 @@ describe("Subpage routes", () => {
     }
 
     expect(html).toContain("Google API Services User Data Policy");
-    expect(html).toContain('aria-current="page"');
+    expect(html).toMatch(
+      /<a[^>]*aria-current="page"[^>]*href="\/privacy"|<a[^>]*href="\/privacy"[^>]*aria-current="page"/,
+    );
     assertNoSkippedHeadings(html);
+  });
+
+  it("canonicalizes .html entry URLs via Navigate rather than rendering 404", () => {
+    for (const htmlPath of ["/index.html", "/stream.html", "/privacy.html"]) {
+      const html = renderRoute(htmlPath);
+
+      expect(html, htmlPath).not.toContain("gm-404-numeral");
+    }
   });
 
   it("renders 404 with Folio numeral, recovery actions, and no gateway/privacy subbar links", () => {

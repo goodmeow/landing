@@ -9,7 +9,7 @@
 - `npm run dev` – Vite dev server with hot reload.
 - `npm test` – run Vitest suites across `src/`.
 - `npm run lint` / `npx eslint src --max-warnings=0` – ESLint autofix and strict zero-warning check.
-- `npm run build` – type-checks (`tsc`), stamps `dist/index.html`, and bundles.
+- `npm run build` – type-checks (`tsc`), stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html`, and bundles.
 - `npm run preview` – serve the production build for smoke tests.
 
 ## Patterns & Conventions

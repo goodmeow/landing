@@ -15,13 +15,16 @@ const ROOT = path.resolve(
 );
 
 describe("folio foundation", () => {
-  it("embeds the exact zero-FOUC theme init script and Geist fonts in index.html", () => {
-    const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  it("embeds the exact zero-FOUC theme init script, Geist fonts, and x-build meta in all HTML shells", () => {
+    for (const file of ["index.html", "stream.html", "privacy.html"]) {
+      const html = readFileSync(path.join(ROOT, file), "utf8");
 
-    expect(html).toContain(getThemeInitScript());
-    expect(html).toContain("family=Geist:wght@300..700");
-    expect(html).toContain("family=Geist+Mono:wght@400;500");
-    expect(html).not.toContain("gm-theme-preference");
+      expect(html, file).toContain(getThemeInitScript());
+      expect(html, file).toContain("family=Geist:wght@300..700");
+      expect(html, file).toContain("family=Geist+Mono:wght@400;500");
+      expect(html, file).toContain('name="x-build"');
+      expect(html, file).not.toContain("gm-theme-preference");
+    }
   });
 
   it("exposes all 7 themes and safely ignores legacy or invalid theme keys", () => {

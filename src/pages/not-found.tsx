@@ -5,10 +5,16 @@ import { Page, Rule, Spread } from "folio-ui-framework";
 
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
+import { applyPageMeta } from "@/lib/seo";
 
 export default function NotFoundPage(): ReactNode {
   useEffect(() => {
-    document.title = "Page Not Found | goodmeow.my.id";
+    applyPageMeta({
+      description: "The requested page could not be found on goodmeow.my.id.",
+      path: "/",
+      robots: "noindex, nofollow",
+      title: "Page Not Found | goodmeow.my.id",
+    });
   }, []);
 
   return (

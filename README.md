@@ -1,20 +1,22 @@
 # goodmeow.my.id Landing
 
-React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/contact sections, and surfaces the current build metadata.
+React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/credentials/contact sections in a 4-spread editorial layout, and surfaces the current build metadata.
 
 ## Stack
 - React 18, TypeScript, Vite 7
-- HeroUI v2 components with Tailwind v4 utilities (`src/styles/globals.css`)
-- Framer Motion for subtle entrance animations
+- `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`) with 7 WCAG 2.2 AA editorial themes and zero-FOUC theme initialization
+- Token-pure CSS (`src/styles/globals.css`) layered over `folio-ui-framework/styles.css` and `folio-ui-framework/base.css`
 - Ghost Content API for the “Latest Writing” section
 
 ## Getting Started
 ```bash
-npm install            # install dependencies
-npm run dev            # start Vite on http://localhost:5173
-npm run lint           # lint + autofix
-npm run build          # type-check, stamp dist/index.html, and emit dist/
-npm run preview        # serve the production bundle locally
+npm ci                                      # install dependencies offline via vendored tarball
+npm run dev                                 # start Vite on http://localhost:5173
+npm test                                    # run Vitest suites
+npm run lint                                # lint + autofix
+npx eslint src vite.config.ts --max-warnings=0
+npm run build                               # type-check, stamp dist/{index,stream,privacy}.html, and emit dist/
+npm run preview                             # serve the production bundle locally
 ```
 
 Environment variables live in `.env.local` (see `.env.example`). At minimum set:
@@ -38,21 +40,21 @@ docker network create web
 The Makefile uses separate Compose project names for landing and blog so each stack can be recreated without orphan-container warnings.
 
 ## Deployment Notes
-- `dist/` contains the static bundle; host via nginx, Vercel, or any static host.
-- Deploy from a machine that has Node: `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh`. It refuses a dirty tree, runs tests/lint/build, rsyncs `dist/` and recreates the container.
+- `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); host via nginx, Vercel, or any static host.
+- Deploy from a machine that has Node: `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh`. It refuses a dirty tree, runs tests, strict zero-warning lint, and build, rsyncs `dist/`, `deploy/docker-compose.yml`, and `deploy/nginx/`, and recreates the container.
 - The Docker/nginx manifests live under `deploy/`; use `make landing-deploy` for the static landing container and `make blog-deploy` for Ghost + MySQL.
-- Vite stamps `dist/index.html` with `YYYY.MM.DD+<shortSHA>` during `npm run build` so the footer shows the current deploy without dirtying source files.
+- Vite stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` with `YYYY.MM.DD+<shortSHA>` during `npm run build` so the footer shows the current deploy without dirtying source files.
 - `deploy/nginx/goodmeow.conf` was the legacy Nginx vhost; the live reverse proxy now runs in `caddy-proxy` at `/home/ubuntu/rev-prox/caddy/conf.d/goodmeow.caddy`.
 
 ## Backups
 - Blog data lives outside the checkout in `/home/ubuntu/blog_data` (`blog_mysql`, `blog_content`).
 - `scripts/backup-blog.sh` dumps both into `/home/ubuntu/backups` and prunes after 14 days; it runs from cron at 02:15.
 
-
 ## Additional Resources
 - Contributor & operations guide: [AGENTS.md](./AGENTS.md)
+- Design system guide: [DESIGN.md](./DESIGN.md)
 - SEO assets: `public/robots.txt`, `public/site.webmanifest`, `public/sitemap.xml`
 
 ## License
-- Application code is licensed under [MIT](./LICENSE).
-- Site content is licensed under [CC BY-SA 4.0](./LICENSE.md).
+- Application code is licensed under [GPL-3.0-only](./LICENSE) (see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for upstream Folio attributions).
+- Site editorial content is licensed under [CC BY-SA 4.0](./LICENSE.md).
