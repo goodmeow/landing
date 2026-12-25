@@ -1,0 +1,66 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+
+import IndexPage from "@/pages/index";
+import { Provider } from "@/provider";
+
+function renderHome() {
+  return renderToStaticMarkup(
+    <MemoryRouter initialEntries={["/"]}>
+      <Provider>
+        <IndexPage />
+      </Provider>
+    </MemoryRouter>,
+  );
+}
+
+describe("IndexPage", () => {
+  it("renders all 4 editorial spreads and MastheadBand section pagers", () => {
+    const html = renderHome();
+
+    expect(html).toContain('id="top"');
+    expect(html).toContain('id="blog"');
+    expect(html).toContain('id="about"');
+    expect(html).toContain('id="contact"');
+    expect(html).toContain("folio-spread--spined");
+    expect(html).toContain("Cover");
+    expect(html).toContain("Writing");
+    expect(html).toContain("About");
+    expect(html).toContain("Contact");
+    expect(html).toContain("IT Operations, Monitoring, and Developer Notes");
+    expect(html).toContain("Routing &amp; Switching");
+  });
+
+  it("renders all 6 verified credentials inside Folio DataTable and all 5 contact channels", () => {
+    const html = renderHome();
+
+    expect(html).toContain("folio-data-table");
+    expect(html).toContain(
+      "Fortinet Certified Associate (FCA) in Cybersecurity",
+    );
+    expect(html).toContain("FortiGate 7.6 Operator");
+    expect(html).toContain("AWS Certified Cloud Practitioner");
+    expect(html).toContain("Cisco Networking Basics");
+    expect(html).toContain(
+      "Google Business Intelligence Professional Certificate",
+    );
+    expect(html).toContain("EF SET English Certificate 62/100 (C1 Advanced)");
+    expect(html).toContain("mailto:aarunalr@pm.me");
+    expect(html).toContain("https://github.com/goodmeow");
+    expect(html).toContain("https://www.linkedin.com/in/aarunalr");
+    expect(html).toContain("https://linktr.ee/goodmeow");
+    expect(html).toContain(
+      "https://www.credly.com/users/harun-al-rasyid.244a3d00",
+    );
+  });
+
+  it("renders accessible Ghost fallback status with blog archive link and keeps /stream & /privacy off /", () => {
+    const html = renderHome();
+
+    expect(html).toContain('role="status"');
+    expect(html).toContain("https://blog.goodmeow.my.id/");
+    expect(html).not.toContain('href="/stream"');
+    expect(html).not.toContain('href="/privacy"');
+  });
+});

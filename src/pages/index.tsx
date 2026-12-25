@@ -1,74 +1,292 @@
-import type { Variants } from "framer-motion";
+import type { ComponentType, ReactNode } from "react";
+import type { DataTableColumn, MastheadSection } from "folio-ui-framework";
+import type { IconProps } from "@/components/contact-icons";
+import type { BlogPost } from "@/lib/ghost";
 
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@heroui/button";
-import { Card, CardBody, CardFooter, CardHeader } from "@heroui/card";
-import { Chip } from "@heroui/chip";
-import { Divider } from "@heroui/divider";
+import { useCallback, useEffect, useState } from "react";
 import {
-  Navbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
-  NavbarMenu,
-  NavbarMenuItem,
-  NavbarMenuToggle,
-} from "@heroui/navbar";
-import {
-  Bars3Icon,
-  MagnifyingGlassIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+  Badge,
+  BodyColumns,
+  DataTable,
+  Page,
+  Rule,
+  Spread,
+} from "folio-ui-framework";
 
-import { CurrentTime } from "@/components/current-time";
-import { NavButton } from "@/components/nav-button";
 import {
   CredlyIcon,
   GithubIcon,
-  LinktreeIcon,
   LinkedinIcon,
+  LinktreeIcon,
   ProtonMailIcon,
 } from "@/components/contact-icons";
-import { SiteFooter } from "@/components/site-footer";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { useThemePreference } from "@/hooks/use-theme-preference";
-import { parseGhostPosts, type BlogPost } from "@/lib/ghost";
+import { EditorialLink } from "@/components/editorial-link";
+import { EditorialShell } from "@/components/editorial-shell";
+import { parseGhostPosts } from "@/lib/ghost";
 
 const DEFAULT_GHOST_API_URL =
   "https://blog.goodmeow.my.id/ghost/api/content/posts/";
-const MotionSection = motion.section;
+const BLOG_ARCHIVE_URL = "https://blog.goodmeow.my.id/";
+const CREDLY_URL = "https://www.credly.com/users/harun-al-rasyid.244a3d00";
+const GRAVATAR_PROFILE_URL =
+  "https://gravatar.com/3a273241dc4e42e7044c3fbc3ab24bf2";
+const GRAVATAR_AVATAR_URL =
+  "https://secure.gravatar.com/avatar/3a273241dc4e42e7044c3fbc3ab24bf2?s=160";
 const PAGE_TITLE = "goodmeow.dev — IT Ops, Monitoring & Networking Notes";
-const NAV_ITEMS = [
-  { label: "Blog", href: "#blog" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+
+const SECTIONS: readonly MastheadSection[] = [
+  { id: "top", label: "Cover" },
+  { id: "blog", label: "Writing" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ];
 
-export default function IndexPage() {
-  const { theme, setTheme } = useThemePreference();
+interface FocusItem {
+  index: string;
+  title: string;
+  summary: string;
+}
+
+const OPERATIONAL_FOCUS: readonly FocusItem[] = [
+  {
+    index: "01",
+    title: "Routing & Switching",
+    summary:
+      "MikroTik CRS354 Layer-3 routing, Cisco Catalyst 9300, Aruba CX switching, VLAN segmentation, and gateway migration.",
+  },
+  {
+    index: "02",
+    title: "Perimeter & Virtualization",
+    summary:
+      "FortiGate 401F firewall administration, Hyper-V infrastructure, and enterprise server operations.",
+  },
+  {
+    index: "03",
+    title: "Monitoring & Naming",
+    summary:
+      "Zabbix SLA availability reporting on Ubuntu Linux and Windows DNS Split-DNS architecture.",
+  },
+  {
+    index: "04",
+    title: "Linux, Cloud & Workplace",
+    summary:
+      "Docker, Linux server automation, and Microsoft 365 administration covering Exchange Online, Purview, and eDiscovery.",
+  },
+];
+
+interface Credential {
+  id: string;
+  name: string;
+  issuer: string;
+  domain: string;
+}
+
+const CREDENTIALS: readonly Credential[] = [
+  {
+    id: "fca-cybersecurity",
+    name: "Fortinet Certified Associate (FCA) in Cybersecurity",
+    issuer: "Fortinet",
+    domain: "Security",
+  },
+  {
+    id: "fortigate-operator",
+    name: "FortiGate 7.6 Operator",
+    issuer: "Fortinet",
+    domain: "Network Security",
+  },
+  {
+    id: "aws-cloud-practitioner",
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    domain: "Cloud",
+  },
+  {
+    id: "cisco-networking-basics",
+    name: "Cisco Networking Basics",
+    issuer: "Cisco",
+    domain: "Networking",
+  },
+  {
+    id: "google-bi",
+    name: "Google Business Intelligence Professional Certificate",
+    issuer: "Google",
+    domain: "Analytics",
+  },
+  {
+    id: "ef-set-c1",
+    name: "EF SET English Certificate 62/100 (C1 Advanced)",
+    issuer: "EF Standard English Test",
+    domain: "Language",
+  },
+];
+
+const CREDENTIAL_COLUMNS: readonly DataTableColumn<Credential>[] = [
+  {
+    key: "name",
+    header: "Credential",
+    sortable: true,
+    sortValue: (row) => row.name,
+    render: (row) => row.name,
+  },
+  {
+    key: "issuer",
+    header: "Issuer",
+    sortable: true,
+    sortValue: (row) => row.issuer,
+    render: (row) => row.issuer,
+  },
+  {
+    key: "domain",
+    header: "Domain",
+    sortable: true,
+    sortValue: (row) => row.domain,
+    render: (row) => row.domain,
+  },
+];
+
+interface ContactChannel {
+  label: string;
+  handle: string;
+  href: string;
+  external: boolean;
+  Icon: ComponentType<IconProps>;
+}
+
+const CONTACT_CHANNELS: readonly ContactChannel[] = [
+  {
+    label: "Email",
+    handle: "aarunalr@pm.me",
+    href: "mailto:aarunalr@pm.me",
+    external: false,
+    Icon: ProtonMailIcon,
+  },
+  {
+    label: "GitHub",
+    handle: "github.com/goodmeow",
+    href: "https://github.com/goodmeow",
+    external: true,
+    Icon: GithubIcon,
+  },
+  {
+    label: "Credly",
+    handle: "harun-al-rasyid.244a3d00",
+    href: CREDLY_URL,
+    external: true,
+    Icon: CredlyIcon,
+  },
+  {
+    label: "LinkedIn",
+    handle: "linkedin.com/in/aarunalr",
+    href: "https://www.linkedin.com/in/aarunalr",
+    external: true,
+    Icon: LinkedinIcon,
+  },
+  {
+    label: "Linktree",
+    handle: "linktr.ee/goodmeow",
+    href: "https://linktr.ee/goodmeow",
+    external: true,
+    Icon: LinktreeIcon,
+  },
+];
+
+export default function IndexPage(): ReactNode {
   const ghostContentUrl =
     import.meta.env.VITE_GHOST_CONTENT_URL?.trim() || DEFAULT_GHOST_API_URL;
   const ghostContentKey = import.meta.env.VITE_GHOST_CONTENT_KEY?.trim() ?? "";
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const [activeSection, setActiveSection] = useState(0);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loadingPosts, setLoadingPosts] = useState<boolean>(
     Boolean(ghostContentKey),
   );
   const [postsErrored, setPostsErrored] = useState(false);
 
-  const blogCardVariants = useMemo<Variants>(
-    () => ({
-      hidden: { opacity: 0, y: 16 },
-      visible: { opacity: 1, y: 0 },
-    }),
-    [],
-  );
+  const handleNavigateSection = useCallback((index: number) => {
+    const target = SECTIONS[index];
 
-  const closeMenu = () => setIsMenuOpen(false);
+    if (!target || typeof document === "undefined") {
+      return;
+    }
+
+    const element = document.getElementById(target.id);
+
+    if (!element) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    element.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    setActiveSection(index);
+  }, []);
 
   useEffect(() => {
     document.title = PAGE_TITLE;
+  }, []);
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+
+    const elements = SECTIONS.map((section) =>
+      document.getElementById(section.id),
+    ).filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) {
+      return;
+    }
+
+    const ratios = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
+        }
+
+        let bestIndex = -1;
+        let bestRatio = 0;
+
+        SECTIONS.forEach((section, index) => {
+          const ratio = ratios.get(section.id) ?? 0;
+
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestIndex = index;
+          }
+        });
+
+        if (bestIndex !== -1) {
+          setActiveSection(bestIndex);
+        }
+      },
+      {
+        rootMargin: "-40px 0px -45% 0px",
+        threshold: [0, 0.25, 0.5, 0.75],
+      },
+    );
+
+    for (const element of elements) {
+      observer.observe(element);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -106,13 +324,15 @@ export default function IndexPage() {
         const payload: unknown = await response.json();
         const mapped = parseGhostPosts(payload);
 
-        if (!ignore && mapped.length) {
+        if (!ignore) {
           setBlogPosts(mapped);
           setPostsErrored(false);
         }
       } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError")
+        if (error instanceof DOMException && error.name === "AbortError") {
           return;
+        }
+
         if (!ignore) {
           // eslint-disable-next-line no-console -- Ghost failures are otherwise invisible
           console.error("Failed to load Ghost posts", error);
@@ -134,357 +354,293 @@ export default function IndexPage() {
   }, [ghostContentKey, ghostContentUrl]);
 
   return (
-    <>
-      <Navbar
-        isBordered
-        shouldHideOnScroll
-        classNames={{
-          base: "navbar-base",
-          wrapper: "container docs-navbar-wrapper",
-          menu: "docs-navbar-menu",
-          menuItem: "docs-navbar-menu-item",
-        }}
-        isMenuOpen={isMenuOpen}
-        position="sticky"
-        onMenuOpenChange={setIsMenuOpen}
-      >
-        <NavbarContent className="docs-navbar-toggle" justify="start">
-          <NavbarMenuToggle
-            aria-expanded={isMenuOpen}
-            aria-label="Toggle navigation menu"
-            icon={(open: boolean) =>
-              open ? (
-                <XMarkIcon className="h-5 w-5" />
-              ) : (
-                <Bars3Icon className="h-5 w-5" />
-              )
-            }
-          />
-        </NavbarContent>
-        <NavbarBrand className="docs-navbar-brand">
-          <a className="brand-overhead" href="#top" onClick={closeMenu}>
-            <span className="brand-mark">gm</span>
-            <span className="brand-copy">
-              <span>goodmeow.dev</span>
-              <small>ops notes</small>
-            </span>
-          </a>
-        </NavbarBrand>
-        <NavbarContent
-          aria-label="Primary navigation"
-          className="docs-navbar-links"
-          justify="center"
-        >
-          {NAV_ITEMS.map((item) => (
-            <NavbarItem key={item.href}>
-              <NavButton as="a" href={item.href}>
-                {item.label}
-              </NavButton>
-            </NavbarItem>
-          ))}
-        </NavbarContent>
-        <NavbarContent className="docs-navbar-tools" justify="end">
-          <NavbarItem>
-            <a className="docs-search" href="#blog">
-              <MagnifyingGlassIcon aria-hidden="true" focusable="false" />
-              <span>Browse posts</span>
-            </a>
-          </NavbarItem>
-          <NavbarItem>
-            <ThemeToggle theme={theme} onThemeChange={setTheme} />
-          </NavbarItem>
-          <NavbarItem className="docs-navbar-clock">
-            <CurrentTime className="theme-clock" />
-          </NavbarItem>
-        </NavbarContent>
-        <NavbarMenu>
-          {NAV_ITEMS.map((item) => (
-            <NavbarMenuItem key={item.href}>
-              <a
-                className="docs-menu-link"
-                href={item.href}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </a>
-            </NavbarMenuItem>
-          ))}
-          <NavbarMenuItem>
-            <a className="docs-menu-search" href="#blog" onClick={closeMenu}>
-              <MagnifyingGlassIcon aria-hidden="true" focusable="false" />
-              <span>Browse posts</span>
-            </a>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <ThemeToggle
-              labeled
-              className="theme-segment-mobile"
-              theme={theme}
-              onThemeChange={setTheme}
-            />
-          </NavbarMenuItem>
-        </NavbarMenu>
-      </Navbar>
-
-      <main>
-        <MotionSection
-          animate={{ opacity: 1, y: 0 }}
-          className="hero"
-          id="top"
-          initial={{ opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <div className="container">
-            <h1>IT Operations, Monitoring, and Developer Notes</h1>
-            <p className="lead">
-              goodmeow.dev is the personal notebook of Harun Al Rasyid, covering
-              infrastructure reliability, Docker, Linux, monitoring, automation,
-              and lessons from day-to-day IT operations work.
-            </p>
-            <div className="cta">
-              <Button
-                as="a"
-                className="cta-accent"
-                color="default"
-                disableRipple={false}
-                href="#blog"
-                radius="full"
-                size="md"
-              >
-                Read the Blog
-              </Button>
-            </div>
+    <EditorialShell
+      activeSection={activeSection}
+      folio="001"
+      sections={SECTIONS}
+      title="Ops Notes"
+      onNavigateSection={handleNavigateSection}
+    >
+      <Spread spined className="gm-spread--cover" id="top">
+        <Page headlineFirst side="left">
+          <p className="gm-kicker">01 / INFRASTRUCTURE NOTEBOOK</p>
+          <h1 className="gm-display">
+            IT Operations, Monitoring, and Developer Notes
+          </h1>
+          <p className="gm-lede">
+            goodmeow.dev is the personal notebook of Harun Al Rasyid, covering
+            infrastructure reliability, Docker, Linux, monitoring, automation,
+            and lessons from day-to-day IT operations work.
+          </p>
+          <Rule variant="light" />
+          <div className="gm-actions">
+            <EditorialLink href="#blog" size="md" variant="solid">
+              Read the Blog
+            </EditorialLink>
+            <EditorialLink
+              external
+              href={BLOG_ARCHIVE_URL}
+              size="md"
+              variant="outline"
+            >
+              Full Archive
+            </EditorialLink>
           </div>
-        </MotionSection>
+        </Page>
 
-        <MotionSection
-          className="section"
-          id="blog"
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
-          whileInView={{ opacity: 1 }}
-        >
-          <div className="container">
-            <div className="section-head">
-              <h2>Latest Writing</h2>
-              <a className="see-all" href="https://blog.goodmeow.my.id/">
-                View all posts →
-              </a>
-            </div>
-            <div className="grid cards">
+        <Page side="right">
+          <p className="gm-kicker">OPERATIONAL FOCUS</p>
+          <ol className="gm-ledger">
+            {OPERATIONAL_FOCUS.map((item) => (
+              <li key={item.index} className="gm-ledger-row">
+                <span className="folio-num">{item.index}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Page>
+      </Spread>
+
+      <Spread spined className="gm-spread--compact" id="blog">
+        <Page side="left">
+          <p className="gm-kicker">02 / LATEST WRITING</p>
+          <h2>Latest Writing</h2>
+          <p className="gm-lede">
+            Field notes and runbooks syndicated from blog.goodmeow.my.id
+            covering enterprise routing, firewalling, monitoring, Linux, and
+            Docker.
+          </p>
+          <Rule variant="light" />
+          <div className="gm-actions">
+            <EditorialLink
+              external
+              href={BLOG_ARCHIVE_URL}
+              size="md"
+              variant="outline"
+            >
+              View all posts
+            </EditorialLink>
+          </div>
+        </Page>
+
+        <Page side="right">
+          {blogPosts.length > 0 ? (
+            <ol className="gm-dispatch-list">
               {blogPosts.map((post, index) => (
-                <motion.div
-                  key={post.url}
-                  animate="visible"
-                  className="blog-card-wrapper"
-                  initial="hidden"
-                  transition={{
-                    duration: 0.35,
-                    ease: "easeOut",
-                    delay: index * 0.08,
-                  }}
-                  variants={blogCardVariants}
-                >
-                  <Card
-                    isPressable
-                    aria-label={`Read ${post.title}`}
-                    as="a"
-                    className="blog-card blog-card-link"
-                    disableRipple={false}
+                <li key={post.url}>
+                  <a
+                    className="gm-dispatch-link"
                     href={post.url}
-                    radius="lg"
                     rel="noopener noreferrer"
-                    shadow="sm"
                     target="_blank"
                   >
-                    <CardHeader className="blog-card-header">
-                      <div className="blog-card-title">
-                        <h3>{post.title}</h3>
-                        <p className="muted blog-card-date">
-                          <time dateTime={post.isoDate ?? post.date}>
-                            {post.date}
-                          </time>
-                        </p>
+                    <div
+                      style={{
+                        alignItems: "center",
+                        display: "flex",
+                        gap: "var(--s-2)",
+                      }}
+                    >
+                      <span className="gm-clock folio-num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {post.date ? (
+                        <time dateTime={post.isoDate || post.date}>
+                          {post.date}
+                        </time>
+                      ) : null}
+                    </div>
+                    <h3>{post.title}</h3>
+                    {post.description ? <p>{post.description}</p> : null}
+                    {post.tags.length > 0 ? (
+                      <div
+                        style={{
+                          display: "flex",
+                          flexWrap: "wrap",
+                          gap: "var(--s-1)",
+                        }}
+                      >
+                        {post.tags.map((tag) => (
+                          <Badge key={tag} variant="follow">
+                            {tag}
+                          </Badge>
+                        ))}
                       </div>
-                    </CardHeader>
-                    <CardBody className="blog-card-body">
-                      <p className="blog-card-excerpt">{post.description}</p>
-                    </CardBody>
-                    {post.tags.length > 0 && (
-                      <CardFooter className="blog-card-footer">
-                        <div className="tags">
-                          {post.tags.map((tag) => (
-                            <Chip
-                              key={tag}
-                              className="tag-chip"
-                              radius="full"
-                              size="sm"
-                              variant="flat"
-                            >
-                              {tag}
-                            </Chip>
-                          ))}
-                        </div>
-                      </CardFooter>
-                    )}
-                  </Card>
-                </motion.div>
+                    ) : null}
+                  </a>
+                </li>
               ))}
+            </ol>
+          ) : null}
+
+          {loadingPosts ? (
+            <div aria-live="polite" className="gm-status-box" role="status">
+              <p>Fetching the latest dispatches from blog.goodmeow.my.id…</p>
+              <EditorialLink
+                external
+                href={BLOG_ARCHIVE_URL}
+                size="sm"
+                variant="outline"
+              >
+                Visit the full blog
+              </EditorialLink>
             </div>
-            {loadingPosts && (
-              <p aria-live="polite" className="blog-status" role="status">
-                Loading latest posts…
-              </p>
-            )}
-            {!loadingPosts && blogPosts.length === 0 && (
-              <p aria-live="polite" className="blog-status" role="status">
+          ) : null}
+
+          {!loadingPosts && blogPosts.length === 0 ? (
+            <div aria-live="polite" className="gm-status-box" role="status">
+              <p>
                 {postsErrored
-                  ? "Unable to load the latest posts right now."
-                  : "No recent posts published yet."}{" "}
-                <a
-                  href="https://blog.goodmeow.my.id/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Visit the full blog
-                </a>
-                .
+                  ? "Unable to reach the Ghost Content API right now. Browse published notes directly on the full blog."
+                  : ghostContentKey
+                    ? "No recent posts were returned from the Ghost feed yet. Browse the full archive directly."
+                    : "Live Ghost syndication is not configured in this build. Read published articles directly on the full blog."}
               </p>
-            )}
-          </div>
-        </MotionSection>
+              <EditorialLink
+                external
+                href={BLOG_ARCHIVE_URL}
+                size="sm"
+                variant="outline"
+              >
+                Visit the full blog
+              </EditorialLink>
+            </div>
+          ) : null}
+        </Page>
+      </Spread>
 
-        <section className="section" id="about">
-          <div className="container">
-            <Card isBlurred className="about-card" radius="lg" shadow="sm">
-              <CardHeader className="about-card-header">
+      <Spread spined className="gm-spread--compact" id="about">
+        <Page side="left">
+          <p className="gm-kicker">03 / DOSSIER</p>
+          <div className="gm-dossier-head">
+            <a
+              aria-label="View Gravatar profile"
+              href={GRAVATAR_PROFILE_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <img
+                alt="Harun Al Rasyid"
+                className="gm-avatar"
+                height={64}
+                loading="lazy"
+                src={GRAVATAR_AVATAR_URL}
+                width={64}
+              />
+            </a>
+            <div>
+              <h2 style={{ marginBottom: "var(--s-1)" }}>About</h2>
+              <span className="gm-clock">Harun Al Rasyid</span>
+            </div>
+          </div>
+          <Rule variant="strong" />
+          <BodyColumns>
+            <div>
+              <p>
+                IT Infrastructure Engineer with hands-on Data Center and
+                enterprise networking experience — currently serving as the
+                infrastructure focal point for a corporate office building,
+                driving day-to-day IT operations and enterprise network
+                implementation.
+              </p>
+              <p>
+                Designed and implemented MikroTik CRS354 as the Data Center
+                Layer-3 routing platform, integrating Hyper-V infrastructure,
+                enterprise servers, and FortiGate 401F. Planned and executed
+                VLAN segmentation, IP addressing, gateway migration, and
+                inter-VLAN routing. Collaborated on Cisco Catalyst 9300 and
+                Aruba CX switching deployment.
+              </p>
+            </div>
+            <div>
+              <p>
+                Deployed Zabbix monitoring on Ubuntu Linux with SLA availability
+                reporting, built Windows DNS Split-DNS architecture, and
+                administered Microsoft 365 services including Exchange Online,
+                Purview, and eDiscovery.
+              </p>
+              <p>
+                This site collects practical notes on MikroTik routing,
+                FortiGate, monitoring, incident response, Docker, Linux servers,
+                and automation patterns useful for keeping production systems
+                understandable and reliable.
+              </p>
+            </div>
+          </BodyColumns>
+        </Page>
+
+        <Page side="right">
+          <p className="gm-kicker">CREDENTIAL LEDGER</p>
+          <h3>Verified Credentials</h3>
+          <DataTable
+            caption="Verified technical and language credentials"
+            columns={CREDENTIAL_COLUMNS}
+            rowKey={(row) => row.id}
+            rows={CREDENTIALS}
+          />
+          <div className="gm-actions">
+            <EditorialLink
+              external
+              href={CREDLY_URL}
+              size="sm"
+              variant="outline"
+            >
+              <CredlyIcon size={16} />
+              Verify badges on Credly
+            </EditorialLink>
+          </div>
+        </Page>
+      </Spread>
+
+      <Spread spined className="gm-spread--compact" id="contact">
+        <Page side="left">
+          <p className="gm-kicker">04 / CORRESPONDENCE</p>
+          <h2>Let&apos;s catch up!</h2>
+          <p className="gm-lede">This is where you can find me to work with.</p>
+          <Rule variant="light" />
+          <div className="gm-actions">
+            <EditorialLink
+              href="mailto:aarunalr@pm.me"
+              size="md"
+              variant="solid"
+            >
+              <ProtonMailIcon size={16} />
+              Email me
+            </EditorialLink>
+          </div>
+        </Page>
+
+        <Page side="right">
+          <p className="gm-kicker">CHANNELS</p>
+          <ul className="gm-channel-list">
+            {CONTACT_CHANNELS.map(({ Icon, external, handle, href, label }) => (
+              <li key={href}>
                 <a
-                  aria-label="View Gravatar profile"
-                  className="avatar-link"
-                  href="https://gravatar.com/3a273241dc4e42e7044c3fbc3ab24bf2"
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  className="gm-channel-link"
+                  href={href}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  target={external ? "_blank" : undefined}
                 >
-                  <div aria-hidden="true" className="avatar" />
+                  <span
+                    style={{
+                      alignItems: "center",
+                      display: "inline-flex",
+                      gap: "var(--s-2)",
+                    }}
+                  >
+                    <Icon size={18} />
+                    {label}
+                  </span>
+                  <span>{handle}</span>
                 </a>
-                <Divider className="about-divider" orientation="vertical" />
-                <div>
-                  <h2>About</h2>
-                </div>
-              </CardHeader>
-              <CardBody className="about-card-body">
-                <p>
-                  IT Infrastructure Engineer with hands-on Data Center and
-                  enterprise networking experience — currently serving as the
-                  infrastructure focal point for a corporate office building,
-                  driving day-to-day IT operations and enterprise network
-                  implementation.
-                </p>
-                <p>
-                  Designed and implemented MikroTik CRS354 as the Data Center
-                  Layer-3 routing platform, integrating Hyper-V infrastructure,
-                  enterprise servers, and FortiGate 401F. Planned and executed
-                  VLAN segmentation, IP addressing, gateway migration, and
-                  inter-VLAN routing. Collaborated on Cisco Catalyst 9300 and
-                  Aruba CX switching deployment.
-                </p>
-                <p>
-                  Deployed Zabbix monitoring on Ubuntu Linux with SLA
-                  availability reporting, built Windows DNS Split-DNS
-                  architecture, and administered Microsoft 365 services
-                  including Exchange Online, Purview, and eDiscovery.
-                </p>
-                <p>
-                  This site collects practical notes on MikroTik routing,
-                  FortiGate, monitoring, incident response, Docker, Linux
-                  servers, and automation patterns useful for keeping production
-                  systems understandable and reliable.
-                </p>
-              </CardBody>
-            </Card>
-          </div>
-        </section>
-
-        <section className="section contact" id="contact">
-          <div className="container">
-            <Card isBlurred className="contact-panel" radius="lg" shadow="lg">
-              <CardBody className="contact-panel-body">
-                <div className="contact-intro">
-                  <h2>Let&apos;s catch up!</h2>
-                  <p className="contact-lead">
-                    This is where you can find me to work with.
-                  </p>
-                  <div className="contact-actions">
-                    <Button
-                      as="a"
-                      className="contact-button"
-                      disableRipple={false}
-                      href="mailto:aarunalr@pm.me"
-                      radius="full"
-                      size="lg"
-                      startContent={<ProtonMailIcon size={18} />}
-                      variant="bordered"
-                    >
-                      Email me
-                    </Button>
-                    <Button
-                      as="a"
-                      className="contact-button"
-                      disableRipple={false}
-                      href="https://github.com/goodmeow"
-                      radius="full"
-                      size="lg"
-                      startContent={<GithubIcon size={18} />}
-                      variant="bordered"
-                    >
-                      GitHub
-                    </Button>
-                    <Button
-                      as="a"
-                      className="contact-button"
-                      disableRipple={false}
-                      href="https://www.credly.com/users/harun-al-rasyid.244a3d00"
-                      radius="full"
-                      size="lg"
-                      startContent={<CredlyIcon size={18} />}
-                      variant="bordered"
-                    >
-                      Credly
-                    </Button>
-                    <Button
-                      as="a"
-                      className="contact-button"
-                      disableRipple={false}
-                      href="https://www.linkedin.com/in/aarunalr"
-                      radius="full"
-                      size="lg"
-                      startContent={<LinkedinIcon size={18} />}
-                      variant="bordered"
-                    >
-                      LinkedIn
-                    </Button>
-                    <Button
-                      as="a"
-                      className="contact-button"
-                      disableRipple={false}
-                      href="https://linktr.ee/goodmeow"
-                      radius="full"
-                      size="lg"
-                      startContent={<LinktreeIcon size={18} />}
-                      variant="bordered"
-                    >
-                      Linktree
-                    </Button>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        </section>
-      </main>
-
-      <SiteFooter />
-    </>
+              </li>
+            ))}
+          </ul>
+        </Page>
+      </Spread>
+    </EditorialShell>
   );
 }
