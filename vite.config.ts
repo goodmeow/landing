@@ -3,7 +3,6 @@ import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
-import tailwindcss from "@tailwindcss/vite";
 
 function getBuildVersion() {
   if (process.env.VERSION) {
@@ -46,5 +45,5 @@ function buildVersionPlugin() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), tsconfigPaths(), tailwindcss(), buildVersionPlugin()],
+  plugins: [react(), tsconfigPaths(), buildVersionPlugin()],
 });

@@ -2,6 +2,7 @@
   "name": "goodmeow-landing",
   "private": true,
   "version": "2.0.0",
+  "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,24 +12,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@heroicons/react": "^2.2.0",
-    "@heroui/button": "2.2.27",
-    "@heroui/card": "2.2.25",
-    "@heroui/chip": "2.2.22",
-    "@heroui/divider": "2.2.20",
-    "@heroui/navbar": "2.2.25",
-    "@heroui/system": "2.4.23",
-    "@heroui/theme": "2.4.23",
-    "@heroui/use-viewport-size": "^2.0.1",
-    "@react-types/shared": "3.32.1",
-    "@tailwindcss/postcss": "4.1.16",
-    "@tailwindcss/vite": "4.1.16",
     "clsx": "2.1.1",
-    "framer-motion": "11.18.2",
+    "folio-ui-framework": "file:vendor/folio-ui-framework-0.1.0.tgz",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-router-dom": "^6.30.3",
-    "tailwindcss": "4.1.16"
+    "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
     "@eslint/compat": "1.2.8",
@@ -50,7 +38,6 @@
     "eslint-plugin-react-hooks": "5.2.0",
     "eslint-plugin-unused-imports": "4.1.4",
     "globals": "16.0.0",
-    "postcss": "^8.5.14",
     "prettier": "3.5.3",
     "typescript": "5.6.3",
     "vite": "^7.3.3",

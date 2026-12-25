@@ -1,10 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import "folio-ui-framework/styles.css";
+import "folio-ui-framework/base.css";
+
+import "@/styles/globals.css";
 
 import App from "./App.tsx";
 import { Provider } from "./provider.tsx";
-import "@/styles/globals.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

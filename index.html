@@ -5,7 +5,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <meta content="dev+unknown" name="x-build" />
@@ -135,29 +135,7 @@
       }
     </script>
     <script>
-      (function () {
-        var stored = null;
-
-        try {
-          stored = window.localStorage.getItem("gm-theme-preference");
-        } catch (error) {
-          stored = null;
-        }
-
-        if (stored !== "light" && stored !== "dark") {
-          stored =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
-        }
-
-        var root = document.documentElement;
-
-        root.dataset.theme = stored;
-        root.classList.add(stored);
-        root.style.colorScheme = stored;
-      })();
+      (function(){var d=["lavender-press","newsprint","night-edition","gazette-mono","swiss-poster","forest-ochre","riso-pastel"];var k="folio-theme";var s=null;try{s=localStorage.getItem(k)}catch(e){}var t=d.indexOf(s)!==-1?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?"night-edition":"lavender-press");document.documentElement.dataset.theme=t})();
     </script>
   </head>
   <body>
