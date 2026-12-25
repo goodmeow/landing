@@ -4,8 +4,12 @@ import { useEffect } from "react";
 import { Badge, Page, Rule, Spread } from "folio-ui-framework";
 
 import { EditorialShell } from "@/components/editorial-shell";
+import { applyPageMeta } from "@/lib/seo";
 
 const LAST_UPDATED = "November 16, 2026";
+const PAGE_TITLE = "Privacy Policy | goodmeow.dev";
+const PAGE_DESCRIPTION =
+  "Privacy Policy for the Multi-Stream Gateway at stream.goodmeow.my.id — what data is processed, how it is used, stored, retained, and how to request deletion.";
 
 interface PolicySectionLink {
   id: string;
@@ -28,7 +32,11 @@ const POLICY_SECTIONS: readonly PolicySectionLink[] = [
 
 export default function PrivacyPage(): ReactNode {
   useEffect(() => {
-    document.title = "Privacy Policy | goodmeow.dev";
+    applyPageMeta({
+      title: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      path: "/privacy",
+    });
   }, []);
 
   return (

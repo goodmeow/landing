@@ -1,11 +1,11 @@
 {
-  "name": "goodmeow's blog",
-  "short_name": "goodmeow",
-  "description": "Personal notebook of goodmeow",
+  "name": "goodmeow.dev — IT Ops, Monitoring & Networking Notes",
+  "short_name": "goodmeow.dev",
+  "description": "IT infrastructure engineer Harun Al Rasyid shares practical notes on MikroTik routing, FortiGate, Hyper-V, Zabbix monitoring, Linux, and enterprise networking.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0c10",
-  "theme_color": "#0ea5e9",
+  "background_color": "#E8E6EF",
+  "theme_color": "#E8E6EF",
   "icons": [
     { "src": "/favicon-16.png", "sizes": "16x16", "type": "image/png" },
     { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" },

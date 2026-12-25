@@ -23,6 +23,7 @@ import {
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
 import { parseGhostPosts } from "@/lib/ghost";
+import { applyPageMeta } from "@/lib/seo";
 
 const DEFAULT_GHOST_API_URL =
   "https://blog.goodmeow.my.id/ghost/api/content/posts/";
@@ -33,6 +34,8 @@ const GRAVATAR_PROFILE_URL =
 const GRAVATAR_AVATAR_URL =
   "https://secure.gravatar.com/avatar/3a273241dc4e42e7044c3fbc3ab24bf2?s=160";
 const PAGE_TITLE = "goodmeow.dev — IT Ops, Monitoring & Networking Notes";
+const PAGE_DESCRIPTION =
+  "IT infrastructure engineer Harun Al Rasyid shares practical notes on MikroTik routing, FortiGate, Hyper-V, Zabbix monitoring, Linux, and enterprise networking — from real Data Center and IT operations experience.";
 
 const SECTIONS: readonly MastheadSection[] = [
   { id: "top", label: "Cover" },
@@ -246,7 +249,11 @@ export default function IndexPage(): ReactNode {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLE;
+    applyPageMeta({
+      title: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      path: "/",
+    });
   }, []);
 
   useEffect(() => {

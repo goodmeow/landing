@@ -15,6 +15,7 @@
 - ✅ DO preserve route isolation: `/` passes no `subpageNav` and never links to `/stream` or `/privacy`; `/stream` and `/privacy` pass `subpageNav="gateway"`; `404` passes `subpageNav="not-found"`.
 - ✅ DO maintain valid heading order (`h1` → `h2` → `h3` without skipped heading levels) and preserve verbatim OAuth/legal copy on `/stream` and `/privacy`.
 - ✅ DO fetch external Ghost posts on `/` with `AbortController`, `parseGhostPosts`, and accessible `role="status" aria-live="polite"` loading/error/unconfigured fallbacks.
+- ✅ DO call `applyPageMeta` from `@/lib/seo` for `/`, `/stream`, and `/privacy` so client navigation updates title, description, canonical, and social tags; keep matching static tags in `index.html`, `stream.html`, and `privacy.html`.
 - ✅ DO keep route registration centralized in `src/App.tsx`; page files export a default route component only.
 - ❌ DON'T bypass `EditorialShell` or `EditorialLink` with bespoke headers, footers, or button-like navigation `<button>` elements.
 

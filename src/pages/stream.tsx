@@ -6,6 +6,11 @@ import { Link } from "react-router-dom";
 
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
+import { applyPageMeta } from "@/lib/seo";
+
+const PAGE_TITLE = "Multi-Stream Gateway | goodmeow.dev";
+const PAGE_DESCRIPTION =
+  "Multi-Stream Gateway by Harun Al Rasyid — a self-hosted RTMP relay that broadcasts one OBS stream to YouTube, Twitch, and TikTok, with OAuth scope and access details.";
 
 interface PipelineStep {
   index: string;
@@ -38,7 +43,11 @@ const STEPS: readonly PipelineStep[] = [
 
 export default function StreamPage(): ReactNode {
   useEffect(() => {
-    document.title = "Multi-Stream Gateway | goodmeow.dev";
+    applyPageMeta({
+      title: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      path: "/stream",
+    });
   }, []);
 
   return (
