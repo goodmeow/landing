@@ -33,9 +33,10 @@ const GRAVATAR_PROFILE_URL =
   "https://gravatar.com/3a273241dc4e42e7044c3fbc3ab24bf2";
 const GRAVATAR_AVATAR_URL =
   "https://secure.gravatar.com/avatar/3a273241dc4e42e7044c3fbc3ab24bf2?s=160";
-const PAGE_TITLE = "goodmeow.dev — IT Ops, Monitoring & Networking Notes";
+const PAGE_TITLE =
+  "goodmeow.my.id — IT Operations, Monitoring, and Developer Notes";
 const PAGE_DESCRIPTION =
-  "IT infrastructure engineer Harun Al Rasyid shares practical notes on MikroTik routing, FortiGate, Hyper-V, Zabbix monitoring, Linux, and enterprise networking — from real Data Center and IT operations experience.";
+  "goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering infrastructure reliability, Docker, Linux, monitoring, automation, and lessons from day-to-day IT operations work.";
 
 const SECTIONS: readonly MastheadSection[] = [
   { id: "top", label: "Cover" },
@@ -410,7 +411,7 @@ export default function IndexPage(): ReactNode {
             IT Operations, Monitoring, and Developer Notes
           </h1>
           <p className="gm-lede">
-            goodmeow.dev is the personal notebook of Harun Al Rasyid, covering
+            goodmeow.my.id is the personal notebook of Harun Al Rasyid, covering
             infrastructure reliability, Docker, Linux, monitoring, automation,
             and lessons from day-to-day IT operations work.
           </p>
