@@ -1,7 +1,7 @@
 ---
 name: goodmeow-landing
 version: 2.0.0
-description: Full Editorial Folio design system and visual language for goodmeow.dev.
+description: Full Editorial Folio design system and visual language for goodmeow.my.id.
 framework: folio-ui-framework@0.1.0 (vendored at vendor/folio-ui-framework-0.1.0.tgz)
 themes:
   storageKey: "folio-theme"
@@ -59,7 +59,7 @@ spacing:
 
 ## Overview
 
-`goodmeow.dev` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
+`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
 
 Every route (`/`, `/stream`, `/privacy`, and `*` `404`) follows editorial publication geometry: sharp `0px` corners, `1px` hairline rules, zero drop shadows, zero glassmorphism or backdrop blur, two-column `Spread` / `Page` layouts with a central spine, and `Geist` + `Geist Mono` typography.
 
@@ -85,7 +85,7 @@ All application CSS (`src/styles/globals.css`) and SVG icons (`src/components/co
 
 1. `folio-ui-framework/styles.css` — theme tokens, typography scale, and Folio component styles
 2. `folio-ui-framework/base.css` — global `body` defaults, `:focus-visible` ring, and `prefers-reduced-motion` handling
-3. `@/styles/globals.css` — goodmeow.dev `.gm-*` editorial layout, typography, ledger, dispatch index, legal TOC, and footer rules
+3. `@/styles/globals.css` — goodmeow.my.id `.gm-*` editorial layout, typography, ledger, dispatch index, legal TOC, and footer rules
 
 ## Typography
 
@@ -96,12 +96,12 @@ Loaded via Google Fonts in `index.html`:
 
 ## Layout & Navigation
 
-- **Shared Shell (`EditorialShell`)**: Wraps every route with a skip-to-content link (`#main-content`), fixed 40px `MastheadBand` (`logo={<span>goodmeow.dev</span>}`, route `folio`, route `title`, `Themes` action), optional slim `1px`-bordered subpage navigation bar (`.gm-subbar`), `<main id="main-content">`, colophon `SiteFooter`, `ThemePanel` drawer, and `GridOverlay` (toggled with `g` via `useEditorialShortcuts`).
+- **Shared Shell (`EditorialShell`)**: Wraps every route with a skip-to-content link (`#main-content`), fixed 40px `MastheadBand` (`logo={<span>goodmeow.my.id</span>}`, route `folio`, route `title`, `Themes` action), optional slim `1px`-bordered subpage navigation bar (`.gm-subbar`), `<main id="main-content">`, colophon `SiteFooter`, `ThemePanel` drawer, and `GridOverlay` (toggled with `g` via `useEditorialShortcuts`).
 - **Two-Page Spreads**: Content is structured in Folio `<Spread spined>` containers split into left and right `<Page>` columns.
   - Spread 01 (`#top`) on `/` uses `.gm-spread--cover` (`min-height: calc(100svh - 40px)` on desktop `>=1024px`).
   - Content spreads (`#blog`, `#about`, `#contact`, `/stream`, `/privacy`, `404`) use `.gm-spread--compact` (`min-height: 0; padding: var(--s-7) 0`) to avoid empty vertical voids.
   - All anchored IDs carry `scroll-margin-top: 40px` to clear the fixed `MastheadBand`.
-- **Route Isolation**: `/stream` and `/privacy` remain unlisted on `/`. Subpages render `.gm-subbar` with `← goodmeow.dev` (`/`), plus `Gateway` (`/stream`) and `Privacy` (`/privacy`) with `aria-current="page"` on `subpageNav="gateway"`. The `404` route uses `subpageNav="not-found"` (home link only).
+- **Route Isolation**: `/stream` and `/privacy` remain unlisted on `/`. Subpages render `.gm-subbar` with `← goodmeow.my.id` (`/`), plus `Gateway` (`/stream`) and `Privacy` (`/privacy`) with `aria-current="page"` on `subpageNav="gateway"`. The `404` route uses `subpageNav="not-found"` (home link only).
 
 ## Components
 

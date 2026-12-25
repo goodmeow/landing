@@ -1,7 +1,7 @@
 # src/pages Agent Guide
 
 ## Package Identity
-- Routed React screens for all 4 routes of `goodmeow.dev`: `/` (`index.tsx`), `/stream` (`stream.tsx`), `/privacy` (`privacy.tsx`), and `*` (`not-found.tsx`).
+- Routed React screens for all 4 routes of `goodmeow.my.id`: `/` (`index.tsx`), `/stream` (`stream.tsx`), `/privacy` (`privacy.tsx`), and `*` (`not-found.tsx`).
 - Composed with `EditorialShell`, `EditorialLink`, and `folio-ui-framework` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
 
 ## Setup & Run
@@ -11,7 +11,7 @@
 - `npm run build` – verify type safety and bundling after page edits.
 
 ## Patterns & Conventions
-- ✅ DO wrap every route in `EditorialShell` with a unique `folio` code (`"001"`, `"002"`, `"003"`, `"404"`) and concise `title` (`logo={<span>goodmeow.dev</span>}` is supplied by `EditorialShell` to avoid logotype duplication).
+- ✅ DO wrap every route in `EditorialShell` with a unique `folio` code (`"001"`, `"002"`, `"003"`, `"404"`) and concise `title` (`logo={<span>goodmeow.my.id</span>}` is supplied by `EditorialShell` to avoid logotype duplication).
 - ✅ DO preserve route isolation: `/` passes no `subpageNav` and never links to `/stream` or `/privacy`; `/stream` and `/privacy` pass `subpageNav="gateway"`; `404` passes `subpageNav="not-found"`.
 - ✅ DO maintain valid heading order (`h1` → `h2` → `h3` without skipped heading levels) and preserve verbatim OAuth/legal copy on `/stream` and `/privacy`.
 - ✅ DO fetch external Ghost posts on `/` with `AbortController`, `parseGhostPosts`, and accessible `role="status" aria-live="polite"` loading/error/unconfigured fallbacks.

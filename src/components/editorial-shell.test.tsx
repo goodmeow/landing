@@ -60,7 +60,7 @@ describe("EditorialLink & EditorialShell", () => {
     expect(full).toContain("folio-btn--ghost");
   });
 
-  it("omits subpage nav on homepage and avoids duplicating goodmeow.dev in MastheadBand", () => {
+  it("omits subpage nav on homepage and avoids duplicating goodmeow.my.id in MastheadBand", () => {
     const html = renderInApp(
       <EditorialShell
         activeSection={0}
@@ -75,7 +75,7 @@ describe("EditorialLink & EditorialShell", () => {
 
     expect(html).toContain("Skip to content");
     expect(html).toContain('href="#main-content"');
-    expect(html).toContain("goodmeow.dev");
+    expect(html).toContain("goodmeow.my.id");
     expect(html).toContain("Ops Notes");
     expect(html).toContain("Themes");
     expect(html).not.toContain("gm-subbar");

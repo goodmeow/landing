@@ -71,7 +71,7 @@ export function EditorialShell({
         actionLabel="Themes"
         activeSection={activeSection}
         folio={folio}
-        logo={<span>goodmeow.dev</span>}
+        logo={<span>goodmeow.my.id</span>}
         sections={sections}
         title={title}
         onAction={handleOpenThemes}
@@ -81,7 +81,7 @@ export function EditorialShell({
       {subpageNav ? (
         <nav aria-label="Subpage navigation" className="gm-subbar">
           <div className="gm-subbar-inner">
-            <Link to="/">← goodmeow.dev</Link>
+            <Link to="/">← goodmeow.my.id</Link>
             {subpageNav === "gateway" ? (
               <div className="gm-subbar-links">
                 <Link

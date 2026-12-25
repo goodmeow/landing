@@ -1,4 +1,4 @@
-# goodmeow.dev Agent Guide
+# goodmeow.my.id Agent Guide
 
 ## Project Snapshot
 - Simple single-app repo: Vite 7 + React 18 + TypeScript 5.6 landed under `src/`, infra and scripts alongside.

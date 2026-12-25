@@ -16,10 +16,13 @@ services:
     volumes:
       - /home/ubuntu/blog_data/blog_mysql:/var/lib/mysql
     networks:
-      - default
+      default:
+        aliases:
+          - blog_db
+        ipv4_address: 172.23.0.4
 
   blog:
-    image: ghost:6.72.0-alpine
+    image: ghost:6.78.0-alpine
     container_name: blog_ghost
     restart: unless-stopped
     env_file:
@@ -38,5 +41,11 @@ services:
       - "2368"
 
 networks:
+  default:
+    name: blog_default
+    ipam:
+      config:
+        - subnet: 172.23.0.0/16
+          gateway: 172.23.0.1
   web:
     external: true

@@ -8,7 +8,7 @@ import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
 import { applyPageMeta } from "@/lib/seo";
 
-const PAGE_TITLE = "Multi-Stream Gateway | goodmeow.dev";
+const PAGE_TITLE = "Multi-Stream Gateway | goodmeow.my.id";
 const PAGE_DESCRIPTION =
   "Multi-Stream Gateway by Harun Al Rasyid — a self-hosted RTMP relay that broadcasts one OBS stream to YouTube, Twitch, and TikTok, with OAuth scope and access details.";
 

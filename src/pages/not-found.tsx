@@ -8,7 +8,7 @@ import { EditorialShell } from "@/components/editorial-shell";
 
 export default function NotFoundPage(): ReactNode {
   useEffect(() => {
-    document.title = "Page Not Found | goodmeow.dev";
+    document.title = "Page Not Found | goodmeow.my.id";
   }, []);
 
   return (

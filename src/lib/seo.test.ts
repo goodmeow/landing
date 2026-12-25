@@ -35,12 +35,12 @@ describe("applyPageMeta", () => {
     vi.stubGlobal("document", document);
 
     applyPageMeta({
-      title: "Privacy Policy | goodmeow.dev",
+      title: "Privacy Policy | goodmeow.my.id",
       description: "Privacy policy copy",
       path: "/privacy",
     });
 
-    expect(document.title).toBe("Privacy Policy | goodmeow.dev");
+    expect(document.title).toBe("Privacy Policy | goodmeow.my.id");
     expect(nodes.get('meta[name="description"]')?.attributes.content).toBe(
       "Privacy policy copy",
     );
@@ -51,7 +51,7 @@ describe("applyPageMeta", () => {
       "https://www.goodmeow.my.id/privacy",
     );
     expect(nodes.get('meta[name="twitter:title"]')?.attributes.content).toBe(
-      "Privacy Policy | goodmeow.dev",
+      "Privacy Policy | goodmeow.my.id",
     );
 
     vi.unstubAllGlobals();
