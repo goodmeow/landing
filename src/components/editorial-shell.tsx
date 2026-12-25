@@ -1,0 +1,117 @@
+import type { ReactNode } from "react";
+import type { MastheadSection } from "folio-ui-framework";
+
+import { useCallback, useState } from "react";
+import {
+  GridOverlay,
+  MastheadBand,
+  ThemePanel,
+  useEditorialShortcuts,
+} from "folio-ui-framework";
+import { Link, useLocation } from "react-router-dom";
+
+import { SiteFooter } from "@/components/site-footer";
+
+export interface EditorialShellProps {
+  folio: string;
+  title: string;
+  sections?: readonly MastheadSection[];
+  activeSection?: number;
+  onNavigateSection?: (index: number) => void;
+  subpageNav?: "gateway" | "not-found";
+  children: ReactNode;
+}
+
+export function EditorialShell({
+  folio,
+  title,
+  sections,
+  activeSection,
+  onNavigateSection,
+  subpageNav,
+  children,
+}: EditorialShellProps) {
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [gridVisible, setGridVisible] = useState(false);
+  const location = useLocation();
+
+  const handleOpenThemes = useCallback(() => {
+    setThemeOpen(true);
+  }, []);
+
+  const handleCloseThemes = useCallback(() => {
+    setThemeOpen(false);
+  }, []);
+
+  const handleToggleGrid = useCallback(() => {
+    setGridVisible((prev) => !prev);
+  }, []);
+
+  const handleHideGrid = useCallback(() => {
+    setGridVisible(false);
+  }, []);
+
+  useEditorialShortcuts({
+    activeIndex: activeSection,
+    onEscape: handleHideGrid,
+    onNavigate: onNavigateSection,
+    onToggleGrid: handleToggleGrid,
+    sectionCount: sections?.length,
+  });
+
+  return (
+    <div className="gm-shell">
+      <a className="gm-skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <MastheadBand
+        actionLabel="Themes"
+        activeSection={activeSection}
+        folio={folio}
+        logo={<span>goodmeow.dev</span>}
+        sections={sections}
+        title={title}
+        onAction={handleOpenThemes}
+        onNavigate={onNavigateSection}
+      />
+
+      {subpageNav ? (
+        <nav aria-label="Subpage navigation" className="gm-subbar">
+          <div className="gm-subbar-inner">
+            <Link to="/">← goodmeow.dev</Link>
+            {subpageNav === "gateway" ? (
+              <div className="gm-subbar-links">
+                <Link
+                  aria-current={
+                    location.pathname === "/stream" ? "page" : undefined
+                  }
+                  to="/stream"
+                >
+                  Gateway
+                </Link>
+                <Link
+                  aria-current={
+                    location.pathname === "/privacy" ? "page" : undefined
+                  }
+                  to="/privacy"
+                >
+                  Privacy
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        </nav>
+      ) : null}
+
+      <main className="gm-main" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+
+      <SiteFooter />
+
+      <ThemePanel open={themeOpen} onClose={handleCloseThemes} />
+      <GridOverlay visible={gridVisible} />
+    </div>
+  );
+}

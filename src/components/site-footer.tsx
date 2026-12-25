@@ -1,3 +1,4 @@
+import { CurrentTime } from "@/components/current-time";
 import { ViewportSizeIndicator } from "@/components/viewport-size-indicator";
 import { useBuildInfo } from "@/hooks/use-build-info";
 
@@ -7,14 +8,25 @@ export function SiteFooter() {
   const { version, commitInfo } = useBuildInfo();
 
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <p className="muted license">
+    <footer className="gm-footer">
+      <div className="folio-spread-container gm-footer-inner">
+        <div
+          style={{
+            alignItems: "center",
+            display: "inline-flex",
+            flexWrap: "wrap",
+            gap: "var(--s-2)",
+          }}
+        >
           <a
             aria-label="Content licensed under CC BY-SA 4.0"
-            className="license-badge"
             href="https://creativecommons.org/licenses/by-sa/4.0/"
             rel="license noopener noreferrer"
+            style={{
+              alignItems: "center",
+              display: "inline-flex",
+              gap: "var(--s-1)",
+            }}
             target="_blank"
           >
             <svg
@@ -36,24 +48,27 @@ export function SiteFooter() {
             </svg>
             CC BY-SA 4.0
           </a>
-          <span className="license-meta">
-            <span aria-hidden="true">·</span>
-            <span>v</span>
-            {commitInfo ? (
-              <a
-                aria-label={`View commit ${commitInfo.sha} on GitHub`}
-                href={commitInfo.url}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {version}
-              </a>
-            ) : (
-              <span>{version}</span>
-            )}
-          </span>
+          {version ? (
+            <span className="folio-num">
+              <span aria-hidden="true">· </span>
+              <span>v</span>
+              {commitInfo ? (
+                <a
+                  aria-label={`View commit ${commitInfo.sha} on GitHub`}
+                  href={commitInfo.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {version}
+                </a>
+              ) : (
+                <span>{version}</span>
+              )}
+            </span>
+          ) : null}
           {IS_DEV ? <ViewportSizeIndicator /> : null}
-        </p>
+        </div>
+        <CurrentTime className="gm-clock folio-num" />
       </div>
     </footer>
   );
