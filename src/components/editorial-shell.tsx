@@ -13,7 +13,7 @@ import { Link, useLocation } from "react-router-dom";
 import { SiteFooter } from "@/components/site-footer";
 
 export interface EditorialShellProps {
-  folio: string;
+  folio?: string;
   title: string;
   sections?: readonly MastheadSection[];
   activeSection?: number;
@@ -23,7 +23,7 @@ export interface EditorialShellProps {
 }
 
 export function EditorialShell({
-  folio,
+  folio = "",
   title,
   sections,
   activeSection,
@@ -70,8 +70,13 @@ export function EditorialShell({
       <MastheadBand
         actionLabel="Themes"
         activeSection={activeSection}
+        className="gm-band"
         folio={folio}
-        logo={<span>goodmeow.my.id</span>}
+        logo={
+          <Link className="gm-band-brand" to="/">
+            goodmeow.my.id
+          </Link>
+        }
         sections={sections}
         title={title}
         onAction={handleOpenThemes}

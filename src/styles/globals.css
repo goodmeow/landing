@@ -71,6 +71,35 @@ code {
   outline-offset: 2px;
 }
 
+/* Masthead band alignment: left-aligned brand logotype, no duplicate folio slot */
+
+.gm-band .folio-band-left {
+  display: none;
+}
+
+.gm-band .folio-band-logotype {
+  display: flex;
+  min-width: 0;
+}
+
+.gm-band-brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gm-band-brand:hover,
+.gm-band-brand:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .gm-band .folio-band-logotype-rule,
+  .gm-band .folio-band-logotype-title {
+    display: none;
+  }
+}
+
 /* Subpage navigation bar */
 
 .gm-subbar {

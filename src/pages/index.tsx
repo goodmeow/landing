@@ -399,7 +399,6 @@ export default function IndexPage(): ReactNode {
   return (
     <EditorialShell
       activeSection={activeSection}
-      folio="001"
       sections={SECTIONS}
       title="Ops Notes"
       onNavigateSection={handleNavigateSection}

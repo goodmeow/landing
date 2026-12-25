@@ -51,11 +51,7 @@ export default function StreamPage(): ReactNode {
   }, []);
 
   return (
-    <EditorialShell
-      folio="002"
-      subpageNav="gateway"
-      title="Multi-Stream Gateway"
-    >
+    <EditorialShell subpageNav="gateway" title="Multi-Stream Gateway">
       <Spread spined className="gm-spread--compact">
         <Page headlineFirst side="left">
           <p className="gm-kicker">01 / RTMP RELAY</p>

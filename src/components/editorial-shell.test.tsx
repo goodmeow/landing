@@ -77,11 +77,10 @@ describe("EditorialLink & EditorialShell", () => {
     expect(full).toContain("folio-btn--ghost");
   });
 
-  it("omits subpage nav on homepage and avoids duplicating goodmeow.my.id in MastheadBand", () => {
+  it("omits subpage nav on homepage and left-aligns goodmeow.my.id logotype without folio number", () => {
     const html = renderInApp(
       <EditorialShell
         activeSection={0}
-        folio="001"
         sections={[{ id: "top", label: "Cover" }]}
         title="Ops Notes"
       >
@@ -91,10 +90,14 @@ describe("EditorialLink & EditorialShell", () => {
     );
 
     const bandMatch = html.match(
-      /<header[^>]*class="folio-band"[^>]*>[\s\S]*?<\/header>/,
+      /<header[^>]*class="folio-band gm-band"[^>]*>[\s\S]*?<\/header>/,
     );
 
     expect(bandMatch).not.toBeNull();
+    expect(bandMatch?.[0]).toContain('<span class="folio-band-folio"></span>');
+    expect(bandMatch?.[0]).toContain(
+      '<a class="gm-band-brand" href="/">goodmeow.my.id</a>',
+    );
     expect(bandMatch?.[0].match(/goodmeow\.my\.id/g)).toHaveLength(1);
     expect(html).toContain("Skip to content");
     expect(html).toContain('href="#main-content"');

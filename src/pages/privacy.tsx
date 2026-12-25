@@ -40,7 +40,7 @@ export default function PrivacyPage(): ReactNode {
   }, []);
 
   return (
-    <EditorialShell folio="003" subpageNav="gateway" title="Privacy Policy">
+    <EditorialShell subpageNav="gateway" title="Privacy Policy">
       <Spread spined className="gm-spread--compact">
         <Page headlineFirst side="left">
           <p className="gm-kicker">01 / LEGAL POLICY</p>

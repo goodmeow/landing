@@ -18,7 +18,7 @@ export default function NotFoundPage(): ReactNode {
   }, []);
 
   return (
-    <EditorialShell folio="404" subpageNav="not-found" title="Page Not Found">
+    <EditorialShell subpageNav="not-found" title="Page Not Found">
       <Spread spined className="gm-spread--compact">
         <Page side="left">
           <p aria-hidden="true" className="gm-kicker">
