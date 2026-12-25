@@ -56,21 +56,21 @@ const OPERATIONAL_FOCUS: readonly FocusItem[] = [
   },
   {
     index: "02",
-    title: "Perimeter & Virtualization",
+    title: "Firewall & Virtualization",
     summary:
       "FortiGate 401F firewall administration, Hyper-V infrastructure, and enterprise server operations.",
   },
   {
     index: "03",
-    title: "Monitoring & Naming",
+    title: "Monitoring & Core Services",
     summary:
       "Zabbix SLA availability reporting on Ubuntu Linux and Windows DNS Split-DNS architecture.",
   },
   {
     index: "04",
-    title: "Linux, Cloud & Workplace",
+    title: "Edge Computing, Cloud Server & Microsoft 365",
     summary:
-      "Docker, Linux server automation, and Microsoft 365 administration covering Exchange Online, Purview, and eDiscovery.",
+      "Edge computing, cloud server operations, Docker, Linux server automation, and Microsoft 365 administration covering Exchange Online, Purview, and eDiscovery.",
   },
 ];
 
