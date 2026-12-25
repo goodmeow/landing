@@ -596,13 +596,12 @@ export default function IndexPage(): ReactNode {
             <div>
               <p>
                 Deployed and maintained Data Center foundation services: Windows
-                Split-DNS, enterprise NTP, and Zabbix Server on Ubuntu Linux
-                with proactive alerting and SLA availability reporting.
-                Administered Microsoft 365 across four domains, covering
-                Exchange Online, Microsoft Purview, license audits, eDiscovery,
-                and BEC investigations — backed by nearly five years of prior
-                experience in data analysis, project reporting, and vendor
-                coordination.
+                Split-DNS and Zabbix Server on Ubuntu Linux with proactive
+                alerting and SLA availability reporting. Administered Microsoft
+                365 across four domains, covering Exchange Online, Microsoft
+                Purview, license audits, eDiscovery, and BEC investigations —
+                backed by nearly five years of prior experience in data
+                analysis, project reporting, and vendor coordination.
               </p>
               <p>
                 This site collects practical notes on MikroTik routing,
