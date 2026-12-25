@@ -249,6 +249,34 @@ export default function IndexPage(): ReactNode {
 
     const ratios = new Map<string, number>();
 
+    const updateActiveSection = () => {
+      if (
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4
+      ) {
+        setActiveSection(SECTIONS.length - 1);
+
+        return;
+      }
+
+      let bestIndex = -1;
+      let bestRatio = 0;
+
+      SECTIONS.forEach((section, index) => {
+        const ratio = ratios.get(section.id) ?? 0;
+
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestIndex = index;
+        }
+      });
+
+      if (bestIndex !== -1) {
+        setActiveSection(bestIndex);
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -258,21 +286,7 @@ export default function IndexPage(): ReactNode {
           );
         }
 
-        let bestIndex = -1;
-        let bestRatio = 0;
-
-        SECTIONS.forEach((section, index) => {
-          const ratio = ratios.get(section.id) ?? 0;
-
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestIndex = index;
-          }
-        });
-
-        if (bestIndex !== -1) {
-          setActiveSection(bestIndex);
-        }
+        updateActiveSection();
       },
       {
         rootMargin: "-40px 0px -45% 0px",
@@ -284,8 +298,11 @@ export default function IndexPage(): ReactNode {
       observer.observe(element);
     }
 
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
     };
   }, []);
 
