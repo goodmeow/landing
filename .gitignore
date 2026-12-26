@@ -72,3 +72,6 @@ pnpm-lock.yaml
 yarn.lock
 bun.lockb
 dogfood-output/
+
+# Local Superpowers planning scratch
+docs/superpowers/
