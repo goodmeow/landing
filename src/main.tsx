@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import "folio-ui-prj/styles.css";
-import "folio-ui-prj/base.css";
+import "@goodmeow-prj/folio-ui-prj/styles.css";
+import "@goodmeow-prj/folio-ui-prj/base.css";
 
 import "@/styles/globals.css";
 

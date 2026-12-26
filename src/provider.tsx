@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ThemeProvider } from "folio-ui-prj";
+import { ThemeProvider } from "@goodmeow-prj/folio-ui-prj";
 
 export function Provider({ children }: { children: ReactNode }) {
   return <ThemeProvider>{children}</ThemeProvider>;

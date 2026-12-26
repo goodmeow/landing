@@ -2,7 +2,7 @@
 name: goodmeow-landing
 version: 2.0.0
 description: Full Editorial Folio design system and visual language for goodmeow.my.id.
-framework: folio-ui-prj@0.1.0 (vendored at vendor/folio-ui-prj-0.1.0.tgz)
+framework: @goodmeow-prj/folio-ui-prj@0.1.1 (vendored at vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz)
 themes:
   storageKey: "folio-theme"
   defaultLight: "lavender-press"
@@ -59,13 +59,13 @@ spacing:
 
 ## Overview
 
-`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `folio-ui-prj` (`0.1.0`, vendored at `vendor/folio-ui-prj-0.1.0.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
+`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `@goodmeow-prj/folio-ui-prj` (`0.1.1`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
 
 Every route (`/`, `/stream`, `/privacy`, and `*` `404`) follows editorial publication geometry: sharp `0px` corners, `1px` hairline rules, zero drop shadows, zero glassmorphism or backdrop blur, two-column `Spread` / `Page` layouts with a central spine, and `Geist` + `Geist Mono` typography.
 
 ## Themes & Color Tokens
 
-The site ships all 7 WCAG 2.2 AA runtime themes from `folio-ui-prj`, toggled via `ThemePanel` from the fixed 40px `MastheadBand`:
+The site ships all 7 WCAG 2.2 AA runtime themes from `@goodmeow-prj/folio-ui-prj`, toggled via `ThemePanel` from the fixed 40px `MastheadBand`:
 
 - `lavender-press` (default when OS prefers light)
 - `night-edition` (default when OS prefers dark)
@@ -83,8 +83,8 @@ All application CSS (`src/styles/globals.css`) and SVG icons (`src/components/co
 
 `src/main.tsx` imports stylesheets in strict cascade order:
 
-1. `folio-ui-prj/styles.css` — theme tokens, typography scale, and Folio component styles
-2. `folio-ui-prj/base.css` — global `body` defaults, `:focus-visible` ring, and `prefers-reduced-motion` handling
+1. `@goodmeow-prj/folio-ui-prj/styles.css` — theme tokens, typography scale, and Folio component styles
+2. `@goodmeow-prj/folio-ui-prj/base.css` — global `body` defaults, `:focus-visible` ring, and `prefers-reduced-motion` handling
 3. `@/styles/globals.css` — goodmeow.my.id `.gm-*` editorial layout, typography, ledger, dispatch index, legal TOC, and footer rules
 
 ## Typography

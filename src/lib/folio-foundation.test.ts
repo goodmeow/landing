@@ -6,7 +6,7 @@ import {
   FOLIO_THEMES,
   getThemeInitScript,
   resolveInitialTheme,
-} from "folio-ui-prj";
+} from "@goodmeow-prj/folio-ui-prj";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(

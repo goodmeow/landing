@@ -2,7 +2,7 @@
 
 ## Package Identity
 - Routed React screens for all 4 routes of `goodmeow.my.id`: `/` (`index.tsx`), `/stream` (`stream.tsx`), `/privacy` (`privacy.tsx`), and `*` (`not-found.tsx`).
-- Composed with `EditorialShell`, `EditorialLink`, and `folio-ui-prj` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
+- Composed with `EditorialShell`, `EditorialLink`, and `@goodmeow-prj/folio-ui-prj` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
 
 ## Setup & Run
 - `npm run dev` – iterate on page UX with hot reload.

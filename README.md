@@ -4,8 +4,8 @@ React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https
 
 ## Stack
 - React 18, TypeScript, Vite 7
-- `folio-ui-prj` (`0.1.0`, vendored at `vendor/folio-ui-prj-0.1.0.tgz`) with 7 WCAG 2.2 AA editorial themes and zero-FOUC theme initialization
-- Token-pure CSS (`src/styles/globals.css`) layered over `folio-ui-prj/styles.css` and `folio-ui-prj/base.css`
+- `@goodmeow-prj/folio-ui-prj` (`0.1.1`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz`) with 7 WCAG 2.2 AA editorial themes and zero-FOUC theme initialization
+- Token-pure CSS (`src/styles/globals.css`) layered over `@goodmeow-prj/folio-ui-prj/styles.css` and `@goodmeow-prj/folio-ui-prj/base.css`
 - Ghost Content API for the “Latest Writing” section
 
 ## Getting Started

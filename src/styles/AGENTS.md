@@ -1,18 +1,18 @@
 # src/styles Agent Guide
 
 ## Package Identity
-- Pure token-based editorial CSS layer (`src/styles/globals.css`) built directly on top of `folio-ui-prj`.
+- Pure token-based editorial CSS layer (`src/styles/globals.css`) built directly on top of `@goodmeow-prj/folio-ui-prj`.
 - Zero Tailwind CSS, zero PostCSS config, and zero HeroUI theme overrides.
 
 ## Setup & Run
 - `npm run dev` – inspect layout and all 7 Folio themes live in the browser.
 - `npx vitest run src/lib/folio-foundation.test.ts` – verify CSS token purity assertions automatically.
-- `npm run build` – bundle `folio-ui-prj/styles.css`, `folio-ui-prj/base.css`, and `src/styles/globals.css`.
+- `npm run build` – bundle `@goodmeow-prj/folio-ui-prj/styles.css`, `@goodmeow-prj/folio-ui-prj/base.css`, and `src/styles/globals.css`.
 
 ## Patterns & Conventions
 - ✅ DO preserve the exact CSS import order in `src/main.tsx`:
-  1. `folio-ui-prj/styles.css`
-  2. `folio-ui-prj/base.css`
+  1. `@goodmeow-prj/folio-ui-prj/styles.css`
+  2. `@goodmeow-prj/folio-ui-prj/base.css`
   3. `@/styles/globals.css`
 - ✅ DO prefix application classes with `.gm-*` (e.g., `.gm-shell`, `.gm-subbar`, `.gm-spread--cover`, `.gm-spread--compact`, `.gm-ledger`, `.gm-dispatch-list`, `.gm-legal`, `.gm-footer`).
 - ✅ DO express every color, spacing, and typography value through Folio CSS custom properties (`var(--paper)`, `var(--paper-raised)`, `var(--ink)`, `var(--ink-2)`, `var(--ink-3)`, `var(--rule)`, `var(--violet-ink)`, `var(--s-1..8)`, `var(--t-*)`, `var(--d-1)`, `var(--ease-std)`).

@@ -2,12 +2,12 @@
 
 ## Project Snapshot
 - Simple single-app repo: Vite 7 + React 18 + TypeScript 5.6 landed under `src/`, infra and scripts alongside.
-- Full Editorial Folio UI powered by `folio-ui-prj` (`0.1.0`), vendored at `vendor/folio-ui-prj-0.1.0.tgz`, with token-pure CSS in `src/styles/globals.css` and Ghost Content API integration.
+- Full Editorial Folio UI powered by `@goodmeow-prj/folio-ui-prj` (`0.1.1`), vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz`, with token-pure CSS in `src/styles/globals.css` and Ghost Content API integration.
 - Code is licensed under `GPL-3.0-only` (`LICENSE`, `THIRD_PARTY_NOTICES.md`); website editorial content remains `CC BY-SA 4.0` (`LICENSE.md`).
 - Each major directory ships its own `AGENTS.md`; closest file wins when editing.
 
 ## Root Setup Commands
-- `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/folio-ui-prj-0.1.0.tgz` tarball.
+- `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
 - `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `use-build-info`, `editorial-shell`, `index`, `routes`).
 - `npm run lint` – ESLint with autofix; also run `npx eslint src vite.config.ts --max-warnings=0` before commits.
@@ -16,8 +16,8 @@
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.
 
-## Updating Vendored `folio-ui-prj`
-- `folio-ui-prj` is consumed via `"file:vendor/folio-ui-prj-0.1.0.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
+## Updating Vendored `@goodmeow-prj/folio-ui-prj`
+- `@goodmeow-prj/folio-ui-prj` is consumed via `"file:vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
 - To refresh the tarball after upstream framework changes:
   1. Build `/mnt/data/folio/packages/ui`.
   2. Pack into `vendor/`: `npm pack /mnt/data/folio/packages/ui --pack-destination vendor`
@@ -25,7 +25,7 @@
 
 ## Universal Conventions
 - TypeScript + React functional components, 2-space indent, imports ordered types → builtins → externals → `@/` aliases → relatives.
-- CSS layers load in `src/main.tsx` as `folio-ui-prj/styles.css` → `folio-ui-prj/base.css` → `@/styles/globals.css`.
+- CSS layers load in `src/main.tsx` as `@goodmeow-prj/folio-ui-prj/styles.css` → `@goodmeow-prj/folio-ui-prj/base.css` → `@/styles/globals.css`.
 - Token purity: never hardcode `#hex` colors, non-zero `border-radius`, non-`none` `box-shadow`, or `backdrop-filter` in `src/styles/globals.css` or JSX/SVG components.
 - Zero HeroUI, Tailwind CSS, PostCSS, or Framer Motion dependencies.
 - Keep lint disables rare and justified; rely on ESLint autofix and verify zero warnings.

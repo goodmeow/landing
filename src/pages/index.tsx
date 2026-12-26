@@ -1,5 +1,8 @@
 import type { ComponentType, ReactNode } from "react";
-import type { DataTableColumn, MastheadSection } from "folio-ui-prj";
+import type {
+  DataTableColumn,
+  MastheadSection,
+} from "@goodmeow-prj/folio-ui-prj";
 import type { IconProps } from "@/components/contact-icons";
 import type { BlogPost } from "@/lib/ghost";
 
@@ -11,7 +14,7 @@ import {
   Page,
   Rule,
   Spread,
-} from "folio-ui-prj";
+} from "@goodmeow-prj/folio-ui-prj";
 
 import {
   CredlyIcon,
