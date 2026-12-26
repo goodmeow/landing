@@ -38,6 +38,9 @@ describe("IndexPage", () => {
     expect(html).toContain("https://folio.goodmeow.my.id/");
     expect(html).toContain("https://github.com/goodmeow/folio-web");
     expect(html).toContain("https://github.com/goodmeow/folio-ui");
+    expect(html).toMatch(
+      /<a[^>]*href="https:\/\/github\.com\/goodmeow\/folio-ui"[^>]*>View source<\/a>/,
+    );
     expect(html).toContain("Built after hours");
   });
 

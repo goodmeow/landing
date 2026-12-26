@@ -603,7 +603,7 @@ export default function IndexPage(): ReactNode {
             </EditorialLink>
             <EditorialLink
               external
-              href={PROJECTS[0].repo}
+              href={PROJECTS[0].frameworkRepo}
               size="md"
               variant="outline"
             >
