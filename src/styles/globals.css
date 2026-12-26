@@ -1,4 +1,4 @@
-/* goodmeow.my.id editorial layer — strictly token-pure over folio-ui-framework */
+/* goodmeow.my.id editorial layer — strictly token-pure over folio-ui-prj */
 
 *,
 *::before,
@@ -320,6 +320,17 @@ code {
   line-height: 1.55;
   color: var(--ink-2);
   overflow-wrap: break-word;
+}
+
+.gm-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+}
+
+.gm-ledger-row .gm-actions {
+  margin-top: var(--s-2);
 }
 
 @media (max-width: 479px) {

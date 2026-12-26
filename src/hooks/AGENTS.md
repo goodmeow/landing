@@ -6,13 +6,13 @@
 
 ## Current Hooks
 - `src/hooks/use-build-info.ts` – reads `<meta name="x-build">` stamped at build time by `vite.config.ts` and parses the GitHub commit link shown in `SiteFooter`.
-- Theme state (`useTheme`) and editorial keyboard shortcuts (`useEditorialShortcuts`) come directly from `folio-ui-framework` rather than custom local hooks.
+- Theme state (`useTheme`) and editorial keyboard shortcuts (`useEditorialShortcuts`) come directly from `folio-ui-prj` rather than custom local hooks.
 
 ## Patterns & Conventions
 - ✅ DO colocate small DOM/metadata hooks here when shared across components or pages.
 - ✅ DO guard `window` and `document` so static-render Vitest suites run cleanly in Node.
 - ✅ DO export explicit TypeScript return types for hook results.
-- ❌ DON'T duplicate `folio-ui-framework` theme or shortcut hooks locally.
+- ❌ DON'T duplicate `folio-ui-prj` theme or shortcut hooks locally.
 - ❌ DON'T fetch remote data inside generic hooks (keep Ghost fetching page-local in `src/pages/index.tsx`).
 
 ## Pre-PR Checks

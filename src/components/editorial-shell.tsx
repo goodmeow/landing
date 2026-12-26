@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { MastheadSection } from "folio-ui-framework";
+import type { MastheadSection } from "folio-ui-prj";
 
 import { useCallback, useState } from "react";
 import {
@@ -7,7 +7,7 @@ import {
   MastheadBand,
   ThemePanel,
   useEditorialShortcuts,
-} from "folio-ui-framework";
+} from "folio-ui-prj";
 import { Link, useLocation } from "react-router-dom";
 
 import { SiteFooter } from "@/components/site-footer";

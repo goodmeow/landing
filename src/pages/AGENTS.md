@@ -2,7 +2,7 @@
 
 ## Package Identity
 - Routed React screens for all 4 routes of `goodmeow.my.id`: `/` (`index.tsx`), `/stream` (`stream.tsx`), `/privacy` (`privacy.tsx`), and `*` (`not-found.tsx`).
-- Composed with `EditorialShell`, `EditorialLink`, and `folio-ui-framework` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
+- Composed with `EditorialShell`, `EditorialLink`, and `folio-ui-prj` layout/data primitives (`Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`).
 
 ## Setup & Run
 - `npm run dev` – iterate on page UX with hot reload.
@@ -20,7 +20,7 @@
 - ❌ DON'T bypass `EditorialShell` or `EditorialLink` with bespoke headers, footers, or button-like navigation `<button>` elements.
 
 ## Touch Points / Key Files
-- Homepage (4 spreads, scroll-spy, Ghost feed, credentials `DataTable`): `src/pages/index.tsx`
+- Homepage (5 spreads, scroll-spy, Ghost feed, credentials `DataTable`): `src/pages/index.tsx`
 - Multi-Stream Gateway OAuth disclosure route: `src/pages/stream.tsx`
 - Privacy Policy (TOC + 10 numbered legal sections): `src/pages/privacy.tsx`
 - Catch-all 404 recovery route: `src/pages/not-found.tsx`

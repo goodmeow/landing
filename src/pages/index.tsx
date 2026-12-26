@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import type { DataTableColumn, MastheadSection } from "folio-ui-framework";
+import type { DataTableColumn, MastheadSection } from "folio-ui-prj";
 import type { IconProps } from "@/components/contact-icons";
 import type { BlogPost } from "@/lib/ghost";
 
@@ -11,7 +11,7 @@ import {
   Page,
   Rule,
   Spread,
-} from "folio-ui-framework";
+} from "folio-ui-prj";
 
 import {
   CredlyIcon,
@@ -41,6 +41,7 @@ const PAGE_DESCRIPTION =
 const SECTIONS: readonly MastheadSection[] = [
   { id: "top", label: "Cover" },
   { id: "blog", label: "Writing" },
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -75,6 +76,29 @@ const OPERATIONAL_FOCUS: readonly FocusItem[] = [
     title: "Edge Computing, Cloud Server & Microsoft 365",
     summary:
       "Edge computing, cloud server operations, Docker, Linux server automation, and Microsoft 365 administration covering Exchange Online, Purview, and eDiscovery.",
+  },
+];
+
+interface ProjectItem {
+  index: string;
+  name: string;
+  summary: string;
+  stack: readonly string[];
+  href: string;
+  repo: string;
+  frameworkRepo: string;
+}
+
+const PROJECTS: readonly ProjectItem[] = [
+  {
+    index: "01",
+    name: "Folio UI & Folio Web",
+    summary:
+      "An editorial React component framework with seven WCAG 2.2 AA themes, ten accessible SVG chart archetypes, and zero runtime dependencies — paired with a live documentation showcase and playground.",
+    stack: ["React 18", "TypeScript", "Vite", "Folio UI"],
+    href: "https://folio.goodmeow.my.id/",
+    repo: "https://github.com/goodmeow/folio-web",
+    frameworkRepo: "https://github.com/goodmeow/folio-ui",
   },
 ];
 
@@ -556,9 +580,87 @@ export default function IndexPage(): ReactNode {
         </Page>
       </Spread>
 
+      <Spread spined className="gm-spread--compact" id="projects">
+        <Page side="left">
+          <p className="gm-kicker">03 / SIDE PROJECTS</p>
+          <h2>Built after hours</h2>
+          <p className="gm-lede">
+            Small experiments, tools, and design systems shipped outside
+            day-to-day operations work.
+          </p>
+          <Rule variant="light" />
+          <div className="gm-actions">
+            <EditorialLink
+              external
+              href={PROJECTS[0].href}
+              size="md"
+              variant="solid"
+            >
+              Open Folio Web
+            </EditorialLink>
+            <EditorialLink
+              external
+              href={PROJECTS[0].repo}
+              size="md"
+              variant="outline"
+            >
+              View source
+            </EditorialLink>
+          </div>
+        </Page>
+
+        <Page side="right">
+          <p className="gm-kicker">PROJECT INDEX</p>
+          <ol className="gm-ledger">
+            {PROJECTS.map((project) => (
+              <li key={project.index} className="gm-ledger-row">
+                <span className="folio-num">{project.index}</span>
+                <div>
+                  <h3>{project.name}</h3>
+                  <p>{project.summary}</p>
+                  <div className="gm-project-tags">
+                    {project.stack.map((tag) => (
+                      <Badge key={tag} variant="follow">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="gm-actions">
+                    <EditorialLink
+                      external
+                      href={project.href}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Live showcase
+                    </EditorialLink>
+                    <EditorialLink
+                      external
+                      href={project.repo}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Web repo
+                    </EditorialLink>
+                    <EditorialLink
+                      external
+                      href={project.frameworkRepo}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Framework repo
+                    </EditorialLink>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Page>
+      </Spread>
+
       <Spread spined className="gm-spread--compact" id="about">
         <Page side="left">
-          <p className="gm-kicker">03 / DOSSIER</p>
+          <p className="gm-kicker">04 / DOSSIER</p>
           <div className="gm-dossier-head">
             <a
               aria-label="View Gravatar profile"
@@ -647,7 +749,7 @@ export default function IndexPage(): ReactNode {
 
       <Spread spined className="gm-spread--compact" id="contact">
         <Page side="left">
-          <p className="gm-kicker">04 / CORRESPONDENCE</p>
+          <p className="gm-kicker">05 / CORRESPONDENCE</p>
           <h2>Let&apos;s catch up!</h2>
           <p className="gm-lede">This is where you can find me to work with.</p>
         </Page>

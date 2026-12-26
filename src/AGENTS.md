@@ -1,7 +1,7 @@
 # src Agent Guide
 
 ## Package Identity
-- Main `goodmeow.my.id` React 18 + Vite 7 application powered by `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`) and pure token-based CSS.
+- Main `goodmeow.my.id` React 18 + Vite 7 application powered by `folio-ui-prj` (`0.1.0`, vendored at `vendor/folio-ui-prj-0.1.0.tgz`) and pure token-based CSS.
 - TypeScript everywhere (`.ts`/`.tsx`) with path alias imports via `@/` mapping to this folder.
 
 ## Setup & Run
@@ -15,7 +15,7 @@
 ## Patterns & Conventions
 - ✅ DO keep routing minimal in `src/App.tsx` (`/`, `/stream`, `/privacy`, `*`).
 - ✅ DO funnel global providers through `src/provider.tsx` (wraps app in Folio's `ThemeProvider`).
-- ✅ DO maintain the exact CSS import order in `src/main.tsx`: `folio-ui-framework/styles.css`, `folio-ui-framework/base.css`, then `@/styles/globals.css`.
+- ✅ DO maintain the exact CSS import order in `src/main.tsx`: `folio-ui-prj/styles.css`, `folio-ui-prj/base.css`, then `@/styles/globals.css`.
 - ✅ DO compose pages inside `EditorialShell` (`@/components/editorial-shell`) using Folio `Spread`, `Page`, `Rule`, `Badge`, `BodyColumns`, `DataTable`, and `EditorialLink`.
 - ✅ DO keep Ghost API parsing in `src/lib/ghost.ts` (`parseGhostPosts`) and abort-safe fetching in `src/pages/index.tsx`.
 - ❌ DON'T introduce untyped JavaScript components, HeroUI, Tailwind CSS, or Framer Motion.

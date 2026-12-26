@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { useEffect } from "react";
-import { Page, Rule, Spread } from "folio-ui-framework";
+import { Page, Rule, Spread } from "folio-ui-prj";
 import { Link } from "react-router-dom";
 
 import { EditorialLink } from "@/components/editorial-link";

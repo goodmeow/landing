@@ -1,11 +1,11 @@
 # goodmeow.my.id Landing
 
-React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/credentials/contact sections in a 4-spread editorial layout, and surfaces the current build metadata.
+React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/credentials/contact sections in a 5-spread editorial layout, and surfaces the current build metadata.
 
 ## Stack
 - React 18, TypeScript, Vite 7
-- `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`) with 7 WCAG 2.2 AA editorial themes and zero-FOUC theme initialization
-- Token-pure CSS (`src/styles/globals.css`) layered over `folio-ui-framework/styles.css` and `folio-ui-framework/base.css`
+- `folio-ui-prj` (`0.1.0`, vendored at `vendor/folio-ui-prj-0.1.0.tgz`) with 7 WCAG 2.2 AA editorial themes and zero-FOUC theme initialization
+- Token-pure CSS (`src/styles/globals.css`) layered over `folio-ui-prj/styles.css` and `folio-ui-prj/base.css`
 - Ghost Content API for the “Latest Writing” section
 
 ## Getting Started

@@ -16,22 +16,29 @@ function renderHome() {
 }
 
 describe("IndexPage", () => {
-  it("renders all 4 editorial spreads and MastheadBand section pagers", () => {
+  it("renders all 5 editorial spreads and MastheadBand section pagers", () => {
     const html = renderHome();
 
     expect(html).toContain('id="top"');
     expect(html).toContain('id="blog"');
+    expect(html).toContain('id="projects"');
     expect(html).toContain('id="about"');
     expect(html).toContain('id="contact"');
     expect(html).toContain("folio-spread--spined");
     expect(html).toContain("Cover");
     expect(html).toContain("Writing");
+    expect(html).toContain("Projects");
     expect(html).toContain("About");
     expect(html).toContain("Contact");
     expect(html).toContain(
       "Network Engineering, IT Infrastructure, and Developer Notes",
     );
     expect(html).toContain("Routing &amp; Switching");
+    expect(html).toContain("Folio UI &amp; Folio Web");
+    expect(html).toContain("https://folio.goodmeow.my.id/");
+    expect(html).toContain("https://github.com/goodmeow/folio-web");
+    expect(html).toContain("https://github.com/goodmeow/folio-ui");
+    expect(html).toContain("Built after hours");
   });
 
   it("renders all 9 verified credentials inside Folio DataTable and all 5 contact channels", () => {

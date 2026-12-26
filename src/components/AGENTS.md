@@ -1,7 +1,7 @@
 # src/components Agent Guide
 
 ## Package Identity
-- Shared editorial UI components built on `folio-ui-framework` primitives and React Router, written in strict TypeScript.
+- Shared editorial UI components built on `folio-ui-prj` primitives and React Router, written in strict TypeScript.
 - Lives under the main Vite app; consumed via `@/components/...` imports.
 
 ## Setup & Run

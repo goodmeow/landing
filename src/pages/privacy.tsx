@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { useEffect } from "react";
-import { Badge, Page, Rule, Spread } from "folio-ui-framework";
+import { Badge, Page, Rule, Spread } from "folio-ui-prj";
 
 import { EditorialShell } from "@/components/editorial-shell";
 import { applyPageMeta } from "@/lib/seo";

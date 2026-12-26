@@ -2,7 +2,7 @@
 name: goodmeow-landing
 version: 2.0.0
 description: Full Editorial Folio design system and visual language for goodmeow.my.id.
-framework: folio-ui-framework@0.1.0 (vendored at vendor/folio-ui-framework-0.1.0.tgz)
+framework: folio-ui-prj@0.1.0 (vendored at vendor/folio-ui-prj-0.1.0.tgz)
 themes:
   storageKey: "folio-theme"
   defaultLight: "lavender-press"
@@ -59,13 +59,13 @@ spacing:
 
 ## Overview
 
-`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `folio-ui-framework` (`0.1.0`, vendored at `vendor/folio-ui-framework-0.1.0.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
+`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `folio-ui-prj` (`0.1.0`, vendored at `vendor/folio-ui-prj-0.1.0.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
 
 Every route (`/`, `/stream`, `/privacy`, and `*` `404`) follows editorial publication geometry: sharp `0px` corners, `1px` hairline rules, zero drop shadows, zero glassmorphism or backdrop blur, two-column `Spread` / `Page` layouts with a central spine, and `Geist` + `Geist Mono` typography.
 
 ## Themes & Color Tokens
 
-The site ships all 7 WCAG 2.2 AA runtime themes from `folio-ui-framework`, toggled via `ThemePanel` from the fixed 40px `MastheadBand`:
+The site ships all 7 WCAG 2.2 AA runtime themes from `folio-ui-prj`, toggled via `ThemePanel` from the fixed 40px `MastheadBand`:
 
 - `lavender-press` (default when OS prefers light)
 - `night-edition` (default when OS prefers dark)
@@ -83,8 +83,8 @@ All application CSS (`src/styles/globals.css`) and SVG icons (`src/components/co
 
 `src/main.tsx` imports stylesheets in strict cascade order:
 
-1. `folio-ui-framework/styles.css` — theme tokens, typography scale, and Folio component styles
-2. `folio-ui-framework/base.css` — global `body` defaults, `:focus-visible` ring, and `prefers-reduced-motion` handling
+1. `folio-ui-prj/styles.css` — theme tokens, typography scale, and Folio component styles
+2. `folio-ui-prj/base.css` — global `body` defaults, `:focus-visible` ring, and `prefers-reduced-motion` handling
 3. `@/styles/globals.css` — goodmeow.my.id `.gm-*` editorial layout, typography, ledger, dispatch index, legal TOC, and footer rules
 
 ## Typography
@@ -106,7 +106,7 @@ Loaded via Google Fonts in `index.html`:
 ## Components
 
 - **Folio Primitives**: `ThemeProvider`, `ThemePanel`, `MastheadBand`, `Spread`, `Page`, `BodyColumns`, `Rule`, `Badge`, `DataTable`, `GridOverlay`, `useEditorialShortcuts`.
-- **`EditorialShell` (`src/components/editorial-shell.tsx`)**: Shared page frame, theme panel state, keyboard shortcuts (`1`–`4`, `j`/`k`, `g`, `Escape`), and conditional `.gm-subbar`.
+- **`EditorialShell` (`src/components/editorial-shell.tsx`)**: Shared page frame, theme panel state, keyboard shortcuts (`1`–`5`, `j`/`k`, `g`, `Escape`), and conditional `.gm-subbar`.
 - **`EditorialLink` (`src/components/editorial-link.tsx`)**: Ref-forwarding anchor (`<a href>`) and router link (`<Link to>`) styled with Folio's `.folio-btn` classes (`solid`, `outline`, `ghost`; `sm`, `md`, `lg`; `fullWidth`), automatically setting `target="_blank"` and `rel="noopener noreferrer"` when `external` is set.
 - **`SiteFooter` (`src/components/site-footer.tsx`)**: Colophon bar with `1px solid var(--ink)` top border, `CC BY-SA 4.0` content license badge, Vite build/commit tag (`useBuildInfo`), dev-only `ViewportSizeIndicator`, and live `CurrentTime`.
 
