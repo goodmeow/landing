@@ -511,6 +511,8 @@ code {
   font-size: var(--t-body);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .gm-prose a {
@@ -587,6 +589,8 @@ code {
   font-size: var(--t-body);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .gm-legal ul {
@@ -676,6 +680,13 @@ code {
   font-size: var(--t-micro);
   color: var(--ink-3);
   white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .gm-prose p,
+  .gm-legal p {
+    text-align: left;
+  }
 }
 
 /* Coarse pointer touch targets */

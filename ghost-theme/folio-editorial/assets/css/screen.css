@@ -858,6 +858,12 @@ code {
   margin: 0 0 var(--s-4);
 }
 
+.fe-prose > p,
+.fe-prose blockquote p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .fe-prose h2,
 .fe-prose h3,
 .fe-prose h4 {
@@ -2418,6 +2424,11 @@ code {
   .fe-band-title,
   .fe-band-rule {
     display: none;
+  }
+
+  .fe-prose > p,
+  .fe-prose blockquote p {
+    text-align: left;
   }
 }
 
