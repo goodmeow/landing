@@ -2,7 +2,7 @@
 name: goodmeow-landing
 version: 2.0.0
 description: Full Editorial Folio design system and visual language for goodmeow.my.id.
-framework: @goodmeow-prj/folio-ui-prj@0.1.1 (vendored at vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz)
+framework: @goodmeow-prj/folio-ui-prj@0.1.3 (vendored at vendor/goodmeow-prj-folio-ui-prj-0.1.3.tgz)
 themes:
   storageKey: "folio-theme"
   defaultLight: "lavender-press"
@@ -59,7 +59,7 @@ spacing:
 
 ## Overview
 
-`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `@goodmeow-prj/folio-ui-prj` (`0.1.1`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.1.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
+`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `@goodmeow-prj/folio-ui-prj` (`0.1.3`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.3.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
 
 Every route (`/`, `/stream`, `/privacy`, and `*` `404`) follows editorial publication geometry: sharp `0px` corners, `1px` hairline rules, zero drop shadows, zero glassmorphism or backdrop blur, two-column `Spread` / `Page` layouts with a central spine, and `Geist` + `Geist Mono` typography.
 
