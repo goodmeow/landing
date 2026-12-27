@@ -22,7 +22,7 @@ services:
         ipv4_address: 172.23.0.4
 
   blog:
-    image: ghost:6.78.0-alpine
+    image: ghost:6.85.1-alpine
     container_name: blog_ghost
     restart: unless-stopped
     env_file:
