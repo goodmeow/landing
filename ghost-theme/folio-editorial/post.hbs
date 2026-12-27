@@ -1,0 +1,124 @@
+{{!< default}}
+
+{{#post}}
+<main id="gh-main" class="fe-main">
+    <article class="fe-article {{post_class}}">
+        <header class="fe-spread fe-spread--compact fe-article-header">
+            <div class="fe-container">
+                <div class="fe-grid fe-grid--spined">
+                    <div class="fe-page fe-page--left">
+                        <p class="fe-kicker">
+                            {{#if primary_tag}}<a href="{{primary_tag.url}}">{{primary_tag.name}}</a> / {{/if}}{{date format="YYYY"}}
+                        </p>
+                        <h1 class="fe-article-title">{{title}}</h1>
+                        {{#if custom_excerpt}}
+                            <p class="fe-lede">{{custom_excerpt}}</p>
+                        {{/if}}
+                    </div>
+
+                    <div class="fe-page fe-page--right">
+                        <dl class="fe-meta-list">
+                            <div>
+                                <dt>Published</dt>
+                                <dd><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time></dd>
+                            </div>
+                            <div>
+                                <dt>Reading time</dt>
+                                <dd>{{reading_time}}</dd>
+                            </div>
+                            <div>
+                                <dt>Author</dt>
+                                <dd>
+                                    {{#foreach authors}}
+                                        <a href="{{url}}">{{name}}</a>{{#unless @last}}, {{/unless}}
+                                    {{/foreach}}
+                                </dd>
+                            </div>
+                            {{#if primary_tag}}
+                                <div>
+                                    <dt>Filed under</dt>
+                                    <dd><a href="{{primary_tag.url}}">{{primary_tag.name}}</a></dd>
+                                </div>
+                            {{/if}}
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        {{#if feature_image}}
+            <figure class="fe-feature">
+                <div class="fe-container">
+                    <img
+                        srcset="{{img_url feature_image size="m"}} 720w,
+                                {{img_url feature_image size="l"}} 960w,
+                                {{img_url feature_image size="xl"}} 1200w,
+                                {{img_url feature_image size="xxl"}} 2000w"
+                        sizes="(max-width: 1440px) 100vw, 1440px"
+                        src="{{img_url feature_image size="xl"}}"
+                        alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                    >
+                    {{#if feature_image_caption}}
+                        <figcaption>{{feature_image_caption}}</figcaption>
+                    {{/if}}
+                </div>
+            </figure>
+        {{/if}}
+
+        <div class="fe-prose-wrap">
+            <div class="fe-prose">
+                {{content}}
+            </div>
+        </div>
+
+        <footer class="fe-article-footer">
+            <div class="fe-container">
+                <div class="fe-article-end">
+                    {{#if tags}}
+                        <div class="fe-tag-list">
+                            {{#foreach tags}}
+                                <a class="fe-tag" href="{{url}}">{{name}}</a>
+                            {{/foreach}}
+                        </div>
+                    {{/if}}
+                    <a class="fe-kicker fe-back-link" href="/">← Back to journal</a>
+                </div>
+
+                {{#foreach authors}}
+                    <section class="fe-author-box">
+                        {{#if profile_image}}
+                            <img class="fe-author-avatar" src="{{img_url profile_image size="xs"}}" alt="" width="48" height="48" loading="lazy">
+                        {{/if}}
+                        <div>
+                            <p class="fe-kicker">Written by</p>
+                            <h2 class="fe-author-name"><a href="{{url}}">{{name}}</a></h2>
+                            {{#if bio}}
+                                <p class="fe-author-bio">{{bio}}</p>
+                            {{/if}}
+                        </div>
+                    </section>
+                {{/foreach}}
+
+                <nav class="fe-post-nav" aria-label="More posts">
+                    <div class="fe-post-nav-item">
+                        {{#prev_post}}
+                            <a href="{{url}}">
+                                <span class="fe-kicker">← Previous</span>
+                                <span class="fe-post-nav-title">{{title}}</span>
+                            </a>
+                        {{/prev_post}}
+                    </div>
+                    <div class="fe-post-nav-item fe-post-nav-item--next">
+                        {{#next_post}}
+                            <a href="{{url}}">
+                                <span class="fe-kicker">Next →</span>
+                                <span class="fe-post-nav-title">{{title}}</span>
+                            </a>
+                        {{/next_post}}
+                    </div>
+                </nav>
+            </div>
+        </footer>
+    </article>
+</main>
+{{/post}}

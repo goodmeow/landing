@@ -1,0 +1,101 @@
+{{!< default}}
+
+<main id="gh-main" class="fe-main">
+    <section class="fe-spread fe-spread--cover" id="top">
+        <div class="fe-container">
+            <div class="fe-grid fe-grid--spined">
+                <div class="fe-page fe-page--left">
+                    <p class="fe-kicker">{{#is "paged"}}Archive / Page {{pagination.page}}{{else}}01 / Journal{{/is}}</p>
+                    <h1 class="fe-display">{{@site.title}}</h1>
+                    <p class="fe-lede">{{@site.description}}</p>
+                    <hr class="fe-rule fe-rule--light">
+                    <div class="fe-actions">
+                        <a class="fe-btn fe-btn--solid" href="#latest">Read the Journal</a>
+                        <a class="fe-btn fe-btn--outline" href="https://www.goodmeow.my.id/">Main site</a>
+                    </div>
+                </div>
+
+                <div class="fe-page fe-page--right">
+                    {{#is "paged"}}
+                        <p class="fe-kicker">Archive</p>
+                        <h2 class="fe-h2">Page {{pagination.page}}</h2>
+                        <p class="fe-lede">{{plural pagination.total empty="No posts yet." singular="% post in the archive." plural="% posts in the archive."}}</p>
+                    {{else}}
+                        {{#foreach posts limit="1"}}
+                            <article class="fe-lead {{post_class}}">
+                                <div class="fe-lead-head">
+                                    <p class="fe-kicker">01 / Latest dispatch</p>
+                                    {{#if primary_tag}}
+                                        <a class="fe-tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                                    {{/if}}
+                                </div>
+
+                                {{#if feature_image}}
+                                    <a class="fe-lead-media" href="{{url}}" tabindex="-1" aria-hidden="true">
+                                        <img
+                                            srcset="{{img_url feature_image size="s"}} 300w,
+                                                    {{img_url feature_image size="m"}} 720w,
+                                                    {{img_url feature_image size="l"}} 960w,
+                                                    {{img_url feature_image size="xl"}} 1200w"
+                                            sizes="(max-width: 1023px) 100vw, 640px"
+                                            src="{{img_url feature_image size="l"}}"
+                                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                                            loading="eager"
+                                        >
+                                    </a>
+                                {{/if}}
+
+                                <h2 class="fe-lead-title"><a href="{{url}}">{{title}}</a></h2>
+                                <p class="fe-lead-excerpt">{{excerpt words="30"}}</p>
+
+                                <div class="fe-meta">
+                                    <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+                                    <span aria-hidden="true">·</span>
+                                    <span>{{reading_time}}</span>
+                                </div>
+
+                                {{#if tags}}
+                                    <div class="fe-tag-list">
+                                        {{#foreach tags limit="3"}}
+                                            <a class="fe-tag" href="{{url}}">{{name}}</a>
+                                        {{/foreach}}
+                                    </div>
+                                {{/if}}
+                            </article>
+                        {{/foreach}}
+                    {{/is}}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fe-spread fe-spread--compact" id="latest">
+        <div class="fe-container">
+            <div class="fe-section-head">
+                <div>
+                    <p class="fe-kicker">02 / Dispatches</p>
+                    <h2 class="fe-h2">{{#is "paged"}}Archive{{else}}Latest writing{{/is}}</h2>
+                </div>
+                <p class="fe-section-note">Practical notes on IT operations, infrastructure, networking, and automation from goodmeow.</p>
+            </div>
+
+            <div class="fe-ledger">
+                {{#is "paged"}}
+                    {{#foreach posts}}
+                        {{> "post-row"}}
+                    {{else}}
+                        <p class="fe-empty">No posts yet.</p>
+                    {{/foreach}}
+                {{else}}
+                    {{#foreach posts from="2"}}
+                        {{> "post-row"}}
+                    {{else}}
+                        <p class="fe-empty">More notes are on the way.</p>
+                    {{/foreach}}
+                {{/is}}
+            </div>
+
+            {{pagination}}
+        </div>
+    </section>
+</main>

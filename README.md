@@ -55,10 +55,31 @@ A host cron job runs it hourly; the history lives in the git-ignored
 nginx at `/visitor-metrics.json`. Bot classification is a server-side heuristic
 from user-agent and suspicious paths (`.git`, `.svn`, robots).
 
+## Ghost Theme
+
+The blog at `blog.goodmeow.my.id` runs Ghost 6 with the custom
+`folio-editorial` theme, sourced from `ghost-theme/folio-editorial/` in this
+repo. It mirrors the landing site's Folio tokens, 7-theme switcher, and
+zero-FOUC theme init script while letting Ghost keep admin, content, RSS,
+sitemap, and backups.
+
+```bash
+npx --yes gscan ghost-theme/folio-editorial   # or: make blog-theme-check
+make blog-theme-deploy                        # copy theme, activate, restart blog_ghost
+```
+
+`scripts/install-ghost-theme.sh` validates with GScan, copies the theme into
+`/home/ubuntu/blog_data/blog_content/themes/folio-editorial`, optionally sets
+`active_theme=folio-editorial`, and restarts `blog_ghost`. Rollback to the
+built-in `journal` theme is available from Ghost Admin → Design or by setting
+`active_theme` back to `journal` and restarting the container. See
+[`ghost-theme/folio-editorial/README.md`](./ghost-theme/folio-editorial/README.md)
+for details.
+
 ## Deployment Notes
 - `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); host via nginx, Vercel, or any static host.
 - Deploy from a machine that has Node: `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh`. It refuses a dirty tree, runs tests, strict zero-warning lint, and build, rsyncs `dist/`, `deploy/docker-compose.yml`, and `deploy/nginx/`, and recreates the container.
-- The Docker/nginx manifests live under `deploy/`; use `make landing-deploy` for the static landing container and `make blog-deploy` for Ghost + MySQL.
+- The Docker/nginx manifests live under `deploy/`; use `make landing-deploy` for the static landing container and `make blog-deploy` for Ghost + MySQL. Use `make blog-theme-deploy` to ship theme changes without recreating the blog database.
 - Vite stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` with `YYYY.MM.DD+<shortSHA>` during `npm run build` so the footer shows the current deploy without dirtying source files.
 - `deploy/nginx/goodmeow.conf` was the legacy Nginx vhost; the live reverse proxy now runs in `caddy-proxy` at `/home/ubuntu/rev-prox/caddy/conf.d/goodmeow.caddy`.
 

@@ -1,0 +1,17 @@
+{{#if pagination}}
+    {{#match pagination.pages ">" 1}}
+        <nav class="fe-pager" aria-label="Pagination">
+            <div class="fe-pager-side">
+                {{#if pagination.prev}}
+                    <a class="fe-btn fe-btn--outline" href="{{page_url pagination.prev}}" rel="prev">← Newer</a>
+                {{/if}}
+            </div>
+            <span class="fe-pager-count fe-num">Page {{pagination.page}} / {{pagination.pages}}</span>
+            <div class="fe-pager-side fe-pager-side--next">
+                {{#if pagination.next}}
+                    <a class="fe-btn fe-btn--outline" href="{{page_url pagination.next}}" rel="next">Older →</a>
+                {{/if}}
+            </div>
+        </nav>
+    {{/match}}
+{{/if}}

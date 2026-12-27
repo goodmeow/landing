@@ -1,11 +1,12 @@
 # scripts Agent Guide
 
 ## Package Identity
-- Operational shell scripts (`scripts/deploy.sh`, `scripts/backup-blog.sh`) supporting production deployment and Ghost blog backups.
+- Operational shell scripts (`scripts/deploy.sh`, `scripts/backup-blog.sh`, `scripts/install-ghost-theme.sh`) supporting production deployment, Ghost theme rollout, and Ghost blog backups.
 - Build metadata (`x-build`) is injected by `buildVersionPlugin()` in `vite.config.ts` across all three HTML entrypoints (`dist/index.html`, `dist/stream.html`, `dist/privacy.html`).
 
 ## Setup & Run
-- `bash -n scripts/deploy.sh scripts/backup-blog.sh` – syntax-check shell scripts.
+- `bash -n scripts/deploy.sh scripts/backup-blog.sh scripts/install-ghost-theme.sh` – syntax-check shell scripts.
+- `./scripts/install-ghost-theme.sh [--activate]` (or `make blog-theme-install` / `blog-theme-deploy`) – GScan-validate, copy `ghost-theme/folio-editorial` into the Ghost themes directory, optionally activate it, and restart `blog_ghost`.
 - `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh` – run clean-tree guard, `npm ci`, tests, zero-warning ESLint, build, rsync `dist/` + `deploy/docker-compose.yml` + `deploy/nginx/`, and recreate the landing container.
 - `npm run build` – exercises the Vite build metadata injection.
 
@@ -17,6 +18,7 @@
 
 ## Touch Points / Key Files
 - Production landing deploy script: `scripts/deploy.sh`
+- Ghost theme install/activate script: `scripts/install-ghost-theme.sh`
 - Nightly Ghost + MySQL backup script: `scripts/backup-blog.sh`
 - Build metadata plugin: `vite.config.ts`
 
@@ -29,4 +31,4 @@
 - Missing `<meta name="x-build">` in `index.html`, `stream.html`, or `privacy.html` leaves the footer without build metadata.
 
 ## Pre-PR Checks
-- `bash -n scripts/deploy.sh scripts/backup-blog.sh && npm run build`
+- `bash -n scripts/deploy.sh scripts/backup-blog.sh scripts/install-ghost-theme.sh && npm run build`

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{#if statusCode}}Page not found — {{@site.title}}{{else}}{{meta_title}}{{/if}}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{asset "css/tokens.css"}}">
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+
+    <script>
+        (function(){var d=["lavender-press","newsprint","night-edition","gazette-mono","swiss-poster","forest-ochre","riso-pastel"];var k="folio-theme";var s=null;try{s=localStorage.getItem(k)}catch(e){}var t=d.indexOf(s)!==-1?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?"night-edition":"lavender-press");document.documentElement.dataset.theme=t})();
+    </script>
+
+    {{ghost_head}}
+</head>
+
+<body class="{{body_class}}">
+    <a class="fe-skip" href="#gh-main">Skip to content</a>
+
+    <div class="fe-shell">
+        <header class="fe-band" id="fe-band">
+            <div class="fe-band-brand">
+                <a class="fe-band-logo" href="/">goodmeow.my.id</a>
+                <span class="fe-band-rule" aria-hidden="true"></span>
+                <span class="fe-band-title">Journal</span>
+            </div>
+
+            <div class="fe-band-right">
+                <nav class="fe-band-nav" aria-label="Primary">
+                    {{navigation}}
+                </nav>
+                <button class="fe-band-btn" type="button" data-theme-open aria-haspopup="dialog" aria-controls="fe-theme-dialog">Themes</button>
+            </div>
+
+            <div class="fe-band-progress" data-theme-progress aria-hidden="true"></div>
+        </header>
+
+        {{{body}}}
+
+        {{> "footer"}}
+    </div>
+
+    {{> "theme-panel"}}
+
+    <script src="{{asset "js/folio-theme.js"}}" defer></script>
+    {{ghost_foot}}
+</body>
+
+</html>

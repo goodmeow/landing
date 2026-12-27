@@ -1,0 +1,27 @@
+{{!< default}}
+
+<main id="gh-main" class="fe-main">
+    <section class="fe-spread fe-spread--compact fe-archive-head">
+        <div class="fe-container">
+            {{#tag}}
+                <p class="fe-kicker">Topic / Tag</p>
+                <h1 class="fe-h2 fe-archive-title">{{name}}</h1>
+                <p class="fe-lede">{{#if description}}{{description}}{{else}}Notes filed under {{name}}.{{/if}}</p>
+                <p class="fe-meta">{{plural ../pagination.total empty="No posts yet" singular="% post" plural="% posts"}}</p>
+            {{/tag}}
+        </div>
+    </section>
+
+    <section class="fe-spread fe-spread--compact">
+        <div class="fe-container">
+            <div class="fe-ledger">
+                {{#foreach posts}}
+                    {{> "post-row"}}
+                {{else}}
+                    <p class="fe-empty">No posts filed under this topic yet.</p>
+                {{/foreach}}
+            </div>
+            {{pagination}}
+        </div>
+    </section>
+</main>

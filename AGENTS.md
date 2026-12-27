@@ -9,12 +9,14 @@
 ## Root Setup Commands
 - `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/goodmeow-prj-folio-ui-prj-0.1.3.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
-- `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `use-build-info`, `editorial-shell`, `index`, `routes`).
+- `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `ghost-theme`, `use-build-info`, `editorial-shell`, `index`, `routes`).
 - `npm run lint` – ESLint with autofix; also run `npx eslint src vite.config.ts --max-warnings=0` before commits.
 - `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.
+- `make blog-theme-check` – validate `ghost-theme/folio-editorial` with GScan.
+- `make blog-theme-deploy` – copy the theme into Ghost, activate it, and restart `blog_ghost`.
 
 ## Updating Vendored `@goodmeow-prj/folio-ui-prj`
 - `@goodmeow-prj/folio-ui-prj` is consumed via `"file:vendor/goodmeow-prj-folio-ui-prj-0.1.3.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
@@ -22,6 +24,13 @@
   1. Build `/mnt/data/folio/packages/ui`.
   2. Pack into `vendor/`: `npm pack /mnt/data/folio/packages/ui --pack-destination vendor`
   3. Run `npm install` to refresh `package-lock.json` and verify `npm test && npm run build`.
+
+## Ghost Theme (`ghost-theme/folio-editorial`)
+- Ghost remains the CMS; `folio-editorial` is a Handlebars theme (no React) that shares Folio tokens, the `folio-theme` localStorage key, and the exact zero-FOUC init script with the landing app.
+- `assets/css/tokens.css` must stay byte-identical to `node_modules/@goodmeow-prj/folio-ui-prj/dist/tokens.css`; `src/lib/ghost-theme.test.ts` enforces parity plus required templates/partials and token-pure `screen.css`.
+- Theme CSS uses `fe-*` classes over Folio tokens only; Ghost's built-in `journal` theme remains installed for rollback.
+- Ghost's legacy custom font settings (`heading_font`, `body_font`) are cleared so the blog uses Geist; if the Ghost announcement bar is enabled, `folio-theme.js` offsets the fixed masthead until the bar scrolls away.
+- Edit the source in `ghost-theme/folio-editorial/`, run `make blog-theme-check` (GScan) and `make blog-theme-deploy` (sync + activate + restart). See the theme README for rollback.
 
 ## Visitor Metrics Pipeline
 - `scripts/visitor-metrics.mjs` aggregates `docker logs landing_www` into daily human/bot counts and writes `metrics/visitor-metrics.json` (git-ignored; monotonic max merge preserves history across container recreates).

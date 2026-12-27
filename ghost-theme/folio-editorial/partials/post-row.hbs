@@ -1,0 +1,18 @@
+<article class="fe-row {{post_class}}">
+    <span class="fe-row-index fe-num" aria-hidden="true">{{@number}}</span>
+    <div class="fe-row-main">
+        <h3 class="fe-row-title"><a href="{{url}}">{{title}}</a></h3>
+        <p class="fe-row-excerpt">{{excerpt words="34"}}</p>
+        {{#if tags}}
+            <div class="fe-tag-list">
+                {{#foreach tags limit="3"}}
+                    <a class="fe-tag" href="{{url}}">{{name}}</a>
+                {{/foreach}}
+            </div>
+        {{/if}}
+    </div>
+    <div class="fe-row-meta">
+        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+        <span>{{reading_time}}</span>
+    </div>
+</article>

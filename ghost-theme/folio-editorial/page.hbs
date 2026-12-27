@@ -1,0 +1,64 @@
+{{!< default}}
+
+{{#post}}
+<main id="gh-main" class="fe-main">
+    <article class="fe-article fe-page-article {{post_class}}">
+        {{#match @page.show_title_and_feature_image}}
+            <header class="fe-spread fe-spread--compact fe-article-header">
+                <div class="fe-container">
+                    <div class="fe-grid fe-grid--spined">
+                        <div class="fe-page fe-page--left">
+                            <p class="fe-kicker">Page</p>
+                            <h1 class="fe-article-title">{{title}}</h1>
+                            {{#if custom_excerpt}}
+                                <p class="fe-lede">{{custom_excerpt}}</p>
+                            {{/if}}
+                        </div>
+                        <div class="fe-page fe-page--right">
+                            <dl class="fe-meta-list">
+                                <div>
+                                    <dt>Updated</dt>
+                                    <dd><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time></dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            {{#if feature_image}}
+                <figure class="fe-feature">
+                    <div class="fe-container">
+                        <img
+                            srcset="{{img_url feature_image size="m"}} 720w,
+                                    {{img_url feature_image size="l"}} 960w,
+                                    {{img_url feature_image size="xl"}} 1200w,
+                                    {{img_url feature_image size="xxl"}} 2000w"
+                            sizes="(max-width: 1440px) 100vw, 1440px"
+                            src="{{img_url feature_image size="xl"}}"
+                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                        >
+                        {{#if feature_image_caption}}
+                            <figcaption>{{feature_image_caption}}</figcaption>
+                        {{/if}}
+                    </div>
+                </figure>
+            {{/if}}
+        {{/match}}
+
+        <div class="fe-prose-wrap">
+            <div class="fe-prose">
+                {{content}}
+            </div>
+        </div>
+
+        <footer class="fe-article-footer">
+            <div class="fe-container">
+                <div class="fe-article-end">
+                    <a class="fe-kicker fe-back-link" href="/">← Back to journal</a>
+                </div>
+            </div>
+        </footer>
+    </article>
+</main>
+{{/post}}

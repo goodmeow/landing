@@ -111,6 +111,16 @@ Loaded via Google Fonts in `index.html`:
 - **`EditorialLink` (`src/components/editorial-link.tsx`)**: Ref-forwarding anchor (`<a href>`) and router link (`<Link to>`) styled with Folio's `.folio-btn` classes (`solid`, `outline`, `ghost`; `sm`, `md`, `lg`; `fullWidth`), automatically setting `target="_blank"` and `rel="noopener noreferrer"` when `external` is set.
 - **`SiteFooter` (`src/components/site-footer.tsx`)**: Colophon bar with `1px solid var(--ink)` top border, `CC BY-SA 4.0` content license badge, Vite build/commit tag (`useBuildInfo`), dev-only `ViewportSizeIndicator`, and live `CurrentTime`.
 
+## Blog Theme (`ghost-theme/folio-editorial`)
+
+The Ghost blog at `blog.goodmeow.my.id` renders the same Folio visual language through a custom Handlebars theme:
+
+- **Templates**: `default`, `index` (cover + latest dispatch + numbered ledger), `post`, `page`, `tag`, `author`, `error`.
+- **Shared tokens/runtime**: `assets/css/tokens.css` is a verbatim copy of `@goodmeow-prj/folio-ui-prj` v0.1.3 tokens; the inline head script matches landing's `getThemeInitScript()` and persists the 7 themes under `localStorage["folio-theme"]`.
+- **Theme switcher**: native `<dialog>` side panel with Folio-style swatches and radio options; vanilla JS syncs the current theme, applies changes, closes on Escape/backdrop/Close, and updates the masthead scroll progress bar.
+- **Editorial layer**: `fe-*` classes with Geist / Geist Mono, `0px` corners, `1px` hairlines, 12-column spined spreads, ledger rows, long-form `.fe-prose` typography, Ghost editor card overrides, and wide/full card breakout within the viewport.
+- **Ghost integration**: seeded `{{ghost_head}}` / `{{ghost_foot}}`, RSS/sitemap/SEO preserved, Ghost announcement bar styled to band tokens and offset above the fixed masthead while visible; legacy Ghost custom-font settings cleared so Geist remains authoritative.
+
 ## Do's and Don'ts
 
 ### Do's

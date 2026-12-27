@@ -8,6 +8,7 @@ COMPOSE := $(shell docker compose version >/dev/null 2>&1 && echo "docker compos
 .PHONY: frontend-install frontend-build frontend-preview frontend-clean frontend-sync \
         landing-deploy landing-local landing-local-down landing-local-logs landing-local-ps \
         blog-deploy blog-local blog-local-down blog-local-logs blog-local-ps \
+        blog-theme-check blog-theme-install blog-theme-deploy \
         stack-local stack-local-down stack-local-ps
 
 frontend-install:
@@ -29,6 +30,15 @@ landing-deploy:
 
 blog-deploy:
 	$(COMPOSE) -p $(BLOG_PROJECT) -f deploy/docker-compose.blog.yml --env-file deploy/.env.blog up -d --force-recreate
+
+blog-theme-check:
+	npx --yes gscan ghost-theme/folio-editorial
+
+blog-theme-install:
+	./scripts/install-ghost-theme.sh
+
+blog-theme-deploy:
+	./scripts/install-ghost-theme.sh --activate
 
 # Local-only deployment exposing Nginx on host (see deploy/docker-compose.local.yml)
 landing-local: frontend-sync

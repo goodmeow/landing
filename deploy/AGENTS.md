@@ -35,6 +35,7 @@
 - External network `web` must exist (`docker network create web`) prior to `up`.
 - Blog compose needs `--env-file deploy/.env.blog` so `${MYSQL_*}` values are available for MySQL initialization.
 - MySQL volume paths (`../blog_mysql`) store persistent data—do not delete without backups.
+- Ghost themes live outside the repo checkout under `/home/ubuntu/blog_data/blog_content/themes`; the source of truth is `ghost-theme/folio-editorial/` and `scripts/install-ghost-theme.sh` (or `make blog-theme-deploy`) syncs and activates it.
 
 ## Pre-PR Checks
 - `docker compose -f deploy/docker-compose.yml config`
