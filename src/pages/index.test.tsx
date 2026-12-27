@@ -16,18 +16,20 @@ function renderHome() {
 }
 
 describe("IndexPage", () => {
-  it("renders all 5 editorial spreads and MastheadBand section pagers", () => {
+  it("renders all 6 editorial spreads and MastheadBand section pagers", () => {
     const html = renderHome();
 
     expect(html).toContain('id="top"');
     expect(html).toContain('id="blog"');
     expect(html).toContain('id="projects"');
+    expect(html).toContain('id="visitors"');
     expect(html).toContain('id="about"');
     expect(html).toContain('id="contact"');
     expect(html).toContain("folio-spread--spined");
     expect(html).toContain("Cover");
     expect(html).toContain("Writing");
     expect(html).toContain("Projects");
+    expect(html).toContain("Visitors");
     expect(html).toContain("About");
     expect(html).toContain("Contact");
     expect(html).toContain(
@@ -42,6 +44,15 @@ describe("IndexPage", () => {
       /<a[^>]*href="https:\/\/github\.com\/goodmeow\/folio-ui"[^>]*>View source<\/a>/,
     );
     expect(html).toContain("Built after hours");
+    expect(html).toContain("Who is reading");
+    expect(html).toContain("Human requests");
+    expect(html).toContain("Bot / scanner");
+    expect(html).toContain("522");
+    expect(html).toContain("206");
+    expect(html).toContain("316");
+    expect(html).toContain("folio-kpi-strip");
+    expect(html).toContain("Visitor requests by hour");
+    expect(html).toContain("Top request paths");
   });
 
   it("renders all 9 verified credentials inside Folio DataTable and all 5 contact channels", () => {

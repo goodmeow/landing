@@ -106,7 +106,7 @@ Loaded via Google Fonts in `index.html`:
 ## Components
 
 - **Folio Primitives**: `ThemeProvider`, `ThemePanel`, `MastheadBand`, `Spread`, `Page`, `BodyColumns`, `Rule`, `Badge`, `DataTable`, `GridOverlay`, `useEditorialShortcuts`.
-- **`EditorialShell` (`src/components/editorial-shell.tsx`)**: Shared page frame, theme panel state, keyboard shortcuts (`1`–`5`, `j`/`k`, `g`, `Escape`), and conditional `.gm-subbar`.
+- **`EditorialShell` (`src/components/editorial-shell.tsx`)**: Shared page frame, theme panel state, keyboard shortcuts (`1`–`6`, `j`/`k`, `g`, `Escape`), and conditional `.gm-subbar`.
 - **`EditorialLink` (`src/components/editorial-link.tsx`)**: Ref-forwarding anchor (`<a href>`) and router link (`<Link to>`) styled with Folio's `.folio-btn` classes (`solid`, `outline`, `ghost`; `sm`, `md`, `lg`; `fullWidth`), automatically setting `target="_blank"` and `rel="noopener noreferrer"` when `external` is set.
 - **`SiteFooter` (`src/components/site-footer.tsx`)**: Colophon bar with `1px solid var(--ink)` top border, `CC BY-SA 4.0` content license badge, Vite build/commit tag (`useBuildInfo`), dev-only `ViewportSizeIndicator`, and live `CurrentTime`.
 

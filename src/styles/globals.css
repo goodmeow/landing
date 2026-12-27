@@ -333,6 +333,22 @@ code {
   margin-top: var(--s-2);
 }
 
+.gm-visitor-kpis {
+  margin-top: var(--s-4);
+}
+
+.gm-visitor-note {
+  margin: var(--s-3) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.gm-visitor-paths {
+  margin-top: var(--s-5);
+}
+
 @media (max-width: 479px) {
   .gm-ledger-row {
     grid-template-columns: 1fr;

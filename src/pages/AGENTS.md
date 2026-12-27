@@ -20,7 +20,7 @@
 - ❌ DON'T bypass `EditorialShell` or `EditorialLink` with bespoke headers, footers, or button-like navigation `<button>` elements.
 
 ## Touch Points / Key Files
-- Homepage (5 spreads, scroll-spy, Ghost feed, credentials `DataTable`): `src/pages/index.tsx`
+- Homepage (6 spreads, scroll-spy, Ghost feed, projects, visitor metrics, credentials `DataTable`): `src/pages/index.tsx`
 - Multi-Stream Gateway OAuth disclosure route: `src/pages/stream.tsx`
 - Privacy Policy (TOC + 10 numbered legal sections): `src/pages/privacy.tsx`
 - Catch-all 404 recovery route: `src/pages/not-found.tsx`

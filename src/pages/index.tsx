@@ -25,6 +25,11 @@ import {
 } from "@/components/contact-icons";
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
+import {
+  VisitorChart,
+  VisitorPathsTable,
+  VisitorPulse,
+} from "@/components/visitor-pulse";
 import { parseGhostPosts } from "@/lib/ghost";
 import { applyPageMeta } from "@/lib/seo";
 
@@ -45,6 +50,7 @@ const SECTIONS: readonly MastheadSection[] = [
   { id: "top", label: "Cover" },
   { id: "blog", label: "Writing" },
   { id: "projects", label: "Projects" },
+  { id: "visitors", label: "Visitors" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -661,9 +667,30 @@ export default function IndexPage(): ReactNode {
         </Page>
       </Spread>
 
+      <Spread spined className="gm-spread--compact" id="visitors">
+        <Page side="left">
+          <p className="gm-kicker">04 / VISITOR PULSE</p>
+          <h2>Who is reading</h2>
+          <p className="gm-lede">
+            A quick 24-hour read of server-side access logs on goodmeow.my.id —
+            human readers versus bots and scanner noise, rendered with Folio UI
+            components.
+          </p>
+          <Rule variant="light" />
+          <VisitorPulse />
+        </Page>
+
+        <Page side="right">
+          <VisitorChart />
+          <div className="gm-visitor-paths">
+            <VisitorPathsTable />
+          </div>
+        </Page>
+      </Spread>
+
       <Spread spined className="gm-spread--compact" id="about">
         <Page side="left">
-          <p className="gm-kicker">04 / DOSSIER</p>
+          <p className="gm-kicker">05 / DOSSIER</p>
           <div className="gm-dossier-head">
             <a
               aria-label="View Gravatar profile"
@@ -752,7 +779,7 @@ export default function IndexPage(): ReactNode {
 
       <Spread spined className="gm-spread--compact" id="contact">
         <Page side="left">
-          <p className="gm-kicker">05 / CORRESPONDENCE</p>
+          <p className="gm-kicker">06 / CORRESPONDENCE</p>
           <h2>Let&apos;s catch up!</h2>
           <p className="gm-lede">This is where you can find me to work with.</p>
         </Page>

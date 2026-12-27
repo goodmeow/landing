@@ -1,6 +1,6 @@
 # goodmeow.my.id Landing
 
-React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/credentials/contact sections in a 5-spread editorial layout, and surfaces the current build metadata.
+React + Vite landing page for the goodmeow.my.id brand at [goodmeow.my.id](https://www.goodmeow.my.id/). The app fetches the latest posts from Ghost at runtime, presents bio/credentials/contact sections in a 6-spread editorial layout, and surfaces the current build metadata.
 
 ## Stack
 - React 18, TypeScript, Vite 7

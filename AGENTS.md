@@ -56,5 +56,5 @@
 
 ## Definition of Done
 - `npm test`, `npm run lint`, `npx eslint src --max-warnings=0`, and `npm run build` succeed locally with zero warnings.
-- Manual QA covers the 7-theme `ThemePanel` switcher, Ghost “Latest Writing” fetch/fallback, keyboard shortcuts (`1`–`5`, `j`/`k`, `g`, `Escape`), subpage navigation, and footer build tag.
+- Manual QA covers the 7-theme `ThemePanel` switcher, Ghost “Latest Writing” fetch/fallback, keyboard shortcuts (`1`–`6`, `j`/`k`, `g`, `Escape`), subpage navigation, and footer build tag.
 - Update relevant `AGENTS.md` and `DESIGN.md` entries when adding patterns or commands.
