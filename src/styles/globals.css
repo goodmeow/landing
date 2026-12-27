@@ -345,9 +345,6 @@ code {
   color: var(--ink-3);
 }
 
-.gm-visitor-paths {
-  margin-top: var(--s-5);
-}
 
 @media (max-width: 479px) {
   .gm-ledger-row {

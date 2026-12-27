@@ -51,8 +51,8 @@ describe("IndexPage", () => {
     expect(html).toContain("206");
     expect(html).toContain("316");
     expect(html).toContain("folio-kpi-strip");
-    expect(html).toContain("Visitor requests by hour");
-    expect(html).toContain("Top request paths");
+    expect(html).toContain("Visitor requests by 3-hour window");
+    expect(html).not.toContain("Top request paths");
   });
 
   it("renders all 9 verified credentials inside Folio DataTable and all 5 contact channels", () => {

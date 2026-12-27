@@ -25,11 +25,7 @@ import {
 } from "@/components/contact-icons";
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
-import {
-  VisitorChart,
-  VisitorPathsTable,
-  VisitorPulse,
-} from "@/components/visitor-pulse";
+import { VisitorChart, VisitorPulse } from "@/components/visitor-pulse";
 import { parseGhostPosts } from "@/lib/ghost";
 import { applyPageMeta } from "@/lib/seo";
 
@@ -682,9 +678,6 @@ export default function IndexPage(): ReactNode {
 
         <Page side="right">
           <VisitorChart />
-          <div className="gm-visitor-paths">
-            <VisitorPathsTable />
-          </div>
         </Page>
       </Spread>
 
