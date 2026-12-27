@@ -1,4 +1,15 @@
-import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
@@ -90,9 +101,26 @@ describe("folio-editorial Ghost theme", () => {
     expect(readTheme("post.hbs")).toContain("{{post_class}}");
     expect(readTheme("index.hbs")).toContain("{{#foreach posts");
     expect(readTheme("index.hbs")).toContain("More notes are on the way.");
+    expect(readTheme("index.hbs")).toContain("{{#unless @first}}");
+    expect(readTheme("index.hbs")).toContain("{{#if @last}}");
+    expect(readTheme("index.hbs")).toContain("No posts yet.");
     expect(readTheme("page.hbs")).toContain("updated_at");
+    expect(readTheme("default.hbs")).toContain(
+      "{{#match statusCode 404}}Page not found",
+    );
+    expect(readTheme("default.hbs")).toContain("Error {{statusCode}}");
+    expect(readTheme("error.hbs")).toContain("{{#match statusCode 404}}");
+    expect(readTheme("error.hbs")).toContain(
+      "This page slipped through the firewall.",
+    );
     expect(readTheme("error.hbs")).toContain(
       "Something went wrong on our side.",
+    );
+    expect(readTheme("tag.hbs")).toContain(
+      '<h2 class="fe-h2">Latest writing</h2>',
+    );
+    expect(readTheme("author.hbs")).toContain(
+      '<h2 class="fe-h2">Latest writing</h2>',
     );
     expect(readTheme("partials/post-row.hbs")).toContain("{{post_class}}");
     expect(readTheme("partials/post-row.hbs")).toContain("{{title}}");
@@ -146,6 +174,16 @@ describe("folio-editorial Ghost theme", () => {
     );
     expect(css).toContain(".fe-prose .kg-card.kg-button-card a.kg-btn");
     expect(css).toContain(".fe-prose .kg-card.kg-video-card .kg-video-player");
+    expect(css).toContain(
+      ".fe-prose .kg-card.kg-header-card .kg-header-card-subheading",
+    );
+    expect(css).toContain(
+      ".fe-prose .kg-card.kg-signup-card .kg-signup-card-success",
+    );
+    expect(css).toContain(".fe-prose .kg-card.kg-cta-card .kg-cta-content");
+    expect(css).toContain("background: var(--paper-raised) !important;");
+    expect(css).toContain("background: var(--ink) !important;");
+    expect(css).toContain("color: var(--paper) !important;");
     expect(css).toContain("overflow-wrap: anywhere;");
   });
 
@@ -253,9 +291,30 @@ describe("folio-editorial Ghost theme", () => {
     const stored: Record<string, string> = {};
     const timers: Array<() => void> = [];
     const winListeners: Record<string, Listener> = {};
+    const observers: Array<{
+      callback: () => void;
+      target: unknown;
+      options: unknown;
+    }> = [];
+    let failStorage = false;
+
+    class FakeMutationObserver {
+      callback: () => void;
+
+      constructor(callback: () => void) {
+        this.callback = callback;
+      }
+
+      observe(target: unknown, options: unknown) {
+        observers.push({ callback: this.callback, target, options });
+      }
+    }
+
     const fakeWindow = {
       localStorage: {
         setItem(name: string, value: string) {
+          if (failStorage) throw new Error("Storage blocked");
+
           stored[name] = value;
         },
         getItem(name: string) {
@@ -272,13 +331,13 @@ describe("folio-editorial Ghost theme", () => {
       addEventListener(type: string, listener: Listener) {
         winListeners[type] = listener;
       },
-      MutationObserver: undefined,
+      MutationObserver: FakeMutationObserver,
     };
 
     runInNewContext(readTheme("assets/js/folio-theme.js"), {
       document: fakeDocument,
       window: fakeWindow,
-      MutationObserver: undefined,
+      MutationObserver: FakeMutationObserver,
     });
 
     expect(radios[0].checked).toBe(true);
@@ -301,6 +360,14 @@ describe("folio-editorial Ghost theme", () => {
     expect(fakeRoot.dataset?.theme).toBe("night-edition");
     expect(stored["folio-theme"]).toBe("night-edition");
 
+    const newsprintRadio = radios[FOLIO_THEME_IDS.indexOf("newsprint")];
+
+    failStorage = true;
+    newsprintRadio.checked = true;
+    newsprintRadio.listeners.change({ target: newsprintRadio });
+    expect(fakeRoot.dataset?.theme).toBe("newsprint");
+    expect(stored["folio-theme"]).toBe("night-edition");
+
     openBtn.listeners.click();
     expect(dialog.open).toBe(true);
     dialog.listeners.click({ target: dialog });
@@ -315,5 +382,76 @@ describe("folio-editorial Ghost theme", () => {
     barRect.bottom = -10;
     winListeners.resize();
     expect(fakeRoot.style.props["--fe-band-top"]).toBe("0px");
+
+    expect(observers).toHaveLength(1);
+    expect(observers[0].target).toBe(fakeDocument.body);
+    barRect.bottom = 12;
+    observers[0].callback();
+    expect(fakeRoot.style.props["--fe-band-top"]).toBe("12px");
+  });
+
+  it("restores the previous theme when installing fails after backup", () => {
+    const tempRoot = mkdtempSync(path.join(os.tmpdir(), "folio-theme-"));
+    const bin = path.join(tempRoot, "bin");
+    const themes = path.join(tempRoot, "themes");
+    const activeTheme = path.join(themes, "folio-editorial");
+
+    mkdirSync(bin, { recursive: true });
+    mkdirSync(activeTheme, { recursive: true });
+    writeFileSync(path.join(activeTheme, "previous.txt"), "previous");
+
+    const realMv = spawnSync("sh", ["-c", "command -v mv"], {
+      encoding: "utf8",
+    }).stdout.trim();
+    const stubs: Record<string, string> = {
+      chown: "#!/bin/sh\nexit 0\n",
+      docker: "#!/bin/sh\nexit 0\n",
+      npx: "#!/bin/sh\nexit 0\n",
+      sudo: '#!/bin/sh\nexec "$@"\n',
+      mv: `#!/bin/sh
+case "$2" in
+  */folio-editorial)
+    case "$1" in
+      */.folio-editorial.stage.*) exit 1 ;;
+    esac
+    ;;
+esac
+exec "${realMv}" "$@"
+`,
+    };
+
+    for (const [name, content] of Object.entries(stubs)) {
+      const file = path.join(bin, name);
+
+      writeFileSync(file, content);
+      chmodSync(file, 0o755);
+    }
+
+    const result = spawnSync(
+      "bash",
+      [path.join(ROOT, "scripts/install-ghost-theme.sh")],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          GHOST_THEMES_DIR: themes,
+          PATH: `${bin}:${process.env.PATH ?? ""}`,
+        },
+      },
+    );
+
+    try {
+      expect(result.status).toBe(1);
+      expect(readFileSync(path.join(activeTheme, "previous.txt"), "utf8")).toBe(
+        "previous",
+      );
+      expect(
+        readdirSync(themes).some((name) =>
+          name.startsWith(".folio-editorial."),
+        ),
+      ).toBe(false);
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
   });
 });

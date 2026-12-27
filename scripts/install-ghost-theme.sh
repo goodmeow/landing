@@ -27,6 +27,13 @@ BACKUP="$THEMES_ROOT/.$THEME_NAME.backup.$$"
 
 cleanup() {
   run_root rm -rf "$STAGE"
+  if [[ -e "$BACKUP" ]]; then
+    if [[ -e "$THEMES_ROOT/$THEME_NAME" ]]; then
+      run_root rm -rf "$BACKUP"
+    else
+      run_root mv "$BACKUP" "$THEMES_ROOT/$THEME_NAME"
+    fi
+  fi
 }
 trap cleanup EXIT
 

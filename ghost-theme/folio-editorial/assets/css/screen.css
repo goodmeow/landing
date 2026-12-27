@@ -152,7 +152,7 @@ code {
   color: inherit !important;
 }
 
-/* Fixed 40px masthead band */
+/* Fixed masthead band (40px; 44px on coarse pointers) */
 
 .fe-band {
   position: fixed;
@@ -1382,8 +1382,8 @@ code {
   padding: var(--s-5);
   border: 1px solid var(--rule);
   border-radius: 0;
-  background: var(--paper-raised);
-  color: var(--ink);
+  background: var(--paper-raised) !important;
+  color: var(--ink) !important;
   font-family: var(--font-sans);
   box-shadow: none;
 }
@@ -1410,9 +1410,9 @@ code {
 .fe-prose .kg-card.kg-header-card h2.kg-header-card-header,
 .fe-prose .kg-card.kg-header-card h2.kg-header-card-heading {
   margin: 0;
-  color: var(--ink);
+  color: var(--ink) !important;
   font-family: var(--font-sans);
-  font-size: var(--t-h2);
+  font-size: var(--t-h2) !important;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -1421,11 +1421,11 @@ code {
 
 .fe-prose .kg-card.kg-header-card h3.kg-header-card-subheader,
 .fe-prose .kg-card.kg-header-card .kg-header-card-subheading {
-  max-width: none;
+  max-width: none !important;
   margin: var(--s-2) 0 0;
-  color: var(--ink-2);
+  color: var(--ink-2) !important;
   font-family: var(--font-sans);
-  font-size: var(--t-lede);
+  font-size: var(--t-lede) !important;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -1447,8 +1447,8 @@ code {
   padding: 0 var(--s-3);
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ink) !important;
+  color: var(--paper) !important;
   fill: currentColor;
   font-family: var(--font-sans);
   font-size: var(--t-label);
@@ -1462,8 +1462,8 @@ code {
 .fe-prose .kg-card.kg-header-card a.kg-header-card-button:hover,
 .fe-prose .kg-card.kg-header-card a.kg-header-card-button:focus-visible {
   border-color: var(--ink-2);
-  background: var(--ink-2);
-  color: var(--paper);
+  background: var(--ink-2) !important;
+  color: var(--paper) !important;
   opacity: 1;
 }
 
@@ -1673,8 +1673,8 @@ code {
 .fe-prose .kg-card.kg-signup-card {
   border: 1px solid var(--rule);
   border-radius: 0;
-  background: var(--paper-raised);
-  color: var(--ink);
+  background: var(--paper-raised) !important;
+  color: var(--ink) !important;
   font-family: var(--font-sans);
   box-shadow: none;
 }
@@ -1695,9 +1695,9 @@ code {
 
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-heading {
   margin: 0;
-  color: var(--ink);
+  color: var(--ink) !important;
   font-family: var(--font-sans);
-  font-size: var(--t-h2);
+  font-size: var(--t-h2) !important;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -1705,11 +1705,11 @@ code {
 }
 
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-subheading {
-  max-width: none;
+  max-width: none !important;
   margin: var(--s-2) 0 0;
-  color: var(--ink-2);
+  color: var(--ink-2) !important;
   font-family: var(--font-sans);
-  font-size: var(--t-lede);
+  font-size: var(--t-lede) !important;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -1752,8 +1752,8 @@ code {
   padding: 0 var(--s-3);
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ink) !important;
+  color: var(--paper) !important;
   font-family: var(--font-sans);
   font-size: var(--t-label);
   font-weight: 500;
@@ -1762,35 +1762,39 @@ code {
   opacity: 1;
 }
 
+.fe-prose .kg-card.kg-signup-card .kg-signup-card-success {
+  color: var(--ink) !important;
+}
+
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-error,
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-disclaimer {
-  color: var(--ink-2);
+  color: var(--ink-2) !important;
   font-size: var(--t-micro);
 }
 
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-error {
-  color: var(--vermilion-ink);
+  color: var(--vermilion-ink) !important;
 }
 
 .fe-prose .kg-card.kg-signup-card .kg-signup-card-button:hover {
   border-color: var(--ink-2);
-  background: var(--ink-2);
-  color: var(--paper);
+  background: var(--ink-2) !important;
+  color: var(--paper) !important;
   opacity: 1;
 }
 
 .fe-prose .kg-card.kg-cta-card {
   border: 1px solid var(--rule);
   border-radius: 0;
-  background: var(--paper-raised);
-  color: var(--ink);
+  background: var(--paper-raised) !important;
+  color: var(--ink) !important;
   font-family: var(--font-sans);
   box-shadow: none;
 }
 
 .fe-prose .kg-card.kg-cta-card .kg-cta-sponsor-label-wrapper,
 .fe-prose .kg-card.kg-cta-card .kg-cta-content {
-  border-color: var(--rule);
+  border-color: var(--rule) !important;
 }
 
 .fe-prose .kg-card.kg-cta-card .kg-cta-sponsor-label {
@@ -1825,8 +1829,8 @@ code {
   padding: 0 var(--s-3);
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ink) !important;
+  color: var(--paper) !important;
   font-family: var(--font-sans);
   font-size: var(--t-label);
   font-weight: 500;
@@ -1839,8 +1843,8 @@ code {
 .fe-prose .kg-card.kg-cta-card a.kg-cta-button:hover,
 .fe-prose .kg-card.kg-cta-card a.kg-cta-button:focus-visible {
   border-color: var(--ink-2);
-  background: var(--ink-2);
-  color: var(--paper);
+  background: var(--ink-2) !important;
+  color: var(--paper) !important;
   opacity: 1;
 }
 
