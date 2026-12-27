@@ -25,7 +25,7 @@ import {
 } from "@/components/contact-icons";
 import { EditorialLink } from "@/components/editorial-link";
 import { EditorialShell } from "@/components/editorial-shell";
-import { VisitorChart, VisitorPulse } from "@/components/visitor-pulse";
+import { VisitorPulse } from "@/components/visitor-pulse";
 import { parseGhostPosts } from "@/lib/ghost";
 import { applyPageMeta } from "@/lib/seo";
 
@@ -668,16 +668,15 @@ export default function IndexPage(): ReactNode {
           <p className="gm-kicker">04 / VISITOR PULSE</p>
           <h2>Who is reading</h2>
           <p className="gm-lede">
-            A quick 24-hour read of server-side access logs on goodmeow.my.id —
-            human readers versus bots and scanner noise, rendered with Folio UI
-            components.
+            A daily read of server-side access logs on goodmeow.my.id — human
+            readers versus bots and scanner noise, rendered with Folio UI
+            components and refreshed hourly.
           </p>
           <Rule variant="light" />
-          <VisitorPulse />
         </Page>
 
         <Page side="right">
-          <VisitorChart />
+          <VisitorPulse />
         </Page>
       </Spread>
 

@@ -75,3 +75,6 @@ dogfood-output/
 
 # Local Superpowers planning scratch
 docs/superpowers/
+
+# Generated visitor analytics history (refreshed hourly on the host)
+metrics/

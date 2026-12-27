@@ -39,6 +39,22 @@ docker network create web
 ```
 The Makefile uses separate Compose project names for landing and blog so each stack can be recreated without orphan-container warnings.
 
+## Visitor Pulse
+
+The homepage Visitor Pulse spread pulls `/visitor-metrics.json` at runtime
+(daily human vs bot/scanner request counts from the landing nginx access logs)
+and falls back to the bundled snapshot when the file is unavailable. Refresh
+the daily history from the host:
+
+```bash
+node scripts/visitor-metrics.mjs
+```
+
+A host cron job runs it hourly; the history lives in the git-ignored
+`metrics/visitor-metrics.json`, which `deploy/docker-compose.yml` mounts into
+nginx at `/visitor-metrics.json`. Bot classification is a server-side heuristic
+from user-agent and suspicious paths (`.git`, `.svn`, robots).
+
 ## Deployment Notes
 - `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); host via nginx, Vercel, or any static host.
 - Deploy from a machine that has Node: `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh`. It refuses a dirty tree, runs tests, strict zero-warning lint, and build, rsyncs `dist/`, `deploy/docker-compose.yml`, and `deploy/nginx/`, and recreates the container.

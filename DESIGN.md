@@ -99,13 +99,14 @@ Loaded via Google Fonts in `index.html`:
 - **Shared Shell (`EditorialShell`)**: Wraps every route with a skip-to-content link (`#main-content`), fixed 40px `MastheadBand` (`logo={<span>goodmeow.my.id</span>}`, route `folio`, route `title`, `Themes` action), optional slim `1px`-bordered subpage navigation bar (`.gm-subbar`), `<main id="main-content">`, colophon `SiteFooter`, `ThemePanel` drawer, and `GridOverlay` (toggled with `g` via `useEditorialShortcuts`).
 - **Two-Page Spreads**: Content is structured in Folio `<Spread spined>` containers split into left and right `<Page>` columns.
   - Spread 01 (`#top`) on `/` uses `.gm-spread--cover` (`min-height: calc(100svh - 40px)` on desktop `>=1024px`).
-  - Content spreads (`#blog`, `#about`, `#contact`, `/stream`, `/privacy`, `404`) use `.gm-spread--compact` (`min-height: 0; padding: var(--s-7) 0`) to avoid empty vertical voids.
+  - Content spreads (`#blog`, `#projects`, `#visitors`, `#about`, `#contact`, `/stream`, `/privacy`, `404`) use `.gm-spread--compact` (`min-height: 0; padding: var(--s-7) 0`) to avoid empty vertical voids.
   - All anchored IDs carry `scroll-margin-top: 40px` to clear the fixed `MastheadBand`.
 - **Route Isolation**: `/stream` and `/privacy` remain unlisted on `/`. Subpages render `.gm-subbar` with `← goodmeow.my.id` (`/`), plus `Gateway` (`/stream`) and `Privacy` (`/privacy`) with `aria-current="page"` on `subpageNav="gateway"`. The `404` route uses `subpageNav="not-found"` (home link only).
 
 ## Components
 
-- **Folio Primitives**: `ThemeProvider`, `ThemePanel`, `MastheadBand`, `Spread`, `Page`, `BodyColumns`, `Rule`, `Badge`, `DataTable`, `GridOverlay`, `useEditorialShortcuts`.
+- **Folio Primitives**: `ThemeProvider`, `ThemePanel`, `MastheadBand`, `Spread`, `Page`, `BodyColumns`, `Rule`, `Badge`, `DataTable`, `KpiStrip`, `ChartFigure`, `GroupedBarChart`, `GridOverlay`, `useEditorialShortcuts`.
+- **Visitor Pulse (`src/components/visitor-pulse.tsx`)**: fetches `/visitor-metrics.json` daily human vs bot/scanner counts (hourly host refresh, bundled fallback), shows KPI strip + grouped bar chart with data table.
 - **`EditorialShell` (`src/components/editorial-shell.tsx`)**: Shared page frame, theme panel state, keyboard shortcuts (`1`–`6`, `j`/`k`, `g`, `Escape`), and conditional `.gm-subbar`.
 - **`EditorialLink` (`src/components/editorial-link.tsx`)**: Ref-forwarding anchor (`<a href>`) and router link (`<Link to>`) styled with Folio's `.folio-btn` classes (`solid`, `outline`, `ghost`; `sm`, `md`, `lg`; `fullWidth`), automatically setting `target="_blank"` and `rel="noopener noreferrer"` when `external` is set.
 - **`SiteFooter` (`src/components/site-footer.tsx`)**: Colophon bar with `1px solid var(--ink)` top border, `CC BY-SA 4.0` content license badge, Vite build/commit tag (`useBuildInfo`), dev-only `ViewportSizeIndicator`, and live `CurrentTime`.

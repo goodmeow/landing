@@ -47,11 +47,11 @@ describe("IndexPage", () => {
     expect(html).toContain("Who is reading");
     expect(html).toContain("Human requests");
     expect(html).toContain("Bot / scanner");
-    expect(html).toContain("522");
-    expect(html).toContain("206");
-    expect(html).toContain("316");
+    expect(html).toContain("526");
+    expect(html).toContain("209");
+    expect(html).toContain("317");
     expect(html).toContain("folio-kpi-strip");
-    expect(html).toContain("Visitor requests by 3-hour window");
+    expect(html).toContain("Daily visitor requests");
     expect(html).not.toContain("Top request paths");
   });
 

@@ -23,6 +23,11 @@
   2. Pack into `vendor/`: `npm pack /mnt/data/folio/packages/ui --pack-destination vendor`
   3. Run `npm install` to refresh `package-lock.json` and verify `npm test && npm run build`.
 
+## Visitor Metrics Pipeline
+- `scripts/visitor-metrics.mjs` aggregates `docker logs landing_www` into daily human/bot counts and writes `metrics/visitor-metrics.json` (git-ignored; monotonic max merge preserves history across container recreates).
+- Host cron runs the script hourly (minute 7); nginx serves the file at `/visitor-metrics.json` via the `../metrics` volume mount in `deploy/docker-compose.yml`; `src/components/visitor-pulse.tsx` fetches it with a bundled fallback snapshot.
+- Test the script with `node scripts/visitor-metrics.mjs --input <log-file>` when you do not want to call Docker logs.
+
 ## Universal Conventions
 - TypeScript + React functional components, 2-space indent, imports ordered types → builtins → externals → `@/` aliases → relatives.
 - CSS layers load in `src/main.tsx` as `@goodmeow-prj/folio-ui-prj/styles.css` → `@goodmeow-prj/folio-ui-prj/base.css` → `@/styles/globals.css`.
