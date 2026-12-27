@@ -20,13 +20,39 @@ run_root() {
   if [[ "$(id -u)" -eq 0 ]]; then "$@"; else sudo "$@"; fi
 }
 
-run_root rm -rf "$THEMES_ROOT/$THEME_NAME"
-run_root cp -a "$THEME_SOURCE" "$THEMES_ROOT/$THEME_NAME"
-run_root chown -R 1001:1001 "$THEMES_ROOT/$THEME_NAME"
+# Match the owner Ghost uses for the rest of the content tree (usually 1000:1001).
+THEME_OWNER="${GHOST_THEME_OWNER:-$(stat -c '%u:%g' "$THEMES_ROOT" 2>/dev/null || echo 1000:1001)}"
+STAGE="$THEMES_ROOT/.$THEME_NAME.stage.$$"
+BACKUP="$THEMES_ROOT/.$THEME_NAME.backup.$$"
+
+cleanup() {
+  run_root rm -rf "$STAGE"
+}
+trap cleanup EXIT
+
+run_root rm -rf "$STAGE" "$BACKUP"
+run_root cp -a "$THEME_SOURCE" "$STAGE"
+run_root chown -R "$THEME_OWNER" "$STAGE"
+
+if [[ -e "$THEMES_ROOT/$THEME_NAME" ]]; then
+  run_root mv "$THEMES_ROOT/$THEME_NAME" "$BACKUP"
+fi
+
+if ! run_root mv "$STAGE" "$THEMES_ROOT/$THEME_NAME"; then
+  if [[ -e "$BACKUP" ]]; then
+    run_root mv "$BACKUP" "$THEMES_ROOT/$THEME_NAME"
+  fi
+  exit 1
+fi
+
+run_root rm -rf "$BACKUP"
 
 if $ACTIVATE; then
   docker exec -i blog_mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" ghost' >/dev/null <<'SQL'
+SET @activating = (SELECT COALESCE(MAX(value), '') <> 'folio-editorial' FROM settings WHERE `key` = 'active_theme');
 UPDATE settings SET value = 'folio-editorial' WHERE `key` = 'active_theme';
+UPDATE settings SET value = '' WHERE @activating AND `key` IN ('heading_font', 'body_font');
+UPDATE settings SET value = NULL WHERE @activating AND `key` = 'meta_title';
 SQL
 fi
 

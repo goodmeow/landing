@@ -5,12 +5,17 @@
         <div class="fe-container">
             <div class="fe-grid fe-grid--spined">
                 <div class="fe-page fe-page--left">
-                    <p class="fe-kicker">Error / Not found</p>
+                    <p class="fe-kicker">{{#match statusCode 404}}Error / Not found{{else}}Error / Server{{/match}}</p>
                     <h1 class="fe-error-numeral fe-num">{{statusCode}}</h1>
                 </div>
                 <div class="fe-page fe-page--right">
-                    <h2 class="fe-h2">This page slipped through the firewall.</h2>
-                    <p class="fe-lede">The page you were looking for does not exist or has been moved.</p>
+                    {{#match statusCode 404}}
+                        <h2 class="fe-h2">This page slipped through the firewall.</h2>
+                        <p class="fe-lede">The page you were looking for does not exist or has been moved.</p>
+                    {{else}}
+                        <h2 class="fe-h2">Something went wrong on our side.</h2>
+                        <p class="fe-lede">The request could not be completed. Please try again shortly.</p>
+                    {{/match}}
                     <hr class="fe-rule fe-rule--light">
                     <div class="fe-actions">
                         <a class="fe-btn fe-btn--solid" href="/">Back to journal</a>

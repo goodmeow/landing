@@ -87,10 +87,17 @@
                         <p class="fe-empty">No posts yet.</p>
                     {{/foreach}}
                 {{else}}
-                    {{#foreach posts from="2"}}
-                        {{> "post-row"}}
+                    {{#foreach posts}}
+                        {{#unless @first}}
+                            {{> "post-row"}}
+                        {{/unless}}
+                        {{#if @first}}
+                            {{#if @last}}
+                                <p class="fe-empty">More notes are on the way.</p>
+                            {{/if}}
+                        {{/if}}
                     {{else}}
-                        <p class="fe-empty">More notes are on the way.</p>
+                        <p class="fe-empty">No posts yet.</p>
                     {{/foreach}}
                 {{/is}}
             </div>

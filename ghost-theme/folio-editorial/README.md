@@ -50,10 +50,12 @@ default), sets Ghost's `active_theme` to `folio-editorial`, restarts
 `blog_ghost`, and waits for it to answer. `GHOST_THEMES_DIR` overrides the
 destination directory.
 
-Activation also cleared Ghost's legacy `heading_font`/`body_font` settings
-(the old journal theme's Libre Baskerville/Fira Mono) and the stale
-`meta_title` so the home `<title>` uses the current site title. Ghost Admin
-can set them again later if needed, but the theme intentionally stays on Geist.
+On first activation (`--activate` when the active theme is not already
+`folio-editorial`), the script also clears Ghost's legacy `heading_font` /
+`body_font` settings (the old journal theme's Libre Baskerville / Fira Mono) and
+the stale `meta_title` so the home `<title>` uses the current site title. Later
+deploys leave `meta_title` alone, so a custom SEO title set in Ghost Admin is
+preserved. Rollback to `journal` does not restore the cleared settings.
 
 Manual install without activation:
 

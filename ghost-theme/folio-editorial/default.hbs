@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{#if statusCode}}Page not found — {{@site.title}}{{else}}{{meta_title}}{{/if}}</title>
+    <title>{{#match statusCode 404}}Page not found — {{@site.title}}{{else}}{{#if statusCode}}Error {{statusCode}} — {{@site.title}}{{else}}{{meta_title}}{{/if}}{{/match}}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
