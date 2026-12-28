@@ -74,7 +74,7 @@ export default {
       return finish(assetResponse, url, {
         "Cache-Control": isAsset
           ? "public, max-age=604800, immutable"
-          : "no-cache",
+          : "no-store",
       });
     }
 
@@ -93,7 +93,7 @@ export default {
         headers: shell.headers,
       }),
       url,
-      { "Cache-Control": "no-cache" },
+      { "Cache-Control": "no-store" },
     );
   },
 };

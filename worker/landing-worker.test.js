@@ -50,7 +50,7 @@ describe("landing Cloudflare Worker", () => {
 
     expect(home.status).toBe(200);
     expect(home.headers.get("content-type")).toContain("text/html");
-    expect(home.headers.get("cache-control")).toBe("no-cache");
+    expect(home.headers.get("cache-control")).toBe("no-store");
     expect(home.headers.get("content-security-policy")).toContain(
       "connect-src 'self' https://blog.goodmeow.my.id",
     );
