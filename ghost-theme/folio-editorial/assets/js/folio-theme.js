@@ -3,7 +3,7 @@
 
   var root = document.documentElement;
   var storageKey = "folio-theme";
-  var validThemes = [
+  var validThemes = new Set([
     "lavender-press",
     "newsprint",
     "night-edition",
@@ -11,10 +11,10 @@
     "swiss-poster",
     "forest-ochre",
     "riso-pastel",
-  ];
+  ]);
 
   function applyTheme(theme) {
-    if (!validThemes.includes(theme)) return;
+    if (!validThemes.has(theme)) return;
     root.classList.add("theme-fading");
     root.dataset.theme = theme;
     try {

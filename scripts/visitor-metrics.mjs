@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const outputPath = resolve(root, 'metrics/visitor-metrics.json')
+const dockerBin = '/usr/bin/docker'
 
 const BOT_UA =
   /bot|crawl|spider|slurp|headless|python|curl|wget|go-http|okhttp|libwww|scan|fetcher|preview|facebookexternalhit|bytespider|claudebot/i
@@ -44,7 +45,7 @@ function readInputs(argv) {
   }
   if (inputs.length > 0) return inputs
   return [
-    execFileSync('docker', ['logs', '--since', '30d', 'landing_www'], {
+    execFileSync(dockerBin, ['logs', '--since', '30d', 'landing_www'], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'ignore'],
