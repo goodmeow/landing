@@ -34,8 +34,13 @@ export function EditorialShell({
   const [themeOpen, setThemeOpen] = useState(false);
   const [gridVisible, setGridVisible] = useState(false);
   const location = useLocation();
-  const normalizedPath =
-    location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const pathname = location.pathname;
+  let pathEnd = pathname.length;
+
+  while (pathEnd > 0 && pathname[pathEnd - 1] === "/") {
+    pathEnd -= 1;
+  }
+  const normalizedPath = pathname.slice(0, pathEnd).toLowerCase() || "/";
 
   const handleOpenThemes = useCallback(() => {
     setThemeOpen(true);

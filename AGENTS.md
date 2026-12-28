@@ -10,7 +10,7 @@
 - `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
 - `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `ghost-theme`, `use-build-info`, `editorial-shell`, `index`, `routes`).
-- `npm run lint` – ESLint with autofix; also run `npx eslint src vite.config.ts --max-warnings=0` before commits.
+- `npm run lint` – ESLint with autofix; also run `./node_modules/.bin/eslint src vite.config.ts --max-warnings=0` before commits.
 - `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
 - `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` (or `make landing-deploy` with those variables set) – build, test, and deploy the landing Worker (`www.goodmeow.my.id`) via Wrangler.
@@ -35,7 +35,7 @@
 
 ## Visitor Metrics Pipeline
 - The `landing` Cloudflare Worker (`worker/landing-worker.js`) counts human vs bot requests into D1 table `daily_requests` (`date`, `human`, `bot`; UTC date, no raw IPs/cookies) using `ctx.waitUntil`, classifies with the same user-agent/path heuristic as the old script, and serves the last 90 days from `/visitor-metrics.json`. A daily cron trigger (`17 0 * * *`) prunes rows older than 90 days. If D1 fails or is empty, the endpoint falls back to the deployed `dist/visitor-metrics.json` snapshot.
-- Schema/seed lives in `worker/migrations/0001_daily_requests.sql`; apply with `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx --yes wrangler@4.177.0 d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`.
+- Schema/seed lives in `worker/migrations/0001_daily_requests.sql`; apply with `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./node_modules/.bin/wrangler d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`.
 - `scripts/visitor-metrics.mjs` remains the legacy hourly host aggregation from `docker logs landing_www` into `metrics/visitor-metrics.json` (git-ignored; monotonic max merge). `scripts/deploy.sh` copies that snapshot into `dist/` as the D1 fallback. Test it with `node scripts/visitor-metrics.mjs --input <log-file>` when you do not want to call Docker logs.
 
 ## Universal Conventions
@@ -70,6 +70,6 @@
 - `rg -n "docker-compose" deploy` – scan compose manifests.
 
 ## Definition of Done
-- `npm test`, `npm run lint`, `npx eslint src --max-warnings=0`, and `npm run build` succeed locally with zero warnings.
+- `npm test`, `npm run lint`, `./node_modules/.bin/eslint src --max-warnings=0`, and `npm run build` succeed locally with zero warnings.
 - Manual QA covers the 7-theme `ThemePanel` switcher, Ghost “Latest Writing” fetch/fallback, keyboard shortcuts (`1`–`6`, `j`/`k`, `g`, `Escape`), subpage navigation, and footer build tag.
 - Update relevant `AGENTS.md` and `DESIGN.md` entries when adding patterns or commands.

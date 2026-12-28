@@ -14,7 +14,7 @@ npm ci                                      # install dependencies offline via v
 npm run dev                                 # start Vite on http://localhost:5173
 npm test                                    # run Vitest suites
 npm run lint                                # lint + autofix
-npx eslint src vite.config.ts --max-warnings=0
+./node_modules/.bin/eslint src vite.config.ts --max-warnings=0
 npm run build                               # type-check, stamp dist/{index,stream,privacy}.html, and emit dist/
 npm run preview                             # serve the production bundle locally
 ```
@@ -50,7 +50,7 @@ days. Apply the schema once per database:
 
 ```bash
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... \
-  npx --yes wrangler@4.177.0 d1 execute DB --remote \
+  ./node_modules/.bin/wrangler d1 execute DB --remote \
   --file worker/migrations/0001_daily_requests.sql
 ```
 

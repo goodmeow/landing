@@ -14,7 +14,7 @@ mkdir -p "$BACKUP_DIR"
 docker exec blog_mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --databases "${MYSQL_DATABASE:-ghost}"' \
   | gzip > "$sql_backup"
 
-if [ "$(wc -c < "$sql_backup")" -le 1000 ]; then
+if [[ "$(wc -c < "$sql_backup")" -le 1000 ]]; then
   echo "$(date -Is) backup failed: $sql_backup is unexpectedly small" >&2
   exit 1
 fi

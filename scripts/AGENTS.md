@@ -12,7 +12,7 @@
 
 ## Patterns & Conventions
 - ✅ DO keep shell scripts strict (`set -eu` / `set -euo pipefail`) and executable (`chmod +x`).
-- ✅ DO keep `scripts/deploy.sh` non-mutating during lint checks (`npx eslint src vite.config.ts --max-warnings=0`, not `eslint --fix`).
+- ✅ DO keep `scripts/deploy.sh` non-mutating during lint checks (`./node_modules/.bin/eslint src vite.config.ts --max-warnings=0`, not `eslint --fix`).
 - ❌ DON'T add source-mutating build stamp scripts; metadata belongs in the Vite build transform.
 - ✅ Respect repo boundaries—scripts should not write outside the repository root unless targeting an explicit ops path (e.g., `/home/ubuntu/backups` in `backup-blog.sh`).
 
