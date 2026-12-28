@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS daily_requests (
+  date TEXT PRIMARY KEY,
+  human INTEGER NOT NULL DEFAULT 0,
+  bot INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO daily_requests (date, human, bot) VALUES
+  ('2026-12-26', 180, 303),
+  ('2026-12-27', 29, 14);

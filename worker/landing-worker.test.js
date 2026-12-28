@@ -2,8 +2,41 @@ import { describe, expect, it } from "vitest";
 
 import worker from "./landing-worker.js";
 
-function makeEnv() {
+function makeDb({ rows = [], fail = false } = {}) {
+  const calls = [];
+
   return {
+    calls,
+    prepare(sql) {
+      const statement = {
+        args: [],
+        bind(...args) {
+          this.args = args;
+
+          return this;
+        },
+        async run() {
+          calls.push({ sql, args: this.args });
+          if (fail) throw new Error("D1 unavailable");
+
+          return { success: true };
+        },
+        async all() {
+          calls.push({ sql, args: this.args });
+          if (fail) throw new Error("D1 unavailable");
+
+          return { results: rows };
+        },
+      };
+
+      return statement;
+    },
+  };
+}
+
+function makeEnv(options = {}) {
+  return {
+    DB: makeDb(options),
     ASSETS: {
       async fetch(request) {
         const path = new URL(request.url).pathname;
@@ -37,16 +70,29 @@ function makeEnv() {
   };
 }
 
-function call(path, host = "www.goodmeow.my.id") {
-  return worker.fetch(
-    new Request(`https://${host}${path}`),
-    makeEnv(),
-  );
+function call(path, { host = "www.goodmeow.my.id", init, env } = {}) {
+  const pending = [];
+  const context = {
+    waitUntil(promise) {
+      pending.push(promise);
+    },
+  };
+  const testEnv = env ?? makeEnv();
+
+  return {
+    env: testEnv,
+    pending,
+    response: worker.fetch(
+      new Request(`https://${host}${path}`, init),
+      testEnv,
+      context,
+    ),
+  };
 }
 
 describe("landing Cloudflare Worker", () => {
   it("serves HTML shells, assets, and security headers", async () => {
-    const home = await call("/");
+    const home = await call("/").response;
 
     expect(home.status).toBe(200);
     expect(home.headers.get("content-type")).toContain("text/html");
@@ -58,13 +104,13 @@ describe("landing Cloudflare Worker", () => {
       "max-age=31536000",
     );
 
-    const stream = await call("/stream");
-    const privacy = await call("/privacy");
+    const stream = await call("/stream").response;
+    const privacy = await call("/privacy").response;
 
     expect(await stream.text()).toContain("/stream.html");
     expect(await privacy.text()).toContain("/privacy.html");
 
-    const asset = await call("/assets/app.js");
+    const asset = await call("/assets/app.js").response;
 
     expect(asset.status).toBe(200);
     expect(asset.headers.get("cache-control")).toBe(
@@ -73,11 +119,11 @@ describe("landing Cloudflare Worker", () => {
   });
 
   it("redirects canonical paths and apex to www", async () => {
-    const index = await call("/index.html?x=1");
-    const trailingStream = await call("/stream/");
-    const htmlStream = await call("/stream.html");
-    const trailingPrivacy = await call("/privacy/");
-    const apex = await call("/post?q=1", "goodmeow.my.id");
+    const index = await call("/index.html?x=1").response;
+    const trailingStream = await call("/stream/").response;
+    const htmlStream = await call("/stream.html").response;
+    const trailingPrivacy = await call("/privacy/").response;
+    const apex = await call("/post?q=1", { host: "goodmeow.my.id" }).response;
 
     expect(index.status).toBe(301);
     expect(index.headers.get("location")).toBe(
@@ -99,15 +145,79 @@ describe("landing Cloudflare Worker", () => {
   });
 
   it("returns the app shell with 404 for unknown paths and serves metrics", async () => {
-    const missing = await call("/no-such-page");
+    const missing = await call("/no-such-page").response;
 
     expect(missing.status).toBe(404);
     expect(await missing.text()).toContain("/index.html");
 
-    const metrics = await call("/visitor-metrics.json");
+    const metricsCall = call("/visitor-metrics.json", {
+      env: makeEnv({
+        rows: [{ date: "2026-12-27", human: 5, bot: 2 }],
+      }),
+    });
+    const metrics = await metricsCall.response;
 
     expect(metrics.status).toBe(200);
     expect(metrics.headers.get("cache-control")).toBe("no-store");
     expect(metrics.headers.get("content-type")).toContain("application/json");
+    expect(await metrics.json()).toMatchObject({
+      source: "www.goodmeow.my.id Cloudflare Worker requests",
+      days: [{ date: "2026-12-27", human: 5, bot: 2 }],
+    });
+    await Promise.all(metricsCall.pending);
+    expect(metricsCall.env.DB.calls).toHaveLength(1);
+  });
+
+  it("records human and bot requests without storing IP addresses", async () => {
+    const human = call("/", {
+      init: { headers: { "user-agent": "Mozilla/5.0 Firefox/130" } },
+    });
+
+    await human.response;
+    await Promise.all(human.pending);
+
+    expect(human.env.DB.calls[0].args.slice(1)).toEqual([1, 0]);
+
+    const bot = call("/wp-login.php", {
+      init: { headers: { "user-agent": "Mozilla/5.0" } },
+    });
+
+    await bot.response;
+    await Promise.all(bot.pending);
+
+    expect(bot.env.DB.calls[0].args.slice(1)).toEqual([0, 1]);
+
+    const crawler = call("/", {
+      init: { headers: { "user-agent": "Googlebot/2.1" } },
+    });
+
+    await crawler.response;
+    await Promise.all(crawler.pending);
+
+    expect(crawler.env.DB.calls[0].args.slice(1)).toEqual([0, 1]);
+  });
+
+  it("falls back to the static snapshot when D1 fails", async () => {
+    const result = await call("/visitor-metrics.json", {
+      env: makeEnv({ fail: true }),
+    }).response;
+
+    expect(result.status).toBe(200);
+    expect(await result.text()).toContain('"days":[]');
+  });
+
+  it("prunes old daily counters on the daily cron", async () => {
+    const env = makeEnv();
+    const pending = [];
+
+    await worker.scheduled({}, env, {
+      waitUntil(promise) {
+        pending.push(promise);
+      },
+    });
+    await Promise.all(pending);
+
+    expect(env.DB.calls).toHaveLength(1);
+    expect(env.DB.calls[0].sql).toContain("DELETE FROM daily_requests");
   });
 });

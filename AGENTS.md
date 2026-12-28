@@ -34,9 +34,9 @@
 - Edit the source in `ghost-theme/folio-editorial/`, run `make blog-theme-check` (GScan) and `make blog-theme-deploy` (sync + activate + restart). See the theme README for rollback.
 
 ## Visitor Metrics Pipeline
-- `scripts/visitor-metrics.mjs` aggregates legacy `docker logs landing_www` into daily human/bot counts and writes `metrics/visitor-metrics.json` (git-ignored; monotonic max merge preserves history across container recreates).
-- Host cron runs the script hourly (minute 7). Public traffic is now served by the `landing` Cloudflare Worker (`worker/landing-worker.js`), so the nginx log source is stale; `scripts/deploy.sh` copies the current metrics snapshot into `dist/visitor-metrics.json` and the Worker serves it at `/visitor-metrics.json` until Worker-side analytics (KV/D1 or Cloudflare Web Analytics) replaces it. `src/components/visitor-pulse.tsx` falls back to a bundled snapshot when the file is unavailable.
-- Test the script with `node scripts/visitor-metrics.mjs --input <log-file>` when you do not want to call Docker logs.
+- The `landing` Cloudflare Worker (`worker/landing-worker.js`) counts human vs bot requests into D1 table `daily_requests` (`date`, `human`, `bot`; UTC date, no raw IPs/cookies) using `ctx.waitUntil`, classifies with the same user-agent/path heuristic as the old script, and serves the last 90 days from `/visitor-metrics.json`. A daily cron trigger (`17 0 * * *`) prunes rows older than 90 days. If D1 fails or is empty, the endpoint falls back to the deployed `dist/visitor-metrics.json` snapshot.
+- Schema/seed lives in `worker/migrations/0001_daily_requests.sql`; apply with `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx --yes wrangler@4.177.0 d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`.
+- `scripts/visitor-metrics.mjs` remains the legacy hourly host aggregation from `docker logs landing_www` into `metrics/visitor-metrics.json` (git-ignored; monotonic max merge). `scripts/deploy.sh` copies that snapshot into `dist/` as the D1 fallback. Test it with `node scripts/visitor-metrics.mjs --input <log-file>` when you do not want to call Docker logs.
 
 ## Universal Conventions
 - TypeScript + React functional components, 2-space indent, imports ordered types → builtins → externals → `@/` aliases → relatives.

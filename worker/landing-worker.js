@@ -7,6 +7,13 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "SAMEORIGIN",
 };
 
+const BOT_UA =
+  /bot|crawl|spider|slurp|headless|python|curl|wget|go-http|okhttp|libwww|scan|fetcher|preview|facebookexternalhit|bytespider|claudebot/i;
+const SCANNER_PATH =
+  /\.(git|svn|hg|env|php|asp|aspx)|wp-|\.well-known|cgi-bin|actuator|vendor\/|config|backup/i;
+const METRICS_SOURCE = "www.goodmeow.my.id Cloudflare Worker requests";
+const RETENTION_DAYS = 90;
+
 function finish(response, url, extraHeaders = {}) {
   const headers = new Headers(response.headers);
 
@@ -28,8 +35,91 @@ function redirect(request, url) {
   return Response.redirect(new URL(url, request.url), 301);
 }
 
+function utcDate(offsetDays = 0) {
+  return new Date(Date.now() + offsetDays * 86400000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+function classify(request, pathname) {
+  const userAgent = request.headers.get("user-agent") ?? "";
+
+  return BOT_UA.test(userAgent) || SCANNER_PATH.test(pathname)
+    ? "bot"
+    : "human";
+}
+
+async function recordRequest(env, request, url) {
+  if (
+    !env.DB ||
+    url.pathname === "/visitor-metrics.json" ||
+    url.pathname.startsWith("/cdn-cgi/")
+  ) {
+    return;
+  }
+
+  const isBot = classify(request, url.pathname) === "bot";
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO daily_requests (date, human, bot)
+       VALUES (?1, ?2, ?3)
+       ON CONFLICT(date) DO UPDATE SET
+         human = human + excluded.human,
+         bot = bot + excluded.bot`,
+    )
+      .bind(utcDate(), isBot ? 0 : 1, isBot ? 1 : 0)
+      .run();
+  } catch {
+    // Counting must never break page delivery.
+  }
+}
+
+async function metricsResponse(env, request, url) {
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT date, human, bot FROM daily_requests ORDER BY date DESC LIMIT 90",
+    ).all();
+
+    if (Array.isArray(results) && results.length > 0) {
+      const days = results
+        .map((row) => ({
+          date: String(row.date),
+          human: Number(row.human) || 0,
+          bot: Number(row.bot) || 0,
+          humanIps: 0,
+          botIps: 0,
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const body = JSON.stringify({
+        generatedAt: new Date().toISOString(),
+        source: METRICS_SOURCE,
+        days,
+      });
+
+      return finish(
+        new Response(body, {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        }),
+        url,
+        { "Cache-Control": "no-store" },
+      );
+    }
+  } catch {
+    // Fall back to the deployed snapshot if D1 is unavailable.
+  }
+
+  const response = await env.ASSETS.fetch(request);
+
+  return finish(response, url, {
+    "Cache-Control": "no-store",
+    "Content-Type": "application/json; charset=utf-8",
+  });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.hostname === "goodmeow.my.id") {
@@ -37,6 +127,10 @@ export default {
         request,
         `https://www.goodmeow.my.id${url.pathname}${url.search}`,
       );
+    }
+
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(recordRequest(env, request, url));
     }
 
     if (url.pathname === "/index.html") {
@@ -50,12 +144,7 @@ export default {
     }
 
     if (url.pathname === "/visitor-metrics.json") {
-      const response = await env.ASSETS.fetch(request);
-
-      return finish(response, url, {
-        "Cache-Control": "no-store",
-        "Content-Type": "application/json; charset=utf-8",
-      });
+      return metricsResponse(env, request, url);
     }
 
     let assetPath = url.pathname;
@@ -94,6 +183,17 @@ export default {
       }),
       url,
       { "Cache-Control": "no-store" },
+    );
+  },
+
+  async scheduled(_event, env, ctx) {
+    if (!env.DB) return;
+
+    ctx.waitUntil(
+      env.DB.prepare("DELETE FROM daily_requests WHERE date < ?1")
+        .bind(utcDate(-RETENTION_DAYS))
+        .run()
+        .catch(() => {}),
     );
   },
 };

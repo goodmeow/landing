@@ -41,21 +41,29 @@ The Makefile uses separate Compose project names for landing and blog so each st
 
 ## Visitor Pulse
 
-The homepage Visitor Pulse spread pulls `/visitor-metrics.json` at runtime
-(daily human vs bot/scanner request counts) and falls back to the bundled
-snapshot when the file is unavailable. After the Worker cutover the hourly
-host cron below no longer sees public traffic, so `/visitor-metrics.json` is a
-snapshot copied at deploy time until Worker-side analytics replaces it. Refresh
-the daily history from legacy nginx logs on the host:
+The homepage Visitor Pulse spread pulls `/visitor-metrics.json` at runtime.
+The Worker records daily human vs bot/scanner request counts in the D1
+`daily_requests` table (UTC dates; no raw IP addresses, cookies, or client
+scripts), serves the last 90 days from D1, and falls back to the deployed
+snapshot if D1 is unavailable. A daily cron trigger prunes rows older than 90
+days. Apply the schema once per database:
+
+```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... \
+  npx --yes wrangler@4.177.0 d1 execute DB --remote \
+  --file worker/migrations/0001_daily_requests.sql
+```
+
+Bot classification is a server-side heuristic from user-agent and suspicious
+paths (`.git`, `.svn`, robots). The legacy host script/cron below still exists
+for nginx logs and as the snapshot fallback source:
 
 ```bash
 node scripts/visitor-metrics.mjs
 ```
 
-A host cron job runs it hourly; the history lives in the git-ignored
-`metrics/visitor-metrics.json`, which `deploy/docker-compose.yml` mounts into
-nginx at `/visitor-metrics.json`. Bot classification is a server-side heuristic
-from user-agent and suspicious paths (`.git`, `.svn`, robots).
+It writes the git-ignored `metrics/visitor-metrics.json`; `scripts/deploy.sh`
+copies that file into `dist/` as the fallback snapshot.
 
 ## Ghost Theme
 
@@ -80,7 +88,7 @@ for details.
 
 ## Deployment Notes
 - `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); it is deployed to the `landing` Cloudflare Worker with Static Assets at `www.goodmeow.my.id`.
-- `wrangler.jsonc` binds the `./dist` assets directory, and `worker/landing-worker.js` mirrors the old nginx routing: `/stream` and `/privacy` HTML shells, canonical `.html`/trailing-slash redirects, real 404 shell responses, security headers, and immutable `/assets/*` caching.
+- `wrangler.jsonc` binds the `./dist` assets directory and the `DB` D1 database, and `worker/landing-worker.js` mirrors the old nginx routing: `/stream` and `/privacy` HTML shells, canonical `.html`/trailing-slash redirects, real 404 shell responses, security headers, and immutable `/assets/*` caching.
 - Deploy from a machine that has Node and Cloudflare credentials: `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` (or `make landing-deploy` with those variables set). It refuses a dirty tree, runs tests, strict zero-warning lint, and build, copies the visitor metrics snapshot into `dist/` when present, and runs Wrangler deploy. The Cloudflare API token needs Workers Scripts edit access.
 - The legacy Docker/nginx manifests remain under `deploy/` for local preview (`make landing-local`) and rollback (`make landing-vps-deploy`); use `make blog-deploy` for Ghost + MySQL and `make blog-theme-deploy` to ship theme changes without recreating the blog database.
 - Vite stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` with `YYYY.MM.DD+<shortSHA>` during `npm run build` so the footer shows the current deploy without dirtying source files.

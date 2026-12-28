@@ -26,7 +26,7 @@ interface VisitorMetrics {
   days: readonly DailyMetric[];
 }
 
-const SOURCE = "www.goodmeow.my.id nginx access logs";
+const SOURCE = "www.goodmeow.my.id Cloudflare Worker requests";
 
 const FALLBACK_METRICS: VisitorMetrics = {
   source: SOURCE,
@@ -198,7 +198,7 @@ export function VisitorPulse(): ReactNode {
 
   const updatedLabel = metrics.generatedAt
     ? `updated ${metrics.generatedAt}`
-    : "refreshed hourly";
+    : "updated on request";
 
   return (
     <div className="gm-visitors">
@@ -218,10 +218,10 @@ export function VisitorPulse(): ReactNode {
         />
       </ChartFigure>
       <p className="gm-visitor-note">
-        Daily totals from server-side access logs ({updatedLabel}); the file is
-        refreshed hourly on this host. Bot/scanner traffic is a heuristic from
-        user-agent and suspicious paths (.git, .svn, robots); no cookies or
-        client scripts are used.
+        Daily totals from Cloudflare Worker requests ({updatedLabel}).
+        Bot/scanner traffic is a heuristic from user-agent and suspicious paths
+        (.git, .svn, robots); no cookies, client scripts, or raw IP addresses
+        are stored.
       </p>
     </div>
   );
