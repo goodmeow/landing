@@ -254,6 +254,8 @@ code {
   font-size: var(--t-lede);
   line-height: 1.5;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .gm-actions {
@@ -683,6 +685,7 @@ code {
 }
 
 @media (max-width: 639px) {
+  .gm-lede,
   .gm-prose p,
   .gm-legal p {
     text-align: left;

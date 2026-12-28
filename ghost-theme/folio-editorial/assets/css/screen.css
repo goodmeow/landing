@@ -391,6 +391,8 @@ code {
   font-size: var(--t-lede);
   line-height: 1.5;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
   overflow-wrap: anywhere;
 }
 
@@ -2426,6 +2428,7 @@ code {
     display: none;
   }
 
+  .fe-lede,
   .fe-prose > p,
   .fe-prose blockquote p {
     text-align: left;
