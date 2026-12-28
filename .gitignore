@@ -24,7 +24,9 @@ todo/
 .env.local
 .env.*.local
 .env.*
+.env.deploy.local
 *.env
+scripts/*.local.sh
 *.secret
 *.secrets
 *.key
