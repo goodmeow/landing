@@ -7,7 +7,7 @@
 ## Setup & Run
 - `bash -n scripts/deploy.sh scripts/backup-blog.sh scripts/install-ghost-theme.sh` – syntax-check shell scripts.
 - `./scripts/install-ghost-theme.sh [--activate]` (or `make blog-theme-install` / `blog-theme-deploy`) – GScan-validate, copy `ghost-theme/folio-editorial` into the Ghost themes directory, optionally activate it, and restart `blog_ghost`.
-- `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` – run clean-tree guard, `npm ci`, tests, zero-warning ESLint, build, copy visitor metrics into `dist/` when present, and deploy the `landing` Cloudflare Worker with Wrangler (`wrangler.jsonc` + `worker/landing-worker.js`).
+- `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` – run clean-tree guard, `npm ci --ignore-scripts`, tests, zero-warning ESLint, build, copy visitor metrics into `dist/` when present, and deploy the `landing` Cloudflare Worker with Wrangler (`wrangler.jsonc` + `worker/landing-worker.js`). GitHub pushes do not trigger a Cloudflare build; deploy manually after pushing.
 - `npm run build` – exercises the Vite build metadata injection.
 
 ## Patterns & Conventions

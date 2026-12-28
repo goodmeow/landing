@@ -14,6 +14,7 @@
 - `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
 - `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` (or `make landing-deploy` with those variables set) – build, test, and deploy the landing Worker (`www.goodmeow.my.id`) via Wrangler.
+- GitHub pushes do **not** auto-build/auto-deploy the Worker in Cloudflare; run the Wrangler deploy command manually after pushing, and run `make blog-theme-deploy` for Ghost theme changes.
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.
 - `make blog-theme-check` – validate `ghost-theme/folio-editorial` with GScan.
