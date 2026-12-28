@@ -258,6 +258,11 @@ code {
   text-justify: inter-word;
 }
 
+.folio-body-cols p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .gm-actions {
   display: flex;
   flex-wrap: wrap;
@@ -687,7 +692,8 @@ code {
 @media (max-width: 639px) {
   .gm-lede,
   .gm-prose p,
-  .gm-legal p {
+  .gm-legal p,
+  .folio-body-cols p {
     text-align: left;
   }
 }
