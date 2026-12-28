@@ -1,15 +1,14 @@
 /* Folio design tokens — source of truth */
 
 :root {
+  /* Masthead & overlay derived tokens */
   --band-hairline: color-mix(in srgb, var(--white) 45%, transparent);
   --band-rule: color-mix(in srgb, var(--white) 25%, transparent);
   --band-progress: color-mix(in srgb, var(--white) 60%, transparent);
   --grid-line: color-mix(in srgb, var(--violet) 15%, transparent);
   --scrim: color-mix(in srgb, var(--ink) 38%, transparent);
   color-scheme: light;
-}
 
-:root {
   /* Font families */
   --font-sans: "Geist", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -54,16 +53,8 @@
   --d-3: 600ms;
   --d-4: 900ms;
   --d-5: 1200ms;
-}
 
-:root[data-theme="night-edition"] {
-  --scrim: color-mix(in srgb, #000000 62%, transparent);
-  color-scheme: dark;
-}
-
-/* 1. Lavender Press (Default) — Violet masthead, lilac stock, vermilion signal */
-:root,
-:root[data-theme="lavender-press"] {
+  /* 1. Lavender Press (Default) — Violet masthead, lilac stock, vermilion signal */
   --paper: #E8E6EF; --paper-raised: #F4F3F8;
   --ink: #121116; --ink-2: #4A4752; --ink-3: #625F6B; --rule: #B8B4C4;
   --band: #6C50F6; --white: #FFFFFF;
@@ -92,6 +83,8 @@
 
 /* 3. Night Edition — Charcoal pages, amber masthead for after-hours reading */
 :root[data-theme="night-edition"] {
+  --scrim: color-mix(in srgb, #000000 62%, transparent);
+  color-scheme: dark;
   --paper: #121318; --paper-raised: #1C1E25;
   --ink: #ECEAF2; --ink-2: #B9B6C4; --ink-3: #9893A3; --rule: #3A3C47;
   --band: #F2B84B; --white: #121318;

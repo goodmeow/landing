@@ -1,7 +1,7 @@
 # src Agent Guide
 
 ## Package Identity
-- Main `goodmeow.my.id` React 18 + Vite 7 application powered by `@goodmeow-prj/folio-ui-prj` (`0.1.4`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz`) and pure token-based CSS.
+- Main `goodmeow.my.id` React 18 + Vite 7 application powered by `@goodmeow-prj/folio-ui-prj` (`0.1.5`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz`) and pure token-based CSS.
 - TypeScript everywhere (`.ts`/`.tsx`) with path alias imports via `@/` mapping to this folder.
 
 ## Setup & Run

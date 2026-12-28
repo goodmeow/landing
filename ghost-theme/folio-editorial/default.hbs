@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{{asset "css/screen.css"}}">
 
     <script>
-        (function(){var d=["lavender-press","newsprint","night-edition","gazette-mono","swiss-poster","forest-ochre","riso-pastel"];var k="folio-theme";var s=null;try{s=localStorage.getItem(k)}catch(e){}var t=d.indexOf(s)!==-1?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?"night-edition":"lavender-press");document.documentElement.dataset.theme=t})();
+        (function(){var d=["lavender-press","newsprint","night-edition","gazette-mono","swiss-poster","forest-ochre","riso-pastel"];var k="folio-theme";var s=null;try{s=localStorage.getItem(k)}catch(e){}var t=s;if(!d.includes(s)){t="lavender-press";if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t="night-edition"}document.documentElement.dataset.theme=t})();
     </script>
 
     {{ghost_head}}

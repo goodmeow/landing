@@ -9,7 +9,7 @@ hairlines, spined two-page spreads, and a ledger-style writing index.
 
 - `default.hbs`, `index.hbs`, `post.hbs`, `page.hbs`, `tag.hbs`, `author.hbs`, `error.hbs`
 - `partials/`: `post-row.hbs`, `pagination.hbs`, `theme-panel.hbs`, `footer.hbs`
-- `assets/css/tokens.css`: exact copy of `@goodmeow-prj/folio-ui-prj` v0.1.4 tokens
+- `assets/css/tokens.css`: exact copy of `@goodmeow-prj/folio-ui-prj` v0.1.5 tokens
 - `assets/css/screen.css`: `fe-*` theme layer, token-only colors, responsive rules, Ghost card/prose styles
 - `assets/js/folio-theme.js`: theme radio sync + persistence, native `<dialog>` panel, scroll progress, Ghost announcement-bar offset
 

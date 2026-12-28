@@ -2,7 +2,7 @@
 name: goodmeow-landing
 version: 2.0.0
 description: Full Editorial Folio design system and visual language for goodmeow.my.id.
-framework: @goodmeow-prj/folio-ui-prj@0.1.4 (vendored at vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz)
+framework: @goodmeow-prj/folio-ui-prj@0.1.5 (vendored at vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz)
 themes:
   storageKey: "folio-theme"
   defaultLight: "lavender-press"
@@ -59,7 +59,7 @@ spacing:
 
 ## Overview
 
-`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `@goodmeow-prj/folio-ui-prj` (`0.1.4`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
+`goodmeow.my.id` is a print-inspired technical notebook and IT operations publication for Harun Al Rasyid. Its interface uses the **Full Editorial Folio** visual system powered by `@goodmeow-prj/folio-ui-prj` (`0.1.5`, vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz`), completely replacing the legacy HeroUI, Tailwind CSS v4, and Framer Motion stack.
 
 Every route (`/`, `/stream`, `/privacy`, and `*` `404`) follows editorial publication geometry: sharp `0px` corners, `1px` hairline rules, zero drop shadows, zero glassmorphism or backdrop blur, two-column `Spread` / `Page` layouts with a central spine, and `Geist` + `Geist Mono` typography.
 
@@ -116,7 +116,7 @@ Loaded via Google Fonts in `index.html`:
 The Ghost blog at `blog.goodmeow.my.id` renders the same Folio visual language through a custom Handlebars theme:
 
 - **Templates**: `default`, `index` (cover + latest dispatch + numbered ledger), `post`, `page`, `tag`, `author`, `error`.
-- **Shared tokens/runtime**: `assets/css/tokens.css` is a verbatim copy of `@goodmeow-prj/folio-ui-prj` v0.1.4 tokens; the inline head script matches landing's `getThemeInitScript()` and persists the 7 themes under `localStorage["folio-theme"]`.
+- **Shared tokens/runtime**: `assets/css/tokens.css` is a verbatim copy of `@goodmeow-prj/folio-ui-prj` v0.1.5 tokens; the inline head script matches landing's `getThemeInitScript()` and persists the 7 themes under `localStorage["folio-theme"]`.
 - **Theme switcher**: native `<dialog>` side panel with Folio-style swatches and radio options; vanilla JS syncs the current theme, applies changes, closes on Escape/backdrop/Close, and updates the masthead scroll progress bar.
 - **Editorial layer**: `fe-*` classes with Geist / Geist Mono, `0px` corners, `1px` hairlines, 12-column spined spreads, ledger rows, long-form `.fe-prose` typography, Ghost editor card overrides, and wide/full card breakout within the viewport.
 - **Ghost integration**: seeded `{{ghost_head}}` / `{{ghost_foot}}`, RSS/sitemap/SEO preserved, Ghost announcement bar styled to band tokens and offset above the fixed masthead while visible; legacy Ghost custom-font settings cleared so Geist remains authoritative.

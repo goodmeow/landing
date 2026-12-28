@@ -2,12 +2,12 @@
 
 ## Project Snapshot
 - Simple single-app repo: Vite 7 + React 18 + TypeScript 5.6 landed under `src/`, infra and scripts alongside.
-- Full Editorial Folio UI powered by `@goodmeow-prj/folio-ui-prj` (`0.1.4`), vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz`, with token-pure CSS in `src/styles/globals.css` and Ghost Content API integration.
+- Full Editorial Folio UI powered by `@goodmeow-prj/folio-ui-prj` (`0.1.5`), vendored at `vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz`, with token-pure CSS in `src/styles/globals.css` and Ghost Content API integration.
 - Code is licensed under `GPL-3.0-only` (`LICENSE`, `THIRD_PARTY_NOTICES.md`); website editorial content remains `CC BY-SA 4.0` (`LICENSE.md`).
 - Each major directory ships its own `AGENTS.md`; closest file wins when editing.
 
 ## Root Setup Commands
-- `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz` tarball.
+- `npm install` / `npm ci` – install dependencies standalone using the vendored `vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz` tarball.
 - `npm run dev` – start Vite dev server on `http://localhost:5173`.
 - `npm test` – run Vitest suites (`ghost`, `seo`, `folio-foundation`, `ghost-theme`, `use-build-info`, `editorial-shell`, `index`, `routes`).
 - `npm run lint` – ESLint with autofix; also run `./node_modules/.bin/eslint src vite.config.ts --max-warnings=0` before commits.
@@ -20,7 +20,7 @@
 - `make blog-theme-deploy` – copy the theme into Ghost, activate it, and restart `blog_ghost`.
 
 ## Updating Vendored `@goodmeow-prj/folio-ui-prj`
-- `@goodmeow-prj/folio-ui-prj` is consumed via `"file:vendor/goodmeow-prj-folio-ui-prj-0.1.4.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
+- `@goodmeow-prj/folio-ui-prj` is consumed via `"file:vendor/goodmeow-prj-folio-ui-prj-0.1.5.tgz"` so `npm ci` works offline without `/mnt/data/folio`.
 - To refresh the tarball after upstream framework changes:
   1. Build `/mnt/data/folio/packages/ui`.
   2. Pack into `vendor/`: `npm pack /mnt/data/folio/packages/ui --pack-destination vendor`
