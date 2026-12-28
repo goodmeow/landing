@@ -12,10 +12,9 @@ function getGitShortSha(): string | null {
 
     if (statSync(gitDir).isFile()) {
       const pointer = readFileSync(gitDir, "utf8").trim();
-      const match = /^gitdir:\s*(.+)$/.exec(pointer);
 
-      if (!match) return null;
-      gitDir = path.resolve(process.cwd(), match[1]);
+      if (!pointer.startsWith("gitdir:")) return null;
+      gitDir = path.resolve(process.cwd(), pointer.slice(7).trim());
     }
 
     const head = readFileSync(path.join(gitDir, "HEAD"), "utf8").trim();
