@@ -241,6 +241,20 @@ const CONTACT_CHANNELS: readonly ContactChannel[] = [
   },
 ];
 
+function getEmptyPostsMessage(
+  postsErrored: boolean,
+  hasGhostContentKey: boolean,
+): string {
+  if (postsErrored) {
+    return "Unable to reach the Ghost Content API right now. Browse published notes directly on the full blog.";
+  }
+  if (hasGhostContentKey) {
+    return "No recent posts were returned from the Ghost feed yet. Browse the full archive directly.";
+  }
+
+  return "Live Ghost syndication is not configured in this build. Read published articles directly on the full blog.";
+}
+
 export default function IndexPage(): ReactNode {
   const ghostContentUrl =
     import.meta.env.VITE_GHOST_CONTENT_URL?.trim() || DEFAULT_GHOST_API_URL;
@@ -566,11 +580,7 @@ export default function IndexPage(): ReactNode {
           {!loadingPosts && blogPosts.length === 0 ? (
             <div aria-live="polite" className="gm-status-box" role="status">
               <p>
-                {postsErrored
-                  ? "Unable to reach the Ghost Content API right now. Browse published notes directly on the full blog."
-                  : ghostContentKey
-                    ? "No recent posts were returned from the Ghost feed yet. Browse the full archive directly."
-                    : "Live Ghost syndication is not configured in this build. Read published articles directly on the full blog."}
+                {getEmptyPostsMessage(postsErrored, Boolean(ghostContentKey))}
               </p>
               <EditorialLink
                 external

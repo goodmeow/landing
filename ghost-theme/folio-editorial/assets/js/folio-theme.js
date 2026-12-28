@@ -14,7 +14,7 @@
   ];
 
   function applyTheme(theme) {
-    if (validThemes.indexOf(theme) === -1) return;
+    if (!validThemes.includes(theme)) return;
     root.classList.add("theme-fading");
     root.dataset.theme = theme;
     try {

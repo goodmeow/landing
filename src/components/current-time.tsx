@@ -10,7 +10,7 @@ export type CurrentTimeProps = {
   className?: string;
 };
 
-export function CurrentTime({ className }: CurrentTimeProps) {
+export function CurrentTime({ className }: Readonly<CurrentTimeProps>) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {

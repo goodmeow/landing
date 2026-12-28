@@ -30,7 +30,7 @@ export function EditorialShell({
   onNavigateSection,
   subpageNav,
   children,
-}: EditorialShellProps) {
+}: Readonly<EditorialShellProps>) {
   const [themeOpen, setThemeOpen] = useState(false);
   const [gridVisible, setGridVisible] = useState(false);
   const location = useLocation();
