@@ -13,6 +13,7 @@
 - `npm run lint` – ESLint with autofix; also run `npx eslint src vite.config.ts --max-warnings=0` before commits.
 - `npm run build` – type-checks via `tsc`, stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` (`x-build`), and emits `dist/`.
 - `npm run preview` – serve the last production build.
+- `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` (or `make landing-deploy` with those variables set) – build, test, and deploy the landing Worker (`www.goodmeow.my.id`) via Wrangler.
 - `make landing-local` – build and serve landing via nginx on `http://localhost:8088`.
 - `make stack-local` – run local production-like landing + Ghost + MySQL stack.
 - `make blog-theme-check` – validate `ghost-theme/folio-editorial` with GScan.
@@ -33,8 +34,8 @@
 - Edit the source in `ghost-theme/folio-editorial/`, run `make blog-theme-check` (GScan) and `make blog-theme-deploy` (sync + activate + restart). See the theme README for rollback.
 
 ## Visitor Metrics Pipeline
-- `scripts/visitor-metrics.mjs` aggregates `docker logs landing_www` into daily human/bot counts and writes `metrics/visitor-metrics.json` (git-ignored; monotonic max merge preserves history across container recreates).
-- Host cron runs the script hourly (minute 7); nginx serves the file at `/visitor-metrics.json` via the `../metrics` volume mount in `deploy/docker-compose.yml`; `src/components/visitor-pulse.tsx` fetches it with a bundled fallback snapshot.
+- `scripts/visitor-metrics.mjs` aggregates legacy `docker logs landing_www` into daily human/bot counts and writes `metrics/visitor-metrics.json` (git-ignored; monotonic max merge preserves history across container recreates).
+- Host cron runs the script hourly (minute 7). Public traffic is now served by the `landing` Cloudflare Worker (`worker/landing-worker.js`), so the nginx log source is stale; `scripts/deploy.sh` copies the current metrics snapshot into `dist/visitor-metrics.json` and the Worker serves it at `/visitor-metrics.json` until Worker-side analytics (KV/D1 or Cloudflare Web Analytics) replaces it. `src/components/visitor-pulse.tsx` falls back to a bundled snapshot when the file is unavailable.
 - Test the script with `node scripts/visitor-metrics.mjs --input <log-file>` when you do not want to call Docker logs.
 
 ## Universal Conventions

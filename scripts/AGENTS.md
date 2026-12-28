@@ -7,7 +7,7 @@
 ## Setup & Run
 - `bash -n scripts/deploy.sh scripts/backup-blog.sh scripts/install-ghost-theme.sh` – syntax-check shell scripts.
 - `./scripts/install-ghost-theme.sh [--activate]` (or `make blog-theme-install` / `blog-theme-deploy`) – GScan-validate, copy `ghost-theme/folio-editorial` into the Ghost themes directory, optionally activate it, and restart `blog_ghost`.
-- `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh` – run clean-tree guard, `npm ci`, tests, zero-warning ESLint, build, rsync `dist/` + `deploy/docker-compose.yml` + `deploy/nginx/`, and recreate the landing container.
+- `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` – run clean-tree guard, `npm ci`, tests, zero-warning ESLint, build, copy visitor metrics into `dist/` when present, and deploy the `landing` Cloudflare Worker with Wrangler (`wrangler.jsonc` + `worker/landing-worker.js`).
 - `npm run build` – exercises the Vite build metadata injection.
 
 ## Patterns & Conventions
@@ -24,7 +24,7 @@
 
 ## JIT Index Hints
 - `rg -n "x-build|buildVersion" vite.config.ts src scripts` – find metadata related code.
-- `rg -n "rsync|docker compose" scripts` – inspect deployment sync steps.
+- `rg -n "wrangler|docker compose|rsync" scripts Makefile` – inspect deployment steps.
 
 ## Common Gotchas
 - Build metadata should not dirty source HTML shells; inject it into `dist/{index,stream,privacy}.html`.

@@ -17,6 +17,7 @@ node_modules
 dist
 dist-ssr
 todo/
+.wrangler/
 
 # Environment variables & secrets
 .env

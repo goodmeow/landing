@@ -1,7 +1,8 @@
 # deploy Agent Guide
 
 ## Package Identity
-- Docker Compose manifests and nginx configs for serving the static landing bundle and (optionally) a Ghost blog.
+- Docker Compose manifests and nginx configs for local preview and rollback of the static landing bundle, plus the Ghost blog stack.
+- Production `www.goodmeow.my.id` is served by the Cloudflare Worker in `wrangler.jsonc` / `worker/landing-worker.js`; keep these files as legacy/local fallback unless intentionally rolling back.
 - Treated as reference infrastructure—coordinate with ops before changing.
 
 ## Setup & Run

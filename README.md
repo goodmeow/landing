@@ -42,9 +42,11 @@ The Makefile uses separate Compose project names for landing and blog so each st
 ## Visitor Pulse
 
 The homepage Visitor Pulse spread pulls `/visitor-metrics.json` at runtime
-(daily human vs bot/scanner request counts from the landing nginx access logs)
-and falls back to the bundled snapshot when the file is unavailable. Refresh
-the daily history from the host:
+(daily human vs bot/scanner request counts) and falls back to the bundled
+snapshot when the file is unavailable. After the Worker cutover the hourly
+host cron below no longer sees public traffic, so `/visitor-metrics.json` is a
+snapshot copied at deploy time until Worker-side analytics replaces it. Refresh
+the daily history from legacy nginx logs on the host:
 
 ```bash
 node scripts/visitor-metrics.mjs
@@ -77,11 +79,12 @@ built-in `journal` theme is available from Ghost Admin → Design or by setting
 for details.
 
 ## Deployment Notes
-- `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); host via nginx, Vercel, or any static host.
-- Deploy from a machine that has Node: `DEPLOY_HOST=<ssh-alias> ./scripts/deploy.sh`. It refuses a dirty tree, runs tests, strict zero-warning lint, and build, rsyncs `dist/`, `deploy/docker-compose.yml`, and `deploy/nginx/`, and recreates the container.
-- The Docker/nginx manifests live under `deploy/`; use `make landing-deploy` for the static landing container and `make blog-deploy` for Ghost + MySQL. Use `make blog-theme-deploy` to ship theme changes without recreating the blog database.
+- `dist/` contains the static bundle (including prebuilt `index.html`, `stream.html`, and `privacy.html` shells); it is deployed to the `landing` Cloudflare Worker with Static Assets at `www.goodmeow.my.id`.
+- `wrangler.jsonc` binds the `./dist` assets directory, and `worker/landing-worker.js` mirrors the old nginx routing: `/stream` and `/privacy` HTML shells, canonical `.html`/trailing-slash redirects, real 404 shell responses, security headers, and immutable `/assets/*` caching.
+- Deploy from a machine that has Node and Cloudflare credentials: `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/deploy.sh` (or `make landing-deploy` with those variables set). It refuses a dirty tree, runs tests, strict zero-warning lint, and build, copies the visitor metrics snapshot into `dist/` when present, and runs Wrangler deploy. The Cloudflare API token needs Workers Scripts edit access.
+- The legacy Docker/nginx manifests remain under `deploy/` for local preview (`make landing-local`) and rollback (`make landing-vps-deploy`); use `make blog-deploy` for Ghost + MySQL and `make blog-theme-deploy` to ship theme changes without recreating the blog database.
 - Vite stamps `dist/index.html`, `dist/stream.html`, and `dist/privacy.html` with `YYYY.MM.DD+<shortSHA>` during `npm run build` so the footer shows the current deploy without dirtying source files.
-- `deploy/nginx/goodmeow.conf` was the legacy Nginx vhost; the live reverse proxy now runs in `caddy-proxy` at `/home/ubuntu/rev-prox/caddy/conf.d/goodmeow.caddy`.
+- `deploy/nginx/goodmeow.conf` was the legacy Nginx vhost; `caddy-proxy` at `/home/ubuntu/rev-prox/caddy/conf.d/goodmeow.caddy` still serves Ghost and other subdomains. The apex `goodmeow.my.id` should be bound to the same Worker (its handler already 301s to `www`) or a Cloudflare Redirect Rule.
 
 ## Backups
 - Blog data lives outside the checkout in `/home/ubuntu/blog_data` (`blog_mysql`, `blog_content`).

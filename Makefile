@@ -6,7 +6,7 @@ BLOG_PROJECT := blog
 COMPOSE := $(shell docker compose version >/dev/null 2>&1 && echo "docker compose" || (command -v docker-compose >/dev/null 2>&1 && echo docker-compose || echo "docker compose"))
 
 .PHONY: frontend-install frontend-build frontend-preview frontend-clean frontend-sync \
-        landing-deploy landing-local landing-local-down landing-local-logs landing-local-ps \
+        landing-deploy landing-vps-deploy landing-local landing-local-down landing-local-logs landing-local-ps \
         blog-deploy blog-local blog-local-down blog-local-logs blog-local-ps \
         blog-theme-check blog-theme-install blog-theme-deploy \
         stack-local stack-local-down stack-local-ps
@@ -26,6 +26,9 @@ frontend-clean:
 frontend-sync: frontend-install frontend-clean frontend-build
 
 landing-deploy:
+	./scripts/deploy.sh
+
+landing-vps-deploy:
 	$(COMPOSE) -p $(LANDING_PROJECT) -f deploy/docker-compose.yml up -d --force-recreate
 
 blog-deploy:
